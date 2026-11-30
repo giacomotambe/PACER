@@ -137,6 +137,11 @@ pacer_safety_filter:
     tracks_timeout_s: 0.6           # tracce piu' vecchie -> frenata (fail-safe)
     enabled: true
     away_only: true             # rev. 2026-11-22: stop solo se il moto avvicina la persona; rotazione a robot fermo
+    # rev. 2026-11-30: limite di velocita' mirato (candidato, benchmark v63): 0.6 m/s con una persona
+    # entro 1.5 m davanti al robot o in avvicinamento. 0.0 = spento (standard)
+    v_near: 0.6                 # = a_dec * t_cmd: fermo in un ciclo
+    v_near_r: 1.5
+    v_near_mode: "front"
     log_csv: ""                     # di solito dal launch: run_name:=... -> .../safety.csv
 
 pacer_pedestrian_filter:
