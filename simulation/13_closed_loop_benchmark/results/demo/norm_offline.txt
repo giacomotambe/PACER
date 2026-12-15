@@ -1,0 +1,90 @@
+
+== crossing k=1 alpha=0.0167 (normale test n=17703, stress n=12718)
+  raw                    miss normale  1.47%  stress  7.56%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale  1.49%  stress  6.75%   area rel. normale 0.86 stress 1.21
+  C=0.8 P=0.5 smin=1.0   miss normale  1.51%  stress  6.91%   area rel. normale 0.85 stress 1.15
+  C=0.8 P=1.0 smin=0.5   miss normale  1.60%  stress  5.78%   area rel. normale 1.34 stress 3.48
+  C=0.8 P=1.0 smin=1.0   miss normale  1.51%  stress  6.22%   area rel. normale 1.03 stress 2.43
+  C=1.0 P=0.5 smin=0.5   miss normale  1.46%  stress  6.77%   area rel. normale 0.85 stress 1.20
+  C=1.0 P=0.5 smin=1.0   miss normale  1.45%  stress  7.07%   area rel. normale 0.86 stress 1.11
+  C=1.0 P=1.0 smin=0.5   miss normale  1.53%  stress  5.71%   area rel. normale 1.26 stress 3.21
+  C=1.0 P=1.0 smin=1.0   miss normale  1.46%  stress  6.59%   area rel. normale 0.94 stress 1.99
+  C=1.5 P=0.5 smin=0.5   miss normale  1.49%  stress  6.82%   area rel. normale 0.85 stress 1.15
+  C=1.5 P=0.5 smin=1.0   miss normale  1.46%  stress  7.30%   area rel. normale 0.92 stress 1.05
+  C=1.5 P=1.0 smin=0.5   miss normale  1.54%  stress  6.03%   area rel. normale 1.05 stress 2.47
+  C=1.5 P=1.0 smin=1.0   miss normale  1.49%  stress  7.00%   area rel. normale 0.91 stress 1.41
+
+== crossing k=3 alpha=0.1000 (normale test n=16753, stress n=12232)
+  raw                    miss normale 10.26%  stress 19.22%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale 10.30%  stress 16.59%   area rel. normale 1.00 stress 1.43
+  C=0.8 P=0.5 smin=1.0   miss normale 10.09%  stress 16.63%   area rel. normale 0.97 stress 1.32
+  C=0.8 P=1.0 smin=0.5   miss normale 10.24%  stress 15.47%   area rel. normale 1.58 stress 4.22
+  C=0.8 P=1.0 smin=1.0   miss normale 10.18%  stress 15.54%   area rel. normale 1.19 stress 2.89
+  C=1.0 P=0.5 smin=0.5   miss normale 10.27%  stress 16.44%   area rel. normale 0.99 stress 1.41
+  C=1.0 P=0.5 smin=1.0   miss normale  9.96%  stress 17.01%   area rel. normale 0.98 stress 1.26
+  C=1.0 P=1.0 smin=0.5   miss normale 10.18%  stress 15.32%   area rel. normale 1.47 stress 3.86
+  C=1.0 P=1.0 smin=1.0   miss normale 10.13%  stress 16.24%   area rel. normale 1.07 stress 2.33
+  C=1.5 P=0.5 smin=0.5   miss normale 10.15%  stress 16.60%   area rel. normale 0.98 stress 1.33
+  C=1.5 P=0.5 smin=1.0   miss normale 10.15%  stress 17.54%   area rel. normale 0.99 stress 1.15
+  C=1.5 P=1.0 smin=0.5   miss normale 10.06%  stress 15.17%   area rel. normale 1.25 stress 3.04
+  C=1.5 P=1.0 smin=1.0   miss normale 10.28%  stress 17.18%   area rel. normale 1.00 stress 1.57
+
+== crossing k=6 alpha=0.1000 (normale test n=15466, stress n=11496)
+  raw                    miss normale 10.07%  stress 26.33%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale 10.10%  stress 23.14%   area rel. normale 0.95 stress 1.36
+  C=0.8 P=0.5 smin=1.0   miss normale 10.27%  stress 23.36%   area rel. normale 0.93 stress 1.27
+  C=0.8 P=1.0 smin=0.5   miss normale  9.91%  stress 20.78%   area rel. normale 1.39 stress 3.78
+  C=0.8 P=1.0 smin=1.0   miss normale 10.02%  stress 21.61%   area rel. normale 1.09 stress 2.69
+  C=1.0 P=0.5 smin=0.5   miss normale 10.14%  stress 23.26%   area rel. normale 0.94 stress 1.33
+  C=1.0 P=0.5 smin=1.0   miss normale 10.14%  stress 23.53%   area rel. normale 0.94 stress 1.22
+  C=1.0 P=1.0 smin=0.5   miss normale 10.06%  stress 21.16%   area rel. normale 1.30 stress 3.48
+  C=1.0 P=1.0 smin=1.0   miss normale 10.31%  stress 22.22%   area rel. normale 1.00 stress 2.19
+  C=1.5 P=0.5 smin=0.5   miss normale 10.20%  stress 23.31%   area rel. normale 0.94 stress 1.28
+  C=1.5 P=0.5 smin=1.0   miss normale 10.06%  stress 24.38%   area rel. normale 0.97 stress 1.12
+  C=1.5 P=1.0 smin=0.5   miss normale  9.98%  stress 21.56%   area rel. normale 1.12 stress 2.77
+  C=1.5 P=1.0 smin=1.0   miss normale 10.14%  stress 23.62%   area rel. normale 0.96 stress 1.51
+
+== sidewalk k=1 alpha=0.0167 (normale test n=17285, stress n=30340)
+  raw                    miss normale  1.77%  stress  3.89%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale  1.61%  stress  3.99%   area rel. normale 1.02 stress 1.16
+  C=0.8 P=0.5 smin=1.0   miss normale  1.59%  stress  4.07%   area rel. normale 1.00 stress 1.10
+  C=0.8 P=1.0 smin=0.5   miss normale  1.56%  stress  3.68%   area rel. normale 1.91 stress 2.65
+  C=0.8 P=1.0 smin=1.0   miss normale  1.49%  stress  3.91%   area rel. normale 1.37 stress 1.82
+  C=1.0 P=0.5 smin=0.5   miss normale  1.56%  stress  3.99%   area rel. normale 1.01 stress 1.15
+  C=1.0 P=0.5 smin=1.0   miss normale  1.62%  stress  3.99%   area rel. normale 0.98 stress 1.07
+  C=1.0 P=1.0 smin=0.5   miss normale  1.56%  stress  3.75%   area rel. normale 1.76 stress 2.41
+  C=1.0 P=1.0 smin=1.0   miss normale  1.57%  stress  4.05%   area rel. normale 1.18 stress 1.50
+  C=1.5 P=0.5 smin=0.5   miss normale  1.58%  stress  3.98%   area rel. normale 1.00 stress 1.11
+  C=1.5 P=0.5 smin=1.0   miss normale  1.77%  stress  4.07%   area rel. normale 0.96 stress 1.00
+  C=1.5 P=1.0 smin=0.5   miss normale  1.48%  stress  3.82%   area rel. normale 1.43 stress 1.90
+  C=1.5 P=1.0 smin=1.0   miss normale  1.71%  stress  4.04%   area rel. normale 1.01 stress 1.16
+
+== sidewalk k=3 alpha=0.1000 (normale test n=16452, stress n=29222)
+  raw                    miss normale 10.49%  stress 13.16%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale 10.34%  stress 12.68%   area rel. normale 1.09 stress 1.24
+  C=0.8 P=0.5 smin=1.0   miss normale 10.40%  stress 12.93%   area rel. normale 1.02 stress 1.13
+  C=0.8 P=1.0 smin=0.5   miss normale 10.25%  stress 12.33%   area rel. normale 1.92 stress 2.69
+  C=0.8 P=1.0 smin=1.0   miss normale 10.36%  stress 12.87%   area rel. normale 1.36 stress 1.82
+  C=1.0 P=0.5 smin=0.5   miss normale 10.22%  stress 12.59%   area rel. normale 1.08 stress 1.22
+  C=1.0 P=0.5 smin=1.0   miss normale 10.44%  stress 12.96%   area rel. normale 1.00 stress 1.09
+  C=1.0 P=1.0 smin=0.5   miss normale  9.97%  stress 12.09%   area rel. normale 1.78 stress 2.48
+  C=1.0 P=1.0 smin=1.0   miss normale 10.53%  stress 12.96%   area rel. normale 1.18 stress 1.52
+  C=1.5 P=0.5 smin=0.5   miss normale 10.27%  stress 12.56%   area rel. normale 1.03 stress 1.15
+  C=1.5 P=0.5 smin=1.0   miss normale 10.52%  stress 12.92%   area rel. normale 0.99 stress 1.04
+  C=1.5 P=1.0 smin=0.5   miss normale 10.11%  stress 12.30%   area rel. normale 1.42 stress 1.90
+  C=1.5 P=1.0 smin=1.0   miss normale 10.43%  stress 12.86%   area rel. normale 1.03 stress 1.19
+
+== sidewalk k=6 alpha=0.1000 (normale test n=15178, stress n=27454)
+  raw                    miss normale  9.80%  stress 19.08%   area rel. normale 1.00 stress 1.00
+  C=0.8 P=0.5 smin=0.5   miss normale  9.65%  stress 17.24%   area rel. normale 1.14 stress 1.31
+  C=0.8 P=0.5 smin=1.0   miss normale  9.76%  stress 18.12%   area rel. normale 1.03 stress 1.14
+  C=0.8 P=1.0 smin=0.5   miss normale  9.49%  stress 15.91%   area rel. normale 2.10 stress 3.02
+  C=0.8 P=1.0 smin=1.0   miss normale  9.67%  stress 17.32%   area rel. normale 1.38 stress 1.89
+  C=1.0 P=0.5 smin=0.5   miss normale  9.70%  stress 17.30%   area rel. normale 1.11 stress 1.26
+  C=1.0 P=0.5 smin=1.0   miss normale  9.52%  stress 18.24%   area rel. normale 1.01 stress 1.10
+  C=1.0 P=1.0 smin=0.5   miss normale  9.51%  stress 16.17%   area rel. normale 1.86 stress 2.65
+  C=1.0 P=1.0 smin=1.0   miss normale  9.49%  stress 17.64%   area rel. normale 1.19 stress 1.57
+  C=1.5 P=0.5 smin=0.5   miss normale  9.85%  stress 17.75%   area rel. normale 1.04 stress 1.16
+  C=1.5 P=0.5 smin=1.0   miss normale  9.72%  stress 18.53%   area rel. normale 0.99 stress 1.04
+  C=1.5 P=1.0 smin=0.5   miss normale  9.84%  stress 16.59%   area rel. normale 1.44 stress 1.97
+  C=1.5 P=1.0 smin=1.0   miss normale  9.63%  stress 18.17%   area rel. normale 1.02 stress 1.19

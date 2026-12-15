@@ -1,0 +1,212 @@
+{
+ "ideal L=0.00": {
+  "frontale": {
+   "n": 100,
+   "moving": 0,
+   "still": 100,
+   "vmax": 0.0,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 0,
+   "still": 18,
+   "vmax": 0.0,
+   "min_d_p5": 0.42
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 72,
+   "still": 28,
+   "vmax": 0.28,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "ros L=0.10": {
+  "frontale": {
+   "n": 100,
+   "moving": 0,
+   "still": 100,
+   "vmax": 0.0,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 0,
+   "still": 18,
+   "vmax": 0.0,
+   "min_d_p5": 0.42
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 99,
+   "still": 1,
+   "vmax": 0.47,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "ros L=0.25": {
+  "frontale": {
+   "n": 100,
+   "moving": 18,
+   "still": 82,
+   "vmax": 0.22,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 2,
+   "still": 16,
+   "vmax": 0.24,
+   "min_d_p5": 0.42
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 100,
+   "still": 0,
+   "vmax": 0.97,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "ros L=0.38": {
+  "frontale": {
+   "n": 100,
+   "moving": 31,
+   "still": 69,
+   "vmax": 0.39,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 8,
+   "still": 10,
+   "vmax": 0.41,
+   "min_d_p5": 0.42
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 100,
+   "still": 0,
+   "vmax": 1.0,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "extrap L=0.25": {
+  "frontale": {
+   "n": 100,
+   "moving": 0,
+   "still": 100,
+   "vmax": 0.0,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 0,
+   "still": 11,
+   "vmax": 0.0,
+   "min_d_p5": 0.5
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 81,
+   "still": 19,
+   "vmax": 0.4,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "extrap L=0.38": {
+  "frontale": {
+   "n": 100,
+   "moving": 0,
+   "still": 100,
+   "vmax": 0.0,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 0,
+   "still": 6,
+   "vmax": 0.0,
+   "min_d_p5": 0.55
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 86,
+   "still": 14,
+   "vmax": 0.4,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.73
+  }
+ },
+ "fast L=0.25": {
+  "frontale": {
+   "n": 100,
+   "moving": 0,
+   "still": 100,
+   "vmax": 0.0,
+   "min_d_p5": 0.02
+  },
+  "incrocio": {
+   "n": 100,
+   "moving": 0,
+   "still": 21,
+   "vmax": 0.0,
+   "min_d_p5": 0.45
+  },
+  "da dietro": {
+   "n": 100,
+   "moving": 100,
+   "still": 0,
+   "vmax": 0.58,
+   "min_d_p5": 0.03
+  },
+  "fermo": {
+   "n": 100,
+   "moving": 0,
+   "still": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.71
+  }
+ }
+}

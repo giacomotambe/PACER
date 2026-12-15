@@ -1,0 +1,26 @@
+
+=== sidewalk === colonne: v19_soc0 | v21 | v22 | v23
+N=12 (20 ep)
+   solve medio ms             153.5 |   65.1 |   84.0 |   81.2
+   solve max ms                1158 |    476 |    606 |   2643
+   ottimo %                    84.0 |   81.9 |   84.5 |   83.6
+   ripiego %                   15.9 |   18.0 |   15.4 |   16.3
+   infattibile %               0.08 |   0.10 |   0.08 |   0.10
+   stop/min                     3.1 |    2.8 |    3.0 |    3.0
+   contatti                       3 |      4 |      1 |      4
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.78 |   0.77 |   0.77 |   0.77
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      76 |     77 |     74 |     77
+N=20 (20 ep)
+   solve medio ms             255.9 |  106.8 |  162.3 |  125.3
+   solve max ms                1565 |    658 |   1338 |   2545
+   ottimo %                    64.1 |   55.0 |   59.2 |   55.7
+   ripiego %                   35.8 |   44.8 |   40.6 |   44.2
+   infattibile %               0.13 |   0.16 |   0.15 |   0.13
+   stop/min                     2.9 |    2.9 |    2.9 |    2.8
+   contatti                       4 |      7 |      9 |      7
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.69 |   0.67 |   0.65 |   0.67
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                     121 |    146 |    134 |    142

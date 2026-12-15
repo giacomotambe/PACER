@@ -1,0 +1,7 @@
+score=lac alpha_c=0.05 delta_c=0.1 T=600 reps=300
+dep   conf |           tupac            |           static           |           uncal            |           argmax          
+            |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size    
+shift  0.0 |    0.000   0.006   1.51    |    0.407   0.048   0.95    |    1.000   0.151   0.85    |      nan   0.000   1.00   
+shift  0.1 |    0.000   0.009   2.90    |    0.470   0.073   2.04    |    1.000   0.279   0.85    |      nan   0.152   1.00   
+shift  0.2 |    0.000   0.009   2.95    |    0.420   0.074   2.51    |    1.000   0.407   0.85    |      nan   0.302   1.00   
+shift  0.3 |    0.000   0.009   2.97    |    0.397   0.072   2.68    |    1.000   0.533   0.85    |      nan   0.451   1.00   

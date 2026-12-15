@@ -1,0 +1,35 @@
+
+=== crossing ===
+  metodo var   goal  t_goal     dt  area k1 miss vic miss lon ep moto cic moto contatti infeas%
+  mbet   base  100%    79.2   +0.0    0.412    1.65%    8.32%       1        1      249    0.91
+  mbet   AB    100%    71.8   -7.4    0.101    3.78%   33.20%       0        0      190    0.78
+  mbet   ABq   100%    77.2   -2.0    0.276    1.76%   20.86%       1        1      249    2.87
+  mfbet  base  100%    83.2   +0.0    0.780    1.40%    4.24%       1        1      261    1.83
+  mfbet  AB    100%    72.4  -10.8    0.198    2.23%   13.25%       1        1      232    0.91
+  mfbet  ABq   100%    77.2   -6.0    0.406    1.58%   11.44%       1        1      239    3.27
+
+=== sidewalk ===
+  metodo var   goal  t_goal     dt  area k1 miss vic miss lon ep moto cic moto contatti infeas%
+  mbet   base  100%   216.9   +0.0    1.104    1.33%    3.33%       4        4     2125    2.86
+  mbet   AB    100%   148.1  -68.8    0.230    3.69%   19.01%       7        9     1316    1.62
+  mbet   ABq   100%   183.9  -33.1    0.944    1.40%   12.26%       9       10     1606    4.63
+  mfbet  base  100%   230.2   +0.0    1.371    1.16%    2.02%       5        5     2116    3.00
+  mfbet  AB    100%   161.4  -68.9    0.313    2.57%   10.47%       6        7     1541    1.65
+  mfbet  ABq   100%   209.8  -20.5    1.092    1.21%    9.97%       9       14     1930    4.21
+
+=== open ===
+  metodo var   goal  t_goal     dt  area k1 miss vic miss lon ep moto cic moto contatti infeas%
+  mbet   base  100%    41.4   +0.0    0.932    1.42%    2.66%       0        0      246    2.42
+  mbet   AB    100%    29.6  -11.8    0.173    3.57%   20.35%       1        1      158    0.95
+  mbet   ABq   100%    37.0   -4.4    0.553    1.31%   11.73%       2        2      224    4.00
+  mfbet  base  100%    40.9   +0.0    1.009    1.35%    2.38%       0        0      241    2.30
+  mfbet  AB    100%    29.3  -11.6    0.205    2.90%   15.29%       0        0      140    1.02
+  mfbet  ABq   100%    34.5   -6.4    0.613    1.16%    9.09%       1        2      175    3.60
+
+episodi con contatto in moto, totale 3 scene:
+  mbet   base 5/60
+  mbet   AB   8/60
+  mbet   ABq  12/60
+  mfbet  base 6/60
+  mfbet  AB   7/60
+  mfbet  ABq  11/60

@@ -1,0 +1,106 @@
+# Parametri — Spec Implementazione TUPAC SFM-SFM (test di robustezza), §9
+alpha: 0.1
+delta: 0.1
+H: 12
+obs_len: 8
+seed: 42
+
+h_variants: ["heavy_tail"]   # vedi report §3: solo heavy_tail qui, peaked non e' l'oggetto
+                              # di questo esperimento (gia' esplorato nella pipeline ACME)
+
+predictor:
+  epochs: 10
+  lr: 0.005
+  hidden_dim: 32
+
+sfm:
+  # Costanti SFM (Helbing & Molnar 1995), valori standard da letteratura per
+  # implementazioni "per unita' di massa" (PySocialForce-style, no massa
+  # esplicita) — NON ricalibrati su dati reali (§2 spec: "da tarare... non
+  # assumere validi senza verifica" — qui accettati come noti e fissi, come
+  # richiesto per il confronto con il target teorico, §0/§2).
+  tau: 0.5          # s, tempo di rilassamento verso v desiderata
+  A: 2.1             # m/s^2, intensita' repulsione pedone-pedone
+  B: 0.3               # m, portata repulsione pedone-pedone
+  A_wall: 5.0            # m/s^2, repulsione dai muri (piu' rigida: evita compenetrazione)
+  B_wall: 0.2              # m
+  radius: 0.3                # m, raggio corpo pedone (r_ij = radius_i+radius_j)
+  v0_mean: 1.34                # m/s, velocita' desiderata media (Weidmann 1993)
+  v0_std: 0.26                  # m/s
+  dt_sim: 0.05                   # s, passo di integrazione Euler
+  dt_out: 0.4                     # s, passo di uscita (2.5 Hz, stesso protocollo 8:12 di TUPAC-MPC)
+  duration: 16.0                   # s per run, sufficiente ad attraversare il corridoio
+  corridor_length: 20.0              # m
+  corridor_width: 6.0                 # m
+  n_peds_baseline: 6                    # pedoni/run per training/calibrazione (dipendenza minima)
+  n_peds_test_pool: 10                   # pedoni/run per il pool di test (piu' densita' -> piu' incontri)
+
+scenarios:
+  # Confronto tra scenari (discussione post-report, riduzione degli outlier
+  # nel corridoio): ogni voce e' un dict di override applicato sopra `sfm`
+  # (chiavi omesse = invariate). field_size usato solo da cross/open_field.
+  corridor:
+    {}
+  corridor_soft:
+    # stessa geometria del corridoio, repulsione pedone-pedone piu' dolce:
+    # raggio d'azione maggiore (B), intensita' minore (A) -> deviazione
+    # anticipata e graduale invece che tardiva e brusca.
+    A: 1.2
+    B: 0.6
+  corridor_groups:
+    # stessa geometria del corridoio, pedoni organizzati in gruppi coesi
+    # (stessa direzione/corsia/andatura + forza di coesione), §13 report.
+    group_size: 3
+    group_cohesion_k: 0.8
+    group_cohesion_max_force: 2.0
+  corridor_two_groups:
+    # stessa geometria del corridoio, ESATTAMENTE 2 gruppi coesi in
+    # direzioni opposte FORZATE (scontro frontale garantito qualunque sia
+    # la dimensione), §15 report.
+    group_cohesion_k: 0.8
+    group_cohesion_max_force: 2.0
+  cross:
+    field_size: 16.0
+  open_field:
+    field_size: 18.0
+    duration: 20.0   # area piu' grande, serve piu' tempo per attraversarla
+
+scenario_comparison:
+  # Scala ridotta rispetto allo sweep k_dep principale (§5 report): un solo
+  # punto di valutazione per scenario (pool di test denso, senza filtro
+  # k_dep), non l'intera griglia — sufficiente per confrontare la forma
+  # della distribuzione degli score, non per ripetere l'intero esperimento
+  # di dipendenza su 4 scenari (costo computazionale non giustificato qui).
+  n_runs_train: 4000
+  n_runs_cal: 6000
+  n_runs_test_pool: 500
+  max_train_windows: 4000
+  max_cal_windows: 6000
+  max_test_windows: 1200
+  epochs: 8
+
+dependency:
+  # Manopola primaria (§3/§5/§9): soglia k_dep sulla distanza minima
+  # pedone-pedone in ogni istante della finestra osservata, in unita' di B.
+  # Non implementata la manopola alternativa rho (§3, "eventualmente
+  # combinabile"): fuori scope per contenere l'esperimento, stessa interfaccia
+  # (sfm/independence.py) pronta ad accoglierla in futuro.
+  k_dep_grid: [6, 5, 4, 3, 2, 1, 0]
+  k_dep_baseline: 6   # usato per filtrare training/D_cal alla dipendenza minima raggiungibile
+
+dataset_scale:
+  # n_runs_cal alzato deliberatamente: n0 (dimensione warm start) deve
+  # restare abbastanza grande da dare un quantile TUPAC finito fin dai primi
+  # passi online (alpha_win=alpha/H~0.0083 e' un ordine molto alto nella
+  # pool) — verificato empiricamente: con n0~1000-2000 il quantile KL (Teor.
+  # 2.3) resta infinito quasi sempre (copertura banalmente 100%, non
+  # informativa); da n0~6000+ diventa finito con margine.
+  n_runs_train: 6000
+  n_runs_cal: 8000
+  n_runs_test_pool: 1500
+  max_train_windows: 5000
+  max_cal_windows: 8000
+  max_test_windows_per_kdep: 1500
+
+test_stream:
+  shuffle_seed: 123

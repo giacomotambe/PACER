@@ -1,0 +1,17 @@
+
+=== crossing ===
+  var     n  goal  t_goal dt vs base  area k1 vieta k1 vieta kN miss vic miss lon contatti in moto infeas%
+  base   40  100%    56.5       +0.0    0.166    2.243   11.131    0.61%    1.26%        0       0    0.09
+  AB     40  100%    54.3       -2.2    0.063    1.736    8.320    0.61%    8.51%        2       0    0.13
+
+=== sidewalk ===
+  var     n  goal  t_goal dt vs base  area k1 vieta k1 vieta kN miss vic miss lon contatti in moto infeas%
+  base   40  100%    76.8       +0.0    0.412    2.979   16.421    0.43%    1.14%       10       0    0.73
+  AB     40  100%    66.6      -10.2    0.119    2.034   11.732    0.60%    8.02%        7       0    0.03
+
+=== open ===
+  var     n  goal  t_goal dt vs base  area k1 vieta k1 vieta kN miss vic miss lon contatti in moto infeas%
+  base   40  100%    22.6       +0.0    0.459    3.097   19.718    0.74%    1.00%        0       0    0.80
+  AB     40  100%    20.5       -2.1    0.117    2.015   13.241    0.82%    8.09%        4       0    0.05
+
+alpha1 = 1.67% (vicini, garanzia); lontani: alpha1 in base/B, 10% in A/AB

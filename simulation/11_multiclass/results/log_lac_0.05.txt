@@ -1,0 +1,3 @@
+score=lac alpha_c=0.05 delta_c=0.1 T=600 reps=300
+dep   conf |           tupac            |           static           |           uncal            |           argmax          
+            |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size    

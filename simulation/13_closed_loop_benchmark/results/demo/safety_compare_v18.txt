@@ -1,0 +1,204 @@
+
+=== crossing === colonne: none | gcv0 | v1acc | v2 | v2cv05
+static N=12 (20 ep)
+   stop/min            -   |   0.9 |   1.1 |   2.2 |   7.0
+   contatti              0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               0.90 |  0.95 |  1.00 |  1.00 |  1.00
+   t_goal [s]           77 |    77 |    69 |    51 |    53
+   infattibili %       0.0 |   0.2 |   0.3 |   0.0 |   0.0
+   ripieghi %          1.2 |   2.0 |   2.6 |   0.3 |   0.7
+   solve medio ms       22 |    34 |    53 |    99 |    60
+   solve max ms        -   |   -   |   781 |  1657 |  1713
+   miss vicini k6 %   17.6 |  28.4 |  34.2 |  30.8 |  35.3
+bet    N=12 (20 ep)
+   stop/min            -   |   0.4 |   0.6 |   1.7 |   6.9
+   contatti              0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               0.95 |  0.95 |  1.00 |  1.00 |  1.00
+   t_goal [s]           71 |    71 |    66 |    52 |    54
+   infattibili %       0.0 |   0.3 |   0.4 |   0.0 |   0.0
+   ripieghi %          1.6 |   1.6 |   2.5 |   0.2 |   0.3
+   solve medio ms       27 |    33 |    53 |   100 |    58
+   solve max ms        -   |   -   |  1334 |  1588 |  1672
+   miss vicini k6 %   16.6 |  16.7 |  24.2 |  24.4 |  28.8
+mbet   N=12 (20 ep)
+   stop/min            -   |   0.2 |   0.2 |   0.8 |   4.5
+   contatti              0 |     0 |     0 |     0 |     2
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               0.95 |  0.95 |  1.00 |  1.00 |  1.00
+   t_goal [s]           78 |    83 |    68 |    57 |    58
+   infattibili %       0.3 |   0.5 |   1.9 |   0.2 |   0.2
+   ripieghi %          3.1 |   3.4 |   4.9 |   6.5 |   3.6
+   solve medio ms       32 |    39 |    66 |   158 |    75
+   solve max ms        -   |   -   |   940 |  2049 |  1570
+   miss vicini k6 %    3.4 |   3.4 |   6.0 |   5.6 |   8.8
+static N=20 (20 ep)
+   stop/min            -   |   0.8 |   0.8 |   2.7 |   9.7
+   contatti              0 |     0 |     0 |     4 |     1
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           58 |    61 |    72 |    55 |    60
+   infattibili %       0.3 |   0.9 |   0.4 |   0.1 |   0.1
+   ripieghi %          7.4 |   6.8 |   7.9 |   0.8 |   0.4
+   solve medio ms       72 |    81 |    89 |   108 |    60
+   solve max ms        -   |   -   |   929 |  1953 |  1484
+   miss vicini k6 %   20.3 |  26.9 |  22.1 |  30.9 |  30.2
+bet    N=20 (20 ep)
+   stop/min            -   |   0.6 |   0.5 |   2.1 |   8.7
+   contatti              0 |     0 |     0 |     1 |     1
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           63 |    60 |    70 |    55 |    60
+   infattibili %       0.2 |   0.6 |   0.7 |   0.1 |   0.1
+   ripieghi %          7.3 |   7.8 |   9.0 |   1.0 |   0.8
+   solve medio ms       66 |    86 |    95 |   110 |    62
+   solve max ms        -   |   -   |   983 |  1813 |  1147
+   miss vicini k6 %   15.5 |  17.8 |  17.2 |  20.4 |  24.0
+mbet   N=20 (20 ep)
+   stop/min            -   |   0.2 |   0.3 |   1.0 |   5.1
+   contatti              0 |     0 |     0 |     0 |     2
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           64 |    65 |    75 |    63 |    69
+   infattibili %       2.0 |   2.2 |   2.8 |   0.1 |   0.1
+   ripieghi %         14.4 |  12.7 |  14.6 |   7.4 |   8.1
+   solve medio ms       87 |   103 |   120 |   160 |    97
+   solve max ms        -   |   -   |  1203 |  1839 |  1024
+   miss vicini k6 %    3.0 |   3.9 |   3.9 |   5.6 |   4.7
+
+=== sidewalk === colonne: none | gcv0 | v1acc | v2 | v2cv05
+static N=12 (20 ep)
+   stop/min            -   |   0.6 |   1.3 |   4.4 |  13.8
+   contatti              0 |     2 |     2 |     4 |     1
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           69 |    74 |    76 |    64 |    70
+   infattibili %       1.0 |   1.9 |   2.1 |   0.0 |   0.0
+   ripieghi %         13.1 |  13.1 |  13.9 |   6.8 |   5.8
+   solve medio ms      261 |   305 |   320 |   198 |    94
+   solve max ms        -   |   -   |  5398 |  2820 |  1007
+   miss vicini k6 %   11.0 |  12.6 |  13.2 |  14.9 |  16.3
+bet    N=12 (20 ep)
+   stop/min            -   |   0.7 |   0.8 |   5.5 |  13.0
+   contatti              0 |     0 |     2 |     7 |     2
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           79 |    76 |    78 |    65 |    71
+   infattibili %       0.8 |   1.8 |   2.5 |   0.0 |   0.0
+   ripieghi %         14.4 |  15.8 |  16.0 |   5.8 |   6.9
+   solve medio ms      277 |   332 |   344 |   187 |    99
+   solve max ms        -   |   -   |  4136 |  2400 |  1016
+   miss vicini k6 %    8.9 |  10.5 |  11.9 |  12.8 |  12.8
+mbet   N=12 (20 ep)
+   stop/min            -   |   0.3 |   0.5 |   3.1 |  10.5
+   contatti              0 |     0 |     4 |     3 |     4
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           73 |    84 |    86 |    76 |    80
+   infattibili %       1.4 |   3.6 |   4.5 |   0.1 |   0.1
+   ripieghi %         16.7 |  17.4 |  18.9 |  15.9 |  11.0
+   solve medio ms      282 |   349 |   378 |   288 |   120
+   solve max ms        -   |   -   |  3889 |  2267 |  1047
+   miss vicini k6 %    3.6 |   4.9 |   5.6 |   7.4 |   6.7
+static N=20 (20 ep)
+   stop/min            -   |   1.1 |   1.8 |   4.0 |  13.2
+   contatti              1 |     5 |     4 |     3 |     7
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]          122 |   111 |   142 |    91 |   102
+   infattibili %       3.7 |   5.0 |   6.2 |   0.1 |   0.1
+   ripieghi %         31.8 |  29.1 |  31.7 |  24.8 |  22.6
+   solve medio ms      419 |   467 |   470 |   392 |   185
+   solve max ms        -   |   -   |  4987 |  3444 |  1091
+   miss vicini k6 %   12.0 |  14.1 |  15.2 |  14.6 |  15.4
+bet    N=20 (20 ep)
+   stop/min            -   |   0.9 |   1.4 |   3.7 |  11.5
+   contatti              0 |     5 |     1 |     4 |     3
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]          125 |   139 |   146 |    95 |   114
+   infattibili %       3.9 |   7.0 |   7.3 |   0.1 |   0.0
+   ripieghi %         33.2 |  36.9 |  35.0 |  27.1 |  27.2
+   solve medio ms      416 |   508 |   458 |   422 |   204
+   solve max ms        -   |   -   |  3767 |  3095 |  1289
+   miss vicini k6 %    8.5 |  10.7 |  12.5 |  12.4 |  12.8
+mbet   N=20 (20 ep)
+   stop/min            -   |   0.7 |   0.4 |   3.0 |   9.3
+   contatti              1 |    19 |     5 |     4 |     4
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]          131 |   155 |   198 |   121 |   135
+   infattibili %       6.0 |   9.4 |  10.4 |   0.1 |   0.1
+   ripieghi %         38.9 |  38.4 |  41.1 |  35.8 |  32.1
+   solve medio ms      434 |   509 |   487 |   492 |   225
+   solve max ms        -   |   -   |  5822 |  2670 |  1622
+   miss vicini k6 %    3.3 |   5.8 |   6.2 |   6.5 |   6.5
+
+=== open === colonne: none | gcv0 | v1acc | v2 | v2cv05
+static N=10 (20 ep)
+   stop/min            -   |   0.6 |   0.0 |   2.2 |   5.1
+   contatti              0 |     0 |     0 |     1 |     1
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           18 |    21 |    23 |    19 |    18
+   infattibili %       0.7 |   2.8 |   1.2 |   0.1 |   0.0
+   ripieghi %         13.2 |  15.9 |  16.9 |   3.9 |   2.9
+   solve medio ms       92 |   125 |    97 |   136 |    79
+   solve max ms        -   |   -   |  1637 |  1807 |  1312
+   miss vicini k6 %    9.9 |  20.3 |  19.1 |  17.4 |  15.4
+bet    N=10 (20 ep)
+   stop/min            -   |   0.3 |   0.1 |   2.6 |   4.7
+   contatti              0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           20 |    23 |    24 |    19 |    19
+   infattibili %       0.6 |   1.3 |   1.9 |   0.5 |   0.1
+   ripieghi %         18.8 |  20.3 |  21.1 |   5.6 |   3.1
+   solve medio ms      118 |   143 |    99 |   161 |    81
+   solve max ms        -   |   -   |  3275 |  1677 |  1084
+   miss vicini k6 %   11.7 |  12.8 |  11.4 |  12.1 |  11.6
+mbet   N=10 (20 ep)
+   stop/min            -   |   0.4 |   0.0 |   1.9 |   5.2
+   contatti              0 |     0 |     0 |     1 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           23 |    23 |    24 |    19 |    19
+   infattibili %       1.6 |   1.7 |   1.1 |   0.1 |   0.0
+   ripieghi %         20.4 |  21.3 |  23.5 |   4.6 |   2.0
+   solve medio ms      116 |   139 |   109 |   141 |    70
+   solve max ms        -   |   -   |  1929 |  1633 |  1016
+   miss vicini k6 %    3.3 |   4.2 |   2.7 |   4.2 |   5.1
+static N=20 (20 ep)
+   stop/min            -   |   0.5 |   0.4 |   2.8 |  11.1
+   contatti              0 |     1 |     3 |     0 |     2
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           31 |    32 |    40 |    26 |    27
+   infattibili %       1.9 |   2.4 |   2.6 |   0.5 |   0.2
+   ripieghi %         33.7 |  31.0 |  34.9 |   7.8 |   6.1
+   solve medio ms      183 |   198 |  5610 |   192 |   111
+   solve max ms        -   |   -   | 10800493 |  2363 |  1387
+   miss vicini k6 %   10.9 |  15.0 |  13.7 |  15.9 |  14.8
+bet    N=20 (20 ep)
+   stop/min            -   |   0.2 |   0.2 |   2.5 |  10.5
+   contatti              1 |     3 |     1 |     1 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           30 |    33 |    42 |    30 |    26
+   infattibili %       1.8 |   3.4 |   3.2 |   0.1 |   0.5
+   ripieghi %         30.0 |  33.0 |  36.4 |  19.7 |   4.1
+   solve medio ms      179 |   200 |   139 |   280 |    97
+   solve max ms        -   |   -   |  1272 |  2333 |  1103
+   miss vicini k6 %   11.0 |   8.3 |   9.5 |  11.0 |   9.1
+mbet   N=20 (20 ep)
+   stop/min            -   |   0.1 |   0.3 |   2.5 |   7.8
+   contatti              0 |     3 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           36 |    41 |    42 |    30 |    32
+   infattibili %       2.8 |   3.8 |   3.4 |   0.3 |   0.4
+   ripieghi %         37.0 |  38.3 |  40.9 |   9.3 |  13.7
+   solve medio ms      184 |   213 |  8440 |   203 |   150
+   solve max ms        -   |   -   | 10802962 |  2138 |  1334
+   miss vicini k6 %    1.6 |   1.3 |   1.6 |   2.6 |   2.2

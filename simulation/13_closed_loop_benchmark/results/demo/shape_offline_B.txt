@@ -1,0 +1,96 @@
+
+== shyB_crossing k=1 tutti (n=35405, alpha=0.0167) ==
+   base     theta=()             q=  2.67  miss test  1.71%  area media 0.095 m2  (1.00x base)
+   cerchio  theta=()             q=  0.24  miss test  1.57%  area media 0.187 m2  (1.96x base)
+   +tau     theta=(0.05,)        q=  1.87  miss test  1.90%  area media 0.075 m2  (0.78x base)
+   stretch  theta=(1.1,)         q=  2.55  miss test  1.64%  area media 0.096 m2  (1.01x base)
+   pow      theta=(0.75,)        q=  1.31  miss test  1.72%  area media 0.078 m2  (0.82x base)
+   +tau+a   theta=(1.25, 0.03)   q=  1.94  miss test  1.80%  area media 0.076 m2  (0.80x base)
+
+== shyB_crossing k=1 vicini (n=867, alpha=0.0167) ==
+   base     theta=()             q=  4.61  miss test  0.69%  area media 0.512 m2  (1.00x base)
+   cerchio  theta=()             q=  0.33  miss test  0.69%  area media 0.333 m2  (0.65x base)
+   +tau     theta=(0.12,)        q=  1.99  miss test  0.35%  area media 0.274 m2  (0.53x base)
+   stretch  theta=(0.8,)         q=  5.69  miss test  0.35%  area media 0.624 m2  (1.22x base)
+   pow      theta=(0.25,)        q=  0.56  miss test  0.69%  area media 0.263 m2  (0.51x base)
+   +tau+a   theta=(1.0, 0.1)     q=  2.17  miss test  0.35%  area media 0.263 m2  (0.51x base)
+
+== shyB_crossing k=3 tutti (n=33505, alpha=0.1000) ==
+   base     theta=()             q=  1.55  miss test  9.88%  area media 0.473 m2  (1.00x base)
+   cerchio  theta=()             q=  0.40  miss test 10.03%  area media 0.500 m2  (1.06x base)
+   +tau     theta=(0.2,)         q=  1.05  miss test 10.22%  area media 0.356 m2  (0.75x base)
+   stretch  theta=(0.9,)         q=  1.64  miss test  9.69%  area media 0.480 m2  (1.02x base)
+   pow      theta=(0.5,)         q=  0.75  miss test  9.80%  area media 0.371 m2  (0.78x base)
+   +tau+a   theta=(0.8, 0.2)     q=  1.15  miss test 10.21%  area media 0.346 m2  (0.73x base)
+
+== shyB_crossing k=6 tutti (n=30931, alpha=0.1000) ==
+   base     theta=()             q=  1.57  miss test 10.18%  area media 2.640 m2  (1.00x base)
+   cerchio  theta=()             q=  0.80  miss test 10.38%  area media 2.021 m2  (0.77x base)
+   +tau     theta=(0.3,)         q=  1.23  miss test 10.18%  area media 2.050 m2  (0.78x base)
+   stretch  theta=(0.7,)         q=  1.82  miss test 10.05%  area media 2.483 m2  (0.94x base)
+   pow      theta=(0.5,)         q=  1.06  miss test 10.05%  area media 1.761 m2  (0.67x base)
+   +tau+a   theta=(0.6, 0.2)     q=  1.73  miss test  9.81%  area media 2.158 m2  (0.82x base)
+
+== shyB_sidewalk k=1 tutti (n=34570, alpha=0.0167) ==
+   base     theta=()             q=  3.28  miss test  1.64%  area media 0.261 m2  (1.00x base)
+   cerchio  theta=()             q=  0.28  miss test  2.03%  area media 0.243 m2  (0.93x base)
+   +tau     theta=(0.08,)        q=  1.94  miss test  1.74%  area media 0.167 m2  (0.64x base)
+   stretch  theta=(0.7,)         q=  3.91  miss test  1.53%  area media 0.259 m2  (0.99x base)
+   pow      theta=(0.5,)         q=  0.84  miss test  1.70%  area media 0.164 m2  (0.63x base)
+   +tau+a   theta=(0.8, 0.06)    q=  2.41  miss test  1.67%  area media 0.165 m2  (0.63x base)
+
+== shyB_sidewalk k=1 vicini (n=3765, alpha=0.0167) ==
+   base     theta=()             q=  3.86  miss test  2.07%  area media 0.410 m2  (1.00x base)
+   cerchio  theta=()             q=  0.26  miss test  1.83%  area media 0.207 m2  (0.50x base)
+   +tau     theta=(0.12,)        q=  1.53  miss test  1.83%  area media 0.171 m2  (0.42x base)
+   stretch  theta=(0.8,)         q=  4.24  miss test  2.23%  area media 0.396 m2  (0.96x base)
+   pow      theta=(0.25,)        q=  0.45  miss test  1.83%  area media 0.175 m2  (0.43x base)
+   +tau+a   theta=(1.0, 0.1)     q=  1.67  miss test  1.99%  area media 0.164 m2  (0.40x base)
+
+== shyB_sidewalk k=3 tutti (n=32904, alpha=0.1000) ==
+   base     theta=()             q=  2.12  miss test 10.12%  area media 1.268 m2  (1.00x base)
+   cerchio  theta=()             q=  0.59  miss test  9.68%  area media 1.105 m2  (0.87x base)
+   +tau     theta=(0.3,)         q=  1.29  miss test  9.85%  area media 0.940 m2  (0.74x base)
+   stretch  theta=(0.6,)         q=  2.59  miss test 10.41%  area media 1.142 m2  (0.90x base)
+   pow      theta=(0.5,)         q=  1.05  miss test  9.87%  area media 0.921 m2  (0.73x base)
+   +tau+a   theta=(0.6, 0.2)     q=  1.91  miss test 10.39%  area media 0.900 m2  (0.71x base)
+
+== shyB_sidewalk k=6 tutti (n=30356, alpha=0.1000) ==
+   base     theta=()             q=  2.06  miss test  9.88%  area media 5.776 m2  (1.00x base)
+   cerchio  theta=()             q=  1.14  miss test 10.85%  area media 4.111 m2  (0.71x base)
+   +tau     theta=(0.3,)         q=  1.71  miss test  9.90%  area media 4.834 m2  (0.84x base)
+   stretch  theta=(0.7,)         q=  2.43  miss test  9.53%  area media 5.621 m2  (0.97x base)
+   pow      theta=(0.25,)        q=  1.29  miss test 10.50%  area media 3.858 m2  (0.67x base)
+   +tau+a   theta=(0.8, 0.2)     q=  2.07  miss test  9.58%  area media 5.072 m2  (0.88x base)
+
+== shyB k=1 tutti (n=59857, alpha=0.0167) ==
+   base     theta=()             q=  3.65  miss test  1.71%  area media 0.267 m2  (1.00x base)
+   cerchio  theta=()             q=  0.28  miss test  1.74%  area media 0.243 m2  (0.91x base)
+   +tau     theta=(0.08,)        q=  2.00  miss test  1.61%  area media 0.160 m2  (0.60x base)
+   stretch  theta=(0.9,)         q=  3.84  miss test  1.69%  area media 0.266 m2  (1.00x base)
+   pow      theta=(0.5,)         q=  0.87  miss test  1.60%  area media 0.160 m2  (0.60x base)
+   +tau+a   theta=(1.0, 0.1)     q=  1.78  miss test  1.61%  area media 0.163 m2  (0.61x base)
+
+== shyB k=1 vicini (n=4104, alpha=0.0167) ==
+   base     theta=()             q=  4.37  miss test  1.24%  area media 0.540 m2  (1.00x base)
+   cerchio  theta=()             q=  0.30  miss test  1.24%  area media 0.283 m2  (0.52x base)
+   +tau     theta=(0.08,)        q=  2.08  miss test  0.95%  area media 0.209 m2  (0.39x base)
+   stretch  theta=(0.6,)         q=  5.82  miss test  1.32%  area media 0.576 m2  (1.07x base)
+   pow      theta=(0.5,)         q=  0.95  miss test  0.95%  area media 0.232 m2  (0.43x base)
+   +tau+a   theta=(1.0, 0.1)     q=  1.83  miss test  1.02%  area media 0.201 m2  (0.37x base)
+
+== shyB k=3 tutti (n=52804, alpha=0.1000) ==
+   base     theta=()             q=  2.12  miss test 10.05%  area media 1.316 m2  (1.00x base)
+   cerchio  theta=()             q=  0.60  miss test  9.64%  area media 1.116 m2  (0.85x base)
+   +tau     theta=(0.3,)         q=  1.28  miss test  9.84%  area media 0.949 m2  (0.72x base)
+   stretch  theta=(0.7,)         q=  2.47  miss test 10.43%  area media 1.243 m2  (0.95x base)
+   pow      theta=(0.5,)         q=  1.06  miss test  9.74%  area media 0.933 m2  (0.71x base)
+   +tau+a   theta=(0.8, 0.2)     q=  1.67  miss test 10.31%  area media 0.932 m2  (0.71x base)
+
+== shyB k=6 tutti (n=41973, alpha=0.1000) ==
+   base     theta=()             q=  2.21  miss test  8.98%  area media 7.344 m2  (1.00x base)
+   cerchio  theta=()             q=  1.24  miss test  9.34%  area media 4.838 m2  (0.66x base)
+   +tau     theta=(0.3,)         q=  1.82  miss test  8.92%  area media 5.888 m2  (0.80x base)
+   stretch  theta=(0.8,)         q=  2.43  miss test  8.91%  area media 7.082 m2  (0.96x base)
+   pow      theta=(0.25,)        q=  1.38  miss test  9.10%  area media 4.479 m2  (0.61x base)
+   +tau+a   theta=(0.8, 0.2)     q=  2.20  miss test  8.77%  area media 6.300 m2  (0.86x base)

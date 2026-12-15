@@ -1,0 +1,22 @@
+
+=== normali (tre scene insieme), miss k=1 pedoni attivi
+  metodo  versione   vicini n vicini miss% lontani n lontani miss%
+  none    standard       8805       100.00     22492        100.00
+  none    candidato      6609       100.00     24459        100.00
+  aci     standard       9108         3.36     24171          1.15
+  aci     candidato      7040         3.57     24243          1.20
+  pid     standard       9257         3.73     23935          0.97
+  pid     candidato      6876         3.34     23828          1.05
+  mxbet   standard      10193         0.52     26239          8.24
+  mxbet   candidato      8292         0.46     25899          8.41
+
+=== stress (tre scene insieme), miss k=1 pedoni attivi
+  metodo  versione   vicini n vicini miss% lontani n lontani miss%
+  none    standard      16647       100.00     29134        100.00
+  none    candidato     14009       100.00     33839        100.00
+  aci     standard      20871         1.57     39272          1.78
+  aci     candidato     18226         1.64     42656          1.74
+  pid     standard      19184         2.29     32921          3.04
+  pid     candidato     15523         2.52     36171          2.94
+  mxbet   standard      22271         1.30     38173         14.54
+  mxbet   candidato     16616         1.48     39757         14.33

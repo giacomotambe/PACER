@@ -1,0 +1,150 @@
+
+=== crossing === colonne: none | rstop | rlim | gov | gcv0 | gcv05
+static N=12 (20 ep)
+   stop/min            -   |   9.2 |   3.7 |   -   |   0.9 |   3.6
+   stop da miss        -   |    30 |    11 |   -   |     4 |     7
+   contatti              0 |     0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               0.90 |  0.95 |  0.95 |  0.90 |  0.95 |  0.95
+   t_goal [s]           77 |   106 |    77 |    77 |    77 |    86
+   miss vicini k6 %   17.6 |  23.8 |  35.3 |  22.9 |  28.4 |  36.2
+bet    N=12 (20 ep)
+   stop/min            -   |   9.4 |   3.4 |   -   |   0.4 |   3.5
+   stop da miss        -   |    25 |    11 |   -   |     2 |     2
+   contatti              0 |     0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               0.95 |  0.95 |  0.95 |  0.95 |  0.95 |  0.95
+   t_goal [s]           71 |    70 |    73 |    71 |    71 |    78
+   miss vicini k6 %   16.6 |  20.7 |  23.5 |  18.8 |  16.7 |  29.8
+mbet   N=12 (20 ep)
+   stop/min            -   |   8.8 |   3.2 |   -   |   0.2 |   1.7
+   stop da miss        -   |     5 |     2 |   -   |     0 |     0
+   contatti              0 |     0 |     0 |     1 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               0.95 |  0.95 |  0.95 |  0.95 |  0.95 |  0.95
+   t_goal [s]           78 |    82 |    78 |    81 |    83 |    74
+   miss vicini k6 %    3.4 |   3.8 |   4.8 |   3.5 |   3.4 |   6.2
+static N=20 (20 ep)
+   stop/min            -   |  15.9 |   4.3 |   -   |   0.8 |   5.6
+   stop da miss        -   |    30 |     6 |   -   |     2 |     4
+   contatti              0 |     0 |     2 |     2 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           58 |    73 |    81 |    65 |    61 |    69
+   miss vicini k6 %   20.3 |  22.3 |  31.7 |  26.2 |  26.9 |  30.1
+bet    N=20 (20 ep)
+   stop/min            -   |  15.9 |   4.7 |   -   |   0.6 |   4.6
+   stop da miss        -   |    30 |     6 |   -   |     0 |     3
+   contatti              0 |     0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           63 |    61 |    80 |    59 |    60 |    69
+   miss vicini k6 %   15.5 |  18.5 |  21.4 |  17.5 |  17.8 |  23.8
+mbet   N=20 (20 ep)
+   stop/min            -   |  12.5 |   4.4 |   -   |   0.2 |   3.3
+   stop da miss        -   |     3 |     6 |   -   |     0 |     0
+   contatti              0 |     0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           64 |    68 |    90 |    65 |    65 |    73
+   miss vicini k6 %    3.0 |   3.4 |   4.8 |   4.1 |   3.9 |   3.7
+
+=== sidewalk === colonne: none | rstop | rlim | gov | gcv0 | gcv05
+static N=12 (20 ep)
+   stop/min            -   |  21.5 |   8.4 |   -   |   0.6 |   7.4
+   stop da miss        -   |    28 |     5 |   -   |     1 |     3
+   contatti              0 |     0 |     2 |     2 |     2 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           69 |    77 |   111 |    76 |    74 |    80
+   miss vicini k6 %   11.0 |  12.7 |  17.7 |  13.7 |  12.6 |  15.3
+bet    N=12 (20 ep)
+   stop/min            -   |  21.0 |   8.1 |   -   |   0.7 |   6.4
+   stop da miss        -   |    13 |     3 |   -   |     0 |     3
+   contatti              0 |     3 |     6 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           79 |    75 |   107 |    77 |    76 |    86
+   miss vicini k6 %    8.9 |   9.4 |  15.6 |  11.0 |  10.5 |  12.3
+mbet   N=12 (20 ep)
+   stop/min            -   |  20.0 |   7.9 |   -   |   0.3 |   5.6
+   stop da miss        -   |    20 |     4 |   -   |     0 |     0
+   contatti              0 |     1 |     4 |     0 |     0 |     0
+     di cui in moto    -   |     1 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           73 |    80 |   118 |    82 |    84 |    87
+   miss vicini k6 %    3.6 |   3.9 |   8.2 |   4.9 |   4.9 |   5.8
+static N=20 (20 ep)
+   stop/min            -   |  21.5 |   5.7 |   -   |   1.1 |   8.0
+   stop da miss        -   |    30 |     5 |   -   |     4 |     6
+   contatti              1 |     2 |     9 |     6 |     5 |     7
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]          122 |   120 |   263 |   122 |   111 |   154
+   miss vicini k6 %   12.0 |  12.7 |  18.7 |  14.1 |  14.1 |  15.7
+bet    N=20 (20 ep)
+   stop/min            -   |  20.2 |   5.1 |   -   |   0.9 |   7.2
+   stop da miss        -   |    34 |     6 |   -   |     2 |     2
+   contatti              0 |     4 |    20 |    11 |     5 |    22
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  0.90 |  1.00 |  1.00 |  1.00
+   t_goal [s]          125 |   138 |   243 |   134 |   139 |   167
+   miss vicini k6 %    8.5 |   9.4 |  15.1 |  11.1 |  10.7 |  12.5
+mbet   N=20 (20 ep)
+   stop/min            -   |  19.3 |   5.1 |   -   |   0.7 |   5.0
+   stop da miss        -   |    14 |     8 |   -   |     1 |     2
+   contatti              1 |     8 |    21 |     9 |    19 |    14
+     di cui in moto    -   |     2 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  0.85 |  1.00 |  1.00 |  1.00
+   t_goal [s]          131 |   159 |   275 |   143 |   155 |   202
+   miss vicini k6 %    3.3 |   4.1 |   6.9 |   5.7 |   5.8 |   6.1
+
+=== open === colonne: none | rstop | rlim | gov | gcv0 | gcv05
+static N=10 (20 ep)
+   stop/min            -   |  12.1 |   4.8 |   -   |   0.6 |   2.7
+   stop da miss        -   |     7 |     0 |   -   |     0 |     0
+   contatti              0 |     0 |     6 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           18 |    20 |    32 |    20 |    21 |    22
+   miss vicini k6 %    9.9 |  14.4 |  23.5 |  19.5 |  20.3 |  14.5
+bet    N=10 (20 ep)
+   stop/min            -   |  11.2 |   3.5 |   -   |   0.3 |   3.3
+   stop da miss        -   |     3 |     0 |   -   |     0 |     0
+   contatti              0 |     0 |     0 |     0 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           20 |    22 |    28 |    23 |    23 |    23
+   miss vicini k6 %   11.7 |  16.3 |  11.8 |  12.8 |  12.8 |  12.1
+mbet   N=10 (20 ep)
+   stop/min            -   |  10.1 |   4.7 |   -   |   0.4 |   1.9
+   stop da miss        -   |     1 |     1 |   -   |     0 |     0
+   contatti              0 |     0 |     2 |     2 |     0 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  1.00 |  1.00 |  1.00 |  1.00
+   t_goal [s]           23 |    23 |    26 |    23 |    23 |    24
+   miss vicini k6 %    3.3 |   1.5 |   3.4 |   4.8 |   4.2 |   5.4
+static N=20 (20 ep)
+   stop/min            -   |  15.0 |   3.3 |   -   |   0.5 |   3.3
+   stop da miss        -   |     6 |     0 |   -   |     0 |     0
+   contatti              0 |     0 |     6 |     1 |     1 |     0
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  0.85 |  1.00 |  1.00 |  1.00
+   t_goal [s]           31 |    31 |    59 |    32 |    32 |    35
+   miss vicini k6 %   10.9 |  12.2 |  15.7 |  13.7 |  15.0 |  14.4
+bet    N=20 (20 ep)
+   stop/min            -   |  10.8 |   3.3 |   -   |   0.2 |   2.8
+   stop da miss        -   |     1 |     0 |   -   |     0 |     0
+   contatti              1 |     6 |    13 |     2 |     3 |     2
+     di cui in moto    -   |     0 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  0.80 |  1.00 |  1.00 |  1.00
+   t_goal [s]           30 |    32 |    52 |    33 |    33 |    33
+   miss vicini k6 %   11.0 |   8.0 |   9.2 |   8.8 |   8.3 |  10.2
+mbet   N=20 (20 ep)
+   stop/min            -   |  11.4 |   3.1 |   -   |   0.1 |   1.6
+   stop da miss        -   |     2 |     1 |   -   |     0 |     0
+   contatti              0 |     3 |     8 |     3 |     3 |     5
+     di cui in moto    -   |     1 |     0 |     0 |     0 |     0
+   goal               1.00 |  1.00 |  0.75 |  1.00 |  1.00 |  1.00
+   t_goal [s]           36 |    39 |    57 |    40 |    41 |    43
+   miss vicini k6 %    1.6 |   1.4 |   2.3 |   1.0 |   1.3 |   1.4

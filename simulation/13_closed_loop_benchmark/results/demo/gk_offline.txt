@@ -1,0 +1,38 @@
+
+== shyB_crossing ==
+  k=1 g*=0.60 | g=1.00: miss 1.36% vic 5.17% area 0.103 (1.00x) | g=0.50: miss 1.32% vic 4.83% area 0.093 (0.90x) | g=0.60: miss 1.33% vic 5.52% area 0.086 (0.84x)
+  k=2 g*=0.45 | g=1.00: miss 9.40% vic 24.82% area 0.235 (1.00x) | g=0.50: miss 9.81% vic 38.13% area 0.124 (0.53x) | g=0.45: miss 9.82% vic 39.57% area 0.124 (0.53x)
+  k=3 g*=0.55 | g=1.00: miss 10.19% vic 41.58% area 0.466 (1.00x) | g=0.50: miss 10.22% vic 48.80% area 0.363 (0.78x) | g=0.55: miss 10.41% vic 48.80% area 0.356 (0.76x)
+  k=4 g*=0.50 | g=1.00: miss 9.01% vic 33.93% area 1.014 (1.00x) | g=0.50: miss 9.18% vic 45.00% area 0.738 (0.73x) | g=0.50: miss 9.18% vic 45.00% area 0.738 (0.73x)
+  k=5 g*=0.40 | g=1.00: miss 10.49% vic 39.86% area 1.560 (1.00x) | g=0.50: miss 10.52% vic 48.45% area 1.186 (0.76x) | g=0.40: miss 10.22% vic 48.45% area 1.209 (0.77x)
+  k=6 g*=0.40 | g=1.00: miss 9.65% vic 34.88% area 2.827 (1.00x) | g=0.50: miss 10.06% vic 42.70% area 1.784 (0.63x) | g=0.40: miss 9.92% vic 43.77% area 1.773 (0.63x)
+
+== shyB_sidewalk ==
+  k=1 g*=0.50 | g=1.00: miss 1.50% vic 3.50% area 0.255 (1.00x) | g=0.50: miss 1.61% vic 1.25% area 0.166 (0.65x) | g=0.50: miss 1.61% vic 1.25% area 0.166 (0.65x)
+  k=2 g*=0.45 | g=1.00: miss 9.06% vic 20.44% area 0.434 (1.00x) | g=0.50: miss 9.27% vic 21.08% area 0.318 (0.73x) | g=0.45: miss 9.25% vic 20.76% area 0.319 (0.74x)
+  k=3 g*=0.45 | g=1.00: miss 10.59% vic 22.42% area 1.264 (1.00x) | g=0.50: miss 10.38% vic 22.97% area 0.899 (0.71x) | g=0.45: miss 10.40% vic 22.50% area 0.897 (0.71x)
+  k=4 g*=0.50 | g=1.00: miss 10.54% vic 23.60% area 1.973 (1.00x) | g=0.50: miss 10.41% vic 23.68% area 1.619 (0.82x) | g=0.50: miss 10.41% vic 23.68% area 1.619 (0.82x)
+  k=5 g*=0.45 | g=1.00: miss 10.00% vic 22.03% area 3.243 (1.00x) | g=0.50: miss 10.29% vic 22.77% area 2.627 (0.81x) | g=0.45: miss 10.41% vic 23.01% area 2.609 (0.80x)
+  k=6 g*=0.35 | g=1.00: miss 9.32% vic 20.75% area 5.798 (1.00x) | g=0.50: miss 9.29% vic 21.66% area 4.062 (0.70x) | g=0.35: miss 9.24% vic 21.08% area 3.982 (0.69x)
+
+== shyB ==
+  k=1 g*=0.45 | g=1.00: miss 1.64% vic 3.68% area 0.275 (1.00x) | g=0.50: miss 1.85% vic 2.51% area 0.156 (0.57x) | g=0.45: miss 1.86% vic 2.58% area 0.155 (0.56x)
+  k=2 g*=0.40 | g=1.00: miss 10.25% vic 16.88% area 0.466 (1.00x) | g=0.50: miss 10.18% vic 20.00% area 0.316 (0.68x) | g=0.40: miss 10.25% vic 19.53% area 0.312 (0.67x)
+  k=3 g*=0.40 | g=1.00: miss 10.37% vic 21.17% area 1.291 (1.00x) | g=0.50: miss 10.42% vic 24.74% area 0.900 (0.70x) | g=0.40: miss 10.45% vic 24.50% area 0.899 (0.70x)
+  k=4 g*=0.40 | g=1.00: miss 9.77% vic 20.41% area 2.480 (1.00x) | g=0.50: miss 9.95% vic 23.45% area 1.809 (0.73x) | g=0.40: miss 10.17% vic 23.20% area 1.782 (0.72x)
+  k=5 g*=0.45 | g=1.00: miss 9.42% vic 19.63% area 4.100 (1.00x) | g=0.50: miss 9.43% vic 22.31% area 3.066 (0.75x) | g=0.45: miss 9.43% vic 22.50% area 3.025 (0.74x)
+  k=6 g*=0.35 | g=1.00: miss 9.89% vic 22.56% area 7.260 (1.00x) | g=0.50: miss 10.36% vic 25.12% area 4.436 (0.61x) | g=0.35: miss 10.29% vic 24.64% area 4.296 (0.59x)
+
+== tutte ==
+  k=1 g*=0.60 | g=1.00: miss 1.66% vic 3.49% area 0.213 (1.00x) | g=0.50: miss 1.65% vic 2.16% area 0.141 (0.66x) | g=0.60: miss 1.66% vic 2.37% area 0.140 (0.65x)
+  k=2 g*=0.50 | g=1.00: miss 9.86% vic 20.38% area 0.379 (1.00x) | g=0.50: miss 9.93% vic 24.14% area 0.258 (0.68x) | g=0.50: miss 9.93% vic 24.14% area 0.258 (0.68x)
+  k=3 g*=0.50 | g=1.00: miss 10.12% vic 23.32% area 1.012 (1.00x) | g=0.50: miss 10.03% vic 26.71% area 0.748 (0.74x) | g=0.50: miss 10.03% vic 26.71% area 0.748 (0.74x)
+  k=4 g*=0.45 | g=1.00: miss 9.69% vic 23.53% area 1.916 (1.00x) | g=0.50: miss 9.75% vic 25.72% area 1.472 (0.77x) | g=0.45: miss 9.79% vic 25.69% area 1.468 (0.77x)
+  k=5 g*=0.50 | g=1.00: miss 10.36% vic 26.82% area 2.964 (1.00x) | g=0.50: miss 10.12% vic 28.69% area 2.363 (0.80x) | g=0.50: miss 10.12% vic 28.69% area 2.363 (0.80x)
+  k=6 g*=0.40 | g=1.00: miss 9.91% vic 24.84% area 5.291 (1.00x) | g=0.50: miss 9.76% vic 27.04% area 3.570 (0.67x) | g=0.40: miss 9.81% vic 27.28% area 3.486 (0.66x)
+
+PACER_SIGMA_POW per orizzonte:
+  shyB_crossing: 0.60,0.45,0.55,0.50,0.40,0.40
+  shyB_sidewalk: 0.50,0.45,0.45,0.50,0.45,0.35
+  shyB: 0.45,0.40,0.40,0.40,0.45,0.35
+  tutte: 0.60,0.50,0.50,0.45,0.50,0.40

@@ -1,0 +1,7 @@
+score=apsn alpha_c=0.15 delta_c=0.1 T=600 reps=300
+dep   conf |           tupac            |           static           |           uncal            |           argmax          
+            |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size     |    P(viol) miscov size    
+cmd    0.0 |    0.000   0.066   1.40    |    0.493   0.150   1.15    |    1.000   0.900   0.10    |      nan   0.000   1.00   
+cmd    0.1 |    0.000   0.065   1.87    |    0.440   0.148   1.37    |    1.000   0.910   0.10    |      nan   0.101   1.00   
+cmd    0.2 |    0.000   0.029   2.70    |    0.483   0.149   1.67    |    1.000   0.920   0.10    |      nan   0.201   1.00   
+cmd    0.3 |    0.000   0.009   2.92    |    0.367   0.129   2.14    |    1.000   0.929   0.10    |      nan   0.300   1.00   

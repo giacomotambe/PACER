@@ -1,0 +1,94 @@
+{
+  "per_k": {
+    "1": {
+      "n_events": 1500,
+      "cov_kl": 0.9833333333333333,
+      "cov_bet": 0.954,
+      "area_kl_median": 0.008929405827075243,
+      "area_bet_median": 0.005538308527320623
+    },
+    "2": {
+      "n_events": 1500,
+      "cov_kl": 0.9873333333333333,
+      "cov_bet": 0.958,
+      "area_kl_median": 0.03007341269403696,
+      "area_bet_median": 0.018213244155049324
+    },
+    "3": {
+      "n_events": 1500,
+      "cov_kl": 0.9833333333333333,
+      "cov_bet": 0.964,
+      "area_kl_median": 0.046677855774760246,
+      "area_bet_median": 0.030304668471217155
+    },
+    "4": {
+      "n_events": 1500,
+      "cov_kl": 0.9846666666666667,
+      "cov_bet": 0.9626666666666667,
+      "area_kl_median": 0.09512383863329887,
+      "area_bet_median": 0.03854168951511383
+    },
+    "5": {
+      "n_events": 1500,
+      "cov_kl": 0.992,
+      "cov_bet": 0.9753333333333334,
+      "area_kl_median": 0.2863064408302307,
+      "area_bet_median": 0.0825750008225441
+    },
+    "6": {
+      "n_events": 1500,
+      "cov_kl": 0.9946666666666667,
+      "cov_bet": 0.962,
+      "area_kl_median": 0.5119200348854065,
+      "area_bet_median": 0.09242364019155502
+    },
+    "7": {
+      "n_events": 1500,
+      "cov_kl": 0.996,
+      "cov_bet": 0.9866666666666667,
+      "area_kl_median": 1.1507086753845215,
+      "area_bet_median": 0.3764885812997818
+    },
+    "8": {
+      "n_events": 1500,
+      "cov_kl": 0.9973333333333333,
+      "cov_bet": 0.9846666666666667,
+      "area_kl_median": 1.8267071843147278,
+      "area_bet_median": 0.5968585014343262
+    },
+    "9": {
+      "n_events": 1500,
+      "cov_kl": 0.9973333333333333,
+      "cov_bet": 0.9926666666666667,
+      "area_kl_median": 3.1127923727035522,
+      "area_bet_median": 2.005191922187805
+    },
+    "10": {
+      "n_events": 1500,
+      "cov_kl": 0.998,
+      "cov_bet": 0.9946666666666667,
+      "area_kl_median": 4.964772701263428,
+      "area_bet_median": 3.2678970098495483
+    },
+    "11": {
+      "n_events": 1500,
+      "cov_kl": 0.998,
+      "cov_bet": 0.9973333333333333,
+      "area_kl_median": 7.189040422439575,
+      "area_bet_median": 5.094902038574219
+    },
+    "12": {
+      "n_events": 1500,
+      "cov_kl": 0.9986666666666667,
+      "cov_bet": 0.9966666666666667,
+      "area_kl_median": 11.569555282592773,
+      "area_bet_median": 8.214393615722656
+    }
+  },
+  "overall_cov_kl": 0.9925555555555555,
+  "overall_cov_bet": 0.977388888888889,
+  "overall_area_kl_median_avg": 2.566050635611949,
+  "overall_area_bet_median_avg": 1.651944018395928,
+  "pct_area_reduction_bet_vs_kl": 35.62309350134963,
+  "nota": "Smoke test integrazione, 1 passaggio (no Monte Carlo), dati SFM reali, predictor.pt riusato senza retraining, stream k_dep=0 (max dipendenza, scenario piu' severo per la garanzia)."
+}

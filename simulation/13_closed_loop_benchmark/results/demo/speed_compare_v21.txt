@@ -1,0 +1,78 @@
+
+=== crossing === colonne: v19_soc0 | v20 | v21
+N=12 (20 ep)
+   solve medio ms             104.3 |   30.3 |   32.3
+   solve max ms                1311 |    316 |    288
+   ottimo %                    93.3 |   93.4 |   94.7
+   ripiego %                    6.5 |    6.5 |    5.1
+   infattibile %               0.18 |   0.14 |   0.18
+   stop/min                     0.7 |    1.0 |    1.0
+   contatti                       0 |      0 |      0
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     1.01 |   0.98 |   1.01
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                      57 |     57 |     56
+N=20 (20 ep)
+   solve medio ms             109.1 |   38.2 |   42.3
+   solve max ms                1081 |    249 |    325
+   ottimo %                    92.5 |   86.5 |   90.1
+   ripiego %                    7.4 |   13.3 |    9.7
+   infattibile %               0.09 |   0.15 |   0.15
+   stop/min                     1.0 |    0.9 |    1.0
+   contatti                       0 |      0 |      0
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     0.91 |   0.88 |   0.88
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                      63 |     67 |     65
+
+=== sidewalk === colonne: v19_soc0 | v20 | v21
+N=12 (20 ep)
+   solve medio ms             153.5 |   52.6 |   65.1
+   solve max ms                1158 |    309 |    476
+   ottimo %                    84.0 |   77.1 |   81.9
+   ripiego %                   15.9 |   22.8 |   18.0
+   infattibile %               0.08 |   0.05 |   0.10
+   stop/min                     3.1 |    2.5 |    2.8
+   contatti                       3 |      2 |      4
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     0.78 |   0.75 |   0.77
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                      76 |     78 |     77
+N=20 (20 ep)
+   solve medio ms             255.9 |   69.0 |  106.8
+   solve max ms                1565 |    456 |    658
+   ottimo %                    64.1 |   51.4 |   55.0
+   ripiego %                   35.8 |   48.5 |   44.8
+   infattibile %               0.13 |   0.12 |   0.16
+   stop/min                     2.9 |    2.3 |    2.9
+   contatti                       4 |      9 |      7
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     0.69 |   0.66 |   0.67
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                     121 |    154 |    146
+
+=== open === colonne: v19_soc0 | v20 | v21
+N=10 (20 ep)
+   solve medio ms             112.4 |   38.8 |   48.3
+   solve max ms                1260 |    333 |    319
+   ottimo %                    95.3 |   89.5 |   90.1
+   ripiego %                    4.6 |   10.2 |    9.7
+   infattibile %               0.10 |   0.31 |   0.20
+   stop/min                     2.2 |    1.4 |    1.4
+   contatti                       1 |      0 |      0
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     1.17 |   1.14 |   1.14
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                      19 |     20 |     20
+N=20 (20 ep)
+   solve medio ms             154.8 |   57.0 |   70.5
+   solve max ms                1871 |    540 |    534
+   ottimo %                    90.4 |   83.8 |   86.1
+   ripiego %                    9.3 |   15.9 |   13.6
+   infattibile %               0.33 |   0.33 |   0.33
+   stop/min                     2.8 |    2.9 |    3.4
+   contatti                       0 |      4 |      4
+     di cui in moto               0 |      0 |      0
+   distanza minima media m     0.81 |   0.84 |   0.82
+   goal                        1.00 |   1.00 |   1.00
+   t_goal s                      30 |     31 |     30

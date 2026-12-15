@@ -1,0 +1,232 @@
+[
+  {
+    "scenario": "A_iid",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 75.38528323173523,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.952810747015537,
+      "p05_min_cov": 0.938936674179144,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9539244816318546,
+      "median_qT_finite": 0.9542563249450317
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.907,
+      "mean_min_cov": 0.9278458321924409,
+      "p05_min_cov": 0.8871335043059275,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9381047682793214,
+      "median_qT_finite": 0.9389234602052055
+    },
+    "ville_direct_exceed_frac_betting": 0.093
+  },
+  {
+    "scenario": "B_cmd_chaotic_K1",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 75.6876893043518,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9524837822222668,
+      "p05_min_cov": 0.9393006952178106,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9535832561856493,
+      "median_qT_finite": 0.9538592363723194
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.9026666666666666,
+      "mean_min_cov": 0.9278235368686386,
+      "p05_min_cov": 0.8865380424074841,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.937979042284542,
+      "median_qT_finite": 0.9386074005933012
+    },
+    "ville_direct_exceed_frac_betting": 0.09733333333333333
+  },
+  {
+    "scenario": "B_cmd_chaotic_K10",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 76.34650135040283,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9528468795398227,
+      "p05_min_cov": 0.939402998764947,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9539648906878553,
+      "median_qT_finite": 0.9544851704206888
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.8946666666666667,
+      "mean_min_cov": 0.9274714620977285,
+      "p05_min_cov": 0.8813150324111936,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.938130262204822,
+      "median_qT_finite": 0.9389403082937471
+    },
+    "ville_direct_exceed_frac_betting": 0.10533333333333333
+  },
+  {
+    "scenario": "B_cmd_chaotic_K97",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 76.50046968460083,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9525305728895184,
+      "p05_min_cov": 0.9395430022969092,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9536175788058671,
+      "median_qT_finite": 0.9539768006683407
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.9063333333333333,
+      "mean_min_cov": 0.9274865646299877,
+      "p05_min_cov": 0.8870267896441528,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9378353392323964,
+      "median_qT_finite": 0.9383506220706553
+    },
+    "ville_direct_exceed_frac_betting": 0.09366666666666666
+  },
+  {
+    "scenario": "B_cmd_chaotic_K997",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 74.49985647201538,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9526926054124621,
+      "p05_min_cov": 0.9396083811885038,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9538129379849145,
+      "median_qT_finite": 0.9543354390662417
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.9123333333333333,
+      "mean_min_cov": 0.9283404892282545,
+      "p05_min_cov": 0.8886378680666818,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9379597591443368,
+      "median_qT_finite": 0.9385677600445587
+    },
+    "ville_direct_exceed_frac_betting": 0.08766666666666667
+  },
+  {
+    "scenario": "C_ar1_copula_rho0.0",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 77.39683628082275,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9527399685860246,
+      "p05_min_cov": 0.9392358732624513,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.953841544137483,
+      "median_qT_finite": 0.9542374360446986
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.906,
+      "mean_min_cov": 0.9279016522593676,
+      "p05_min_cov": 0.8865509494437663,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9380588026435435,
+      "median_qT_finite": 0.9389576710386055
+    },
+    "ville_direct_exceed_frac_betting": 0.094
+  },
+  {
+    "scenario": "C_ar1_copula_rho0.3",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 78.00046801567078,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 1.0,
+      "mean_min_cov": 0.9522995352876175,
+      "p05_min_cov": 0.9366083506578323,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9537322325538659,
+      "median_qT_finite": 0.9543494043437214
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.839,
+      "mean_min_cov": 0.9228472359784138,
+      "p05_min_cov": 0.8710150468817401,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9367985578910694,
+      "median_qT_finite": 0.9380319589369771
+    },
+    "ville_direct_exceed_frac_betting": 0.161
+  },
+  {
+    "scenario": "C_ar1_copula_rho0.6",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 76.83162379264832,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.9983333333333333,
+      "mean_min_cov": 0.9503446721544462,
+      "p05_min_cov": 0.9287319813836582,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9531639054865803,
+      "median_qT_finite": 0.9540005241476553
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.69,
+      "mean_min_cov": 0.9064756521699306,
+      "p05_min_cov": 0.8160509349437824,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9322019957228644,
+      "median_qT_finite": 0.9350109606600501
+    },
+    "ville_direct_exceed_frac_betting": 0.31
+  },
+  {
+    "scenario": "C_ar1_copula_rho0.9",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 75.92387509346008,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.85,
+      "mean_min_cov": 0.9316557080602449,
+      "p05_min_cov": 0.8661798290711533,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9489304414337167,
+      "median_qT_finite": 0.952606638538656
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.26366666666666666,
+      "mean_min_cov": 0.8111134226130522,
+      "p05_min_cov": 0.5539866185464142,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.8811203329430937,
+      "median_qT_finite": 0.9016480558393594
+    },
+    "ville_direct_exceed_frac_betting": 0.7363333333333333
+  },
+  {
+    "scenario": "C_ar1_copula_rho0.97",
+    "n_reps": 3000,
+    "T": 800,
+    "seconds": 75.46033835411072,
+    "kl": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.49066666666666664,
+      "mean_min_cov": 0.868522020396913,
+      "p05_min_cov": 0.660424673071186,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.9359668817612916,
+      "median_qT_finite": 0.9466444427375471
+    },
+    "betting": {
+      "P_hat_min_cov_ge_1_minus_alpha": 0.13266666666666665,
+      "mean_min_cov": 0.6762044180510471,
+      "p05_min_cov": 0.2595331250870739,
+      "frac_finite_qT": 1.0,
+      "mean_qT_finite": 0.7566343750034132,
+      "median_qT_finite": 0.8102487791368185
+    },
+    "ville_direct_exceed_frac_betting": 0.8673333333333333
+  }
+]

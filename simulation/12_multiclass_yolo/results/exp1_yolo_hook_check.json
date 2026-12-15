@@ -1,0 +1,9 @@
+{
+  "n_img": 8008,
+  "n_box": 1366355,
+  "n_box_mismatch": 0,
+  "max_dconf": 0.0,
+  "n_cls_mismatch": 0,
+  "max_dxyxy": 0.0,
+  "ok": true
+}

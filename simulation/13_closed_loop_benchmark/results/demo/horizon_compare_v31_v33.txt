@@ -1,0 +1,78 @@
+
+=== crossing === colonne: v30 | v33_N6 | v32_N5 | v31_N4
+N=12 (20 ep)
+   solve medio ms              39.8 |   37.2 |   32.5 |   30.8
+   solve max ms                 624 |    882 |   1120 |   1011
+   ottimo %                    98.6 |   98.8 |   98.5 |   98.7
+   ripiego %                    1.1 |    1.1 |    1.4 |    1.3
+   infattibile %               0.26 |   0.15 |   0.18 |   0.07
+   stop/min                     0.8 |    0.9 |    0.7 |    0.9
+   contatti                       0 |      0 |      0 |      0
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.99 |   1.03 |   0.97 |   0.97
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      55 |     54 |     56 |     56
+N=20 (20 ep)
+   solve medio ms              49.2 |   45.3 |   38.4 |   34.1
+   solve max ms                 952 |    814 |   1231 |   1097
+   ottimo %                    98.2 |   97.8 |   98.2 |   98.3
+   ripiego %                    1.7 |    2.0 |    1.6 |    1.6
+   infattibile %               0.13 |   0.22 |   0.19 |   0.09
+   stop/min                     1.6 |    1.3 |    1.2 |    2.0
+   contatti                       0 |      0 |      0 |      0
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.86 |   0.91 |   0.85 |   0.86
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      63 |     64 |     62 |     63
+
+=== sidewalk === colonne: v30 | v33_N6 | v32_N5 | v31_N4
+N=12 (20 ep)
+   solve medio ms              66.6 |   58.5 |   47.0 |   37.7
+   solve max ms                1402 |   1116 |   1660 |   1526
+   ottimo %                    98.2 |   98.0 |   98.2 |   98.6
+   ripiego %                    1.8 |    1.9 |    1.7 |    1.4
+   infattibile %               0.05 |   0.06 |   0.12 |   0.06
+   stop/min                     3.9 |    4.4 |    4.4 |    4.7
+   contatti                       0 |      1 |      0 |      2
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.78 |   0.82 |   0.83 |   0.74
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      73 |     68 |     68 |     71
+N=20 (20 ep)
+   solve medio ms              79.9 |   69.6 |   52.1 |   40.1
+   solve max ms                1480 |   1315 |   1397 |   1648
+   ottimo %                    97.4 |   96.8 |   97.9 |   98.7
+   ripiego %                    2.4 |    2.9 |    2.0 |    1.2
+   infattibile %               0.18 |   0.30 |   0.12 |   0.16
+   stop/min                     4.5 |    4.8 |    5.3 |    5.7
+   contatti                       2 |      3 |      4 |      5
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.72 |   0.71 |   0.70 |   0.71
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                     103 |    100 |    101 |    101
+
+=== open === colonne: v30 | v33_N6 | v32_N5 | v31_N4
+N=10 (20 ep)
+   solve medio ms              54.2 |   47.4 |   38.4 |   33.1
+   solve max ms                1051 |    896 |   1130 |   1276
+   ottimo %                    98.1 |   98.6 |   99.3 |   99.3
+   ripiego %                    1.5 |    1.0 |    0.6 |    0.5
+   infattibile %               0.42 |   0.43 |   0.11 |   0.21
+   stop/min                     2.2 |    2.2 |    2.4 |    2.6
+   contatti                       0 |      0 |      0 |      0
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     1.15 |   1.16 |   1.14 |   1.16
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      19 |     19 |     19 |     19
+N=20 (20 ep)
+   solve medio ms              80.8 |   70.9 |   52.1 |   39.8
+   solve max ms                 987 |    658 |    879 |   1265
+   ottimo %                    99.2 |   98.9 |   99.3 |   99.3
+   ripiego %                    0.6 |    0.8 |    0.5 |    0.5
+   infattibile %               0.21 |   0.28 |   0.22 |   0.15
+   stop/min                     3.6 |    3.0 |    3.0 |    3.1
+   contatti                       0 |      1 |      4 |      4
+     di cui in moto               0 |      0 |      0 |      0
+   distanza minima media m     0.81 |   0.81 |   0.86 |   0.88
+   goal                        1.00 |   1.00 |   1.00 |   1.00
+   t_goal s                      28 |     29 |     27 |     26

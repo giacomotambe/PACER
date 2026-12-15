@@ -1,0 +1,40 @@
+
+=== sidewalk, pedoni reattivi (20 episodi comuni)
+  configurazione            goal  t_goal fermo% ep cont.fermo ep moto min d p5
+  standard                  100%    73.0   20.7             1       0     0.60
+  occupazione (v53)         100%    86.3   13.8             0       0     0.69
+  selettore orig. (v54)     100%    98.5   19.7             1       0     0.65
+  veloce, non tarato        100%   102.5   15.8             1       0     0.62
+  B tau1.5 r0.9 act0.3      100%   106.3   15.2             1       0     0.66
+  D tau2.5 r1.2 act0.3      100%   103.7   17.1             0       0     0.63
+  C tau1.0 r0.9 act1.0      100%   122.6   17.9             0       0     0.65
+
+=== sidewalk, pedoni che ignorano il robot (20 episodi comuni)
+  configurazione            goal  t_goal fermo% ep cont.fermo ep moto min d p5
+  standard                  100%    83.2   31.7            20       2     0.06
+  occupazione (v53)         100%    87.0   17.4            17       0     0.06
+  selettore orig. (v54)     100%   101.8   20.6            18       0     0.06
+  veloce, non tarato        100%    99.2   23.9            19       0     0.06
+  B tau1.5 r0.9 act0.3      100%   105.2   21.5            19       0     0.08
+  D tau2.5 r1.2 act0.3      100%    99.0   20.6            17       0     0.09
+  C tau1.0 r0.9 act1.0      100%   106.2   19.5            16       0     0.17
+
+=== open, pedoni reattivi (20 episodi comuni)
+  configurazione            goal  t_goal fermo% ep cont.fermo ep moto min d p5
+  standard                  100%    22.2   11.9             0       0     0.73
+  occupazione (v53)         100%    18.1    3.2             0       0     0.76
+  selettore orig. (v54)     100%    27.4   14.7             0       0     0.83
+  veloce, non tarato        100%    23.7    8.4             0       0     0.98
+  B tau1.5 r0.9 act0.3      100%    29.3    6.5             0       0     0.77
+  D tau2.5 r1.2 act0.3      100%    26.4    6.4             0       0     0.89
+  C tau1.0 r0.9 act1.0      100%    28.4    8.4             0       0     0.84
+
+=== open, pedoni che ignorano il robot (20 episodi comuni)
+  configurazione            goal  t_goal fermo% ep cont.fermo ep moto min d p5
+  standard                  100%    24.9   23.9            14       0     0.08
+  occupazione (v53)         100%    20.1   11.0             7       0     0.14
+  selettore orig. (v54)     100%    25.9   13.1             8       0     0.10
+  veloce, non tarato        100%    24.6   13.8             8       0     0.06
+  B tau1.5 r0.9 act0.3      100%    30.2    8.9             3       0     0.07
+  D tau2.5 r1.2 act0.3      100%    29.1   11.1             4       0     0.21
+  C tau1.0 r0.9 act1.0      100%    29.7    7.3             3       0     0.43

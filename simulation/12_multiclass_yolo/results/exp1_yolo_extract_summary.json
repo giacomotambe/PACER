@@ -1,0 +1,354 @@
+{
+  "0.05": {
+    "tau_det": 0.05,
+    "n_det": 151001,
+    "TP": 36076,
+    "FP": 76708,
+    "IGN": 38217,
+    "precision": 0.31986806639239607,
+    "recall": {
+      "tutti": {
+        "pedone": 0.7585876198779424,
+        "ciclista": 0.6713106295149639,
+        "veicolo": 0.8201950298836111,
+        "totale": 0.7981769104827647
+      },
+      "facili": {
+        "pedone": 0.8410778697220455,
+        "ciclista": 0.6841186736474695,
+        "veicolo": 0.9244348762109795,
+        "totale": 0.8841042893187553
+      }
+    },
+    "A": {
+      "n_TP": 36076,
+      "class_error": 0.03198802527996452,
+      "class_error_per_true": {
+        "pedone": 0.006895759108148489,
+        "ciclista": 0.8032282859338971,
+        "veicolo": 0.0018792667024622228
+      },
+      "n_per_true": {
+        "pedone": 8701,
+        "ciclista": 1301,
+        "veicolo": 26074
+      },
+      "confusion": {
+        "pedone": {
+          "pedone": 8641,
+          "ciclista": 1019,
+          "veicolo": 39
+        },
+        "ciclista": {
+          "pedone": 33,
+          "ciclista": 256,
+          "veicolo": 10
+        },
+        "veicolo": {
+          "pedone": 27,
+          "ciclista": 26,
+          "veicolo": 26025
+        }
+      },
+      "ECE_toplabel": 0.4324389846435303,
+      "ECE_per_class": {
+        "pedone": 0.10247070878802689,
+        "ciclista": 0.03258173948231024,
+        "veicolo": 0.32820092971364156
+      },
+      "mean_sum_kappa": 0.5367466220160212
+    },
+    "B": {
+      "n_TP": 36076,
+      "class_error": 0.0028273644528218206,
+      "class_error_per_true": {
+        "vru": 0.005298940211957609,
+        "veicolo": 0.0018792667024622228
+      },
+      "n_per_true": {
+        "vru": 10002,
+        "veicolo": 26074
+      },
+      "confusion": {
+        "vru": {
+          "vru": 9949,
+          "veicolo": 49
+        },
+        "veicolo": {
+          "vru": 53,
+          "veicolo": 26025
+        }
+      },
+      "ECE_toplabel": 0.461599645470673,
+      "ECE_per_class": {
+        "vru": 0.13549702844378597,
+        "veicolo": 0.32820092971364156
+      },
+      "mean_sum_kappa": 0.5363020418425726
+    }
+  },
+  "0.1": {
+    "tau_det": 0.1,
+    "n_det": 92157,
+    "TP": 34216,
+    "FP": 38291,
+    "IGN": 19650,
+    "precision": 0.47189926489856154,
+    "recall": {
+      "tutti": {
+        "pedone": 0.7159546643417611,
+        "ciclista": 0.6130030959752322,
+        "veicolo": 0.7806228373702422,
+        "totale": 0.7570246471082791
+      },
+      "facili": {
+        "pedone": 0.8038404413324847,
+        "ciclista": 0.6282722513089005,
+        "veicolo": 0.8981700753498385,
+        "totale": 0.8526492851135408
+      }
+    },
+    "A": {
+      "n_TP": 34216,
+      "class_error": 0.030044423661444938,
+      "class_error_per_true": {
+        "pedone": 0.003896736483195324,
+        "ciclista": 0.813973063973064,
+        "veicolo": 0.0011686009026434557
+      },
+      "n_per_true": {
+        "pedone": 8212,
+        "ciclista": 1188,
+        "veicolo": 24816
+      },
+      "confusion": {
+        "pedone": {
+          "pedone": 8180,
+          "ciclista": 959,
+          "veicolo": 22
+        },
+        "ciclista": {
+          "pedone": 18,
+          "ciclista": 221,
+          "veicolo": 7
+        },
+        "veicolo": {
+          "pedone": 14,
+          "ciclista": 8,
+          "veicolo": 24787
+        }
+      },
+      "ECE_toplabel": 0.4000969926934767,
+      "ECE_per_class": {
+        "pedone": 0.09125759887630402,
+        "ciclista": 0.03082087357839434,
+        "veicolo": 0.3070092512705883
+      },
+      "mean_sum_kappa": 0.5709122762747134
+    },
+    "B": {
+      "n_TP": 34216,
+      "class_error": 0.0014905307458498948,
+      "class_error_per_true": {
+        "vru": 0.002340425531914894,
+        "veicolo": 0.0011686009026434557
+      },
+      "n_per_true": {
+        "vru": 9400,
+        "veicolo": 24816
+      },
+      "confusion": {
+        "vru": {
+          "vru": 9378,
+          "veicolo": 29
+        },
+        "veicolo": {
+          "vru": 22,
+          "veicolo": 24787
+        }
+      },
+      "ECE_toplabel": 0.4286508856090719,
+      "ECE_per_class": {
+        "vru": 0.12250147721904138,
+        "veicolo": 0.3070092512705883
+      },
+      "mean_sum_kappa": 0.5704892715103704
+    }
+  },
+  "0.25": {
+    "tau_det": 0.25,
+    "n_det": 46135,
+    "TP": 29755,
+    "FP": 11162,
+    "IGN": 5218,
+    "precision": 0.7272038516997825,
+    "recall": {
+      "tutti": {
+        "pedone": 0.6290322580645161,
+        "ciclista": 0.5061919504643962,
+        "veicolo": 0.678169235608682,
+        "totale": 0.6583255896278596
+      },
+      "facili": {
+        "pedone": 0.718968809675366,
+        "ciclista": 0.5218150087260035,
+        "veicolo": 0.8259418729817007,
+        "totale": 0.7744322960470984
+      }
+    },
+    "A": {
+      "n_TP": 29755,
+      "class_error": 0.02732313896824063,
+      "class_error_per_true": {
+        "pedone": 0.0015246015246015245,
+        "ciclista": 0.8063200815494393,
+        "veicolo": 0.0005102277471125747
+      },
+      "n_per_true": {
+        "pedone": 7215,
+        "ciclista": 981,
+        "veicolo": 21559
+      },
+      "confusion": {
+        "pedone": {
+          "pedone": 7204,
+          "ciclista": 791,
+          "veicolo": 8
+        },
+        "ciclista": {
+          "pedone": 8,
+          "ciclista": 190,
+          "veicolo": 3
+        },
+        "veicolo": {
+          "pedone": 3,
+          "ciclista": 0,
+          "veicolo": 21548
+        }
+      },
+      "ECE_toplabel": 0.33267130448664084,
+      "ECE_per_class": {
+        "pedone": 0.07413209903198321,
+        "ciclista": 0.028535388840912296,
+        "veicolo": 0.25661407999903413
+      },
+      "mean_sum_kappa": 0.6407359900645516
+    },
+    "B": {
+      "n_TP": 29755,
+      "class_error": 0.0004705091581246849,
+      "class_error_per_true": {
+        "vru": 0.00036603221083455345,
+        "veicolo": 0.0005102277471125747
+      },
+      "n_per_true": {
+        "vru": 8196,
+        "veicolo": 21559
+      },
+      "confusion": {
+        "vru": {
+          "vru": 8193,
+          "veicolo": 11
+        },
+        "veicolo": {
+          "vru": 3,
+          "veicolo": 21548
+        }
+      },
+      "ECE_toplabel": 0.3595239342967569,
+      "ECE_per_class": {
+        "vru": 0.10347021778115444,
+        "veicolo": 0.25661407999903413
+      },
+      "mean_sum_kappa": 0.6404334704791461
+    }
+  },
+  "0.5": {
+    "tau_det": 0.5,
+    "n_det": 26030,
+    "TP": 22482,
+    "FP": 2563,
+    "IGN": 985,
+    "precision": 0.8976642044320223,
+    "recall": {
+      "tutti": {
+        "pedone": 0.48875326939843067,
+        "ciclista": 0.34004127966976266,
+        "veicolo": 0.5101289713746461,
+        "totale": 0.49741138988450817
+      },
+      "facili": {
+        "pedone": 0.5670485890091237,
+        "ciclista": 0.3507853403141361,
+        "veicolo": 0.6688912809472551,
+        "totale": 0.6182001682085786
+      }
+    },
+    "A": {
+      "n_TP": 22482,
+      "class_error": 0.023440975002224,
+      "class_error_per_true": {
+        "pedone": 0.00017838030681412772,
+        "ciclista": 0.7890743550834598,
+        "veicolo": 0.000369982117530986
+      },
+      "n_per_true": {
+        "pedone": 5606,
+        "ciclista": 659,
+        "veicolo": 16217
+      },
+      "confusion": {
+        "pedone": {
+          "pedone": 5605,
+          "ciclista": 520,
+          "veicolo": 4
+        },
+        "ciclista": {
+          "pedone": 1,
+          "ciclista": 139,
+          "veicolo": 2
+        },
+        "veicolo": {
+          "pedone": 0,
+          "ciclista": 0,
+          "veicolo": 16211
+        }
+      },
+      "ECE_toplabel": 0.2492181334400854,
+      "ECE_per_class": {
+        "pedone": 0.057131057412595755,
+        "ciclista": 0.024669966193345116,
+        "veicolo": 0.1905539745220084
+      },
+      "mean_sum_kappa": 0.7277204244990393
+    },
+    "B": {
+      "n_TP": 22482,
+      "class_error": 0.0002668801708033093,
+      "class_error_per_true": {
+        "vru": 0.0,
+        "veicolo": 0.000369982117530986
+      },
+      "n_per_true": {
+        "vru": 6265,
+        "veicolo": 16217
+      },
+      "confusion": {
+        "vru": {
+          "vru": 6265,
+          "veicolo": 6
+        },
+        "veicolo": {
+          "vru": 0,
+          "veicolo": 16211
+        }
+      },
+      "ECE_toplabel": 0.27239222827150605,
+      "ECE_per_class": {
+        "vru": 0.08231579157293585,
+        "veicolo": 0.1905539745220084
+      },
+      "mean_sum_kappa": 0.727600718038384
+    }
+  }
+}

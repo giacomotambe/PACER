@@ -1,0 +1,15 @@
+
+=== crossing (60 coppie) ===   v42 -> v43
+ aci    episodi con contatto in moto  2 ->  0 | cicli  2 ->  0 | contatti totali 286 -> 359 | goal 100% -> 100% | t_goal a coppie +4.2 s | irrisolvibile 9.54% -> 7.91% | v_robot ai contatti v43 []
+ mbet   episodi con contatto in moto  0 ->  2 | cicli  0 ->  2 | contatti totali 290 -> 291 | goal 100% -> 100% | t_goal a coppie +0.7 s | irrisolvibile 2.08% -> 2.04% | v_robot ai contatti v43 [0.27, 0.4]
+ mfbet  episodi con contatto in moto  0 ->  0 | cicli  0 ->  0 | contatti totali 263 -> 286 | goal 100% -> 100% | t_goal a coppie -0.3 s | irrisolvibile 2.05% -> 1.94% | v_robot ai contatti v43 []
+
+=== sidewalk (60 coppie) ===   v42 -> v43
+ aci    episodi con contatto in moto  4 ->  7 | cicli  6 ->  8 | contatti totali 2233 -> 2291 | goal 100% -> 100% | t_goal a coppie +4.8 s | irrisolvibile 4.35% -> 3.91% | v_robot ai contatti v43 [0.45, 0.62, 0.62, 0.4, 0.81, 0.21, 0.4, 0.6]
+ mbet   episodi con contatto in moto  5 ->  3 | cicli  8 ->  4 | contatti totali 1895 -> 2061 | goal 100% -> 95% | t_goal a coppie +8.5 s | irrisolvibile 2.54% -> 7.17% | v_robot ai contatti v43 [0.4, 0.22, 0.06, 0.39]
+ mfbet  episodi con contatto in moto  4 ->  5 | cicli  6 ->  7 | contatti totali 2157 -> 2196 | goal 100% -> 100% | t_goal a coppie -2.9 s | irrisolvibile 3.05% -> 2.64% | v_robot ai contatti v43 [0.23, 1.0, 0.4, 0.63, 0.24, 0.64, 0.6]
+
+=== open (60 coppie) ===   v42 -> v43
+ aci    episodi con contatto in moto  0 ->  1 | cicli  0 ->  1 | contatti totali 228 -> 220 | goal 100% -> 100% | t_goal a coppie -3.8 s | irrisolvibile 5.03% -> 4.06% | v_robot ai contatti v43 [0.2]
+ mbet   episodi con contatto in moto  0 ->  1 | cicli  0 ->  1 | contatti totali 249 -> 231 | goal 100% -> 100% | t_goal a coppie -0.9 s | irrisolvibile 1.96% -> 2.11% | v_robot ai contatti v43 [0.2]
+ mfbet  episodi con contatto in moto  1 ->  3 | cicli  1 ->  3 | contatti totali 224 -> 219 | goal 100% -> 100% | t_goal a coppie -1.8 s | irrisolvibile 1.52% -> 1.65% | v_robot ai contatti v43 [0.4, 0.25, 0.4]

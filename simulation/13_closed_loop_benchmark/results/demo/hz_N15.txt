@@ -1,0 +1,40 @@
+
+=== base N=15 (6.0 s) {'W_OCC': 0.0}
+  scenario                  goal fermo stop@d  min d   lat c mov c fer brake solve med/max  note
+  frontale 0.8 y+0.0        12.5     1   None   1.05  1.05     0     0     0   113/1827ms  {}
+  frontale 1.3 y+0.0        14.5     5   0.74   0.66  0.66     0     0     1    40/ 498ms  {'fallback_stop': 1}
+  frontale 0.8 y+0.2        12.6     1   None   1.03  1.22     0     0     0    75/ 234ms  {}
+  frontale 1.3 y+0.2        14.4     5   0.71   0.67  0.47     0     0     1    38/ 375ms  {'fallback_stop': 1}
+  frontale 0.8 y-0.3        12.4     1   None   1.11  0.81     0     0     0    73/ 201ms  {}
+  frontale 1.3 y-0.3        14.3     5    0.7   0.67  0.37     0     0     1    31/ 376ms  {'fallback_stop': 1}
+  incrocio 90 lag+0.0       14.3     4   0.86   0.79  1.37     0     0     0    89/ 351ms  {}
+  incrocio 90 lag-0.8       16.0     6   0.56   0.17  2.33     0     1     1    84/ 387ms  {}
+  incrocio 90 lag+0.8       15.2     7    0.7   0.17  0.08     0     1     5    75/ 464ms  {'fallback_stop': 1}
+  incrocio 60 lag+0.0       13.4     3   None   1.05  1.05     0     0     0    81/ 346ms  {'fallback_stop': 1}
+  incrocio 60 lag-0.8       12.6     1   None   1.06  1.05     0     0     0    79/ 399ms  {}
+  incrocio 60 lag+0.8       14.8     6   0.99   0.64  0.53     0     0     0    97/ 323ms  {}
+  incrocio 120 lag+0.0      14.8     6   0.72   0.48  0.05     0     1     4    56/ 282ms  {'fallback_stop': 1}
+  incrocio 120 lag-0.8      13.0     1   None   1.02  1.67     0     0     0    65/ 293ms  {}
+  incrocio 120 lag+0.8      12.4     1   None   1.24  0.74     0     0     0    73/ 290ms  {}
+  da dietro 1.5             14.8     6   0.65   0.11  0.01     0     1     2    30/ 359ms  {'fallback_stop': 1}
+  fermo in mezzo            12.6     1   None   1.06  1.14     0     0     0    95/ 344ms  {}
+
+=== occ60 N=15 (6.0 s) {'W_OCC': 60.0, 'OCC_INFL': 1.3}
+  scenario                  goal fermo stop@d  min d   lat c mov c fer brake solve med/max  note
+  frontale 0.8 y+0.0        12.6     1   None   1.24  1.23     0     0     0   111/1114ms  {}
+  frontale 1.3 y+0.0        13.3     3   None   1.13  1.13     0     0     0    35/ 387ms  {'fallback_stop': 1}
+  frontale 0.8 y+0.2        12.7     1   None   1.22  1.41     0     0     0    77/ 308ms  {}
+  frontale 1.3 y+0.2        12.9     2   None   1.19  0.99     0     0     0    36/ 404ms  {'fallback_stop': 1}
+  frontale 0.8 y-0.3        12.5     1   None   1.30  0.99     0     0     0    79/ 303ms  {}
+  frontale 1.3 y-0.3        13.2     2   None   1.11  1.41     0     0     0    31/ 509ms  {'fallback_stop': 1}
+  incrocio 90 lag+0.0       12.9     1   None   1.25  1.68     0     0     0    77/ 589ms  {}
+  incrocio 90 lag-0.8       13.2     3   None   1.32  0.66     0     0     0    55/ 399ms  {'fallback_stop': 1}
+  incrocio 90 lag+0.8       12.5     1   None   1.43  0.88     0     0     0    69/ 445ms  {}
+  incrocio 60 lag+0.0       15.7     2   1.83   1.26  1.99     0     0     0    61/ 591ms  {}
+  incrocio 60 lag-0.8       12.8     1   None   1.23  1.22     0     0     0    43/ 203ms  {}
+  incrocio 60 lag+0.8       15.3     5   2.67   1.04  0.83     0     0     0    39/ 423ms  {}
+  incrocio 120 lag+0.0      15.4     4    3.7   1.04  0.33     0     0     0    44/ 329ms  {}
+  incrocio 120 lag-0.8      14.6     4   None   1.36  0.05     0     0     0    11/ 265ms  {}
+  incrocio 120 lag+0.8      12.5     1   None   1.36   0.9     0     0     0    57/ 369ms  {}
+  da dietro 1.5             15.3     4   1.74   1.39  1.13     0     0     0    10/ 384ms  {}
+  fermo in mezzo            12.7     1   None   1.31  1.38     0     0     0    75/ 153ms  {}

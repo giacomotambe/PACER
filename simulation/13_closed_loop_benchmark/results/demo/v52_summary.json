@@ -1,0 +1,128 @@
+{
+ "crossing": {
+  "reattivi (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 55.65,
+   "stopped": 7.601078167115903,
+   "estop_ev": 70,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.6702913164003236,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reattivi (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 58.0,
+   "stopped": 13.637931034482758,
+   "estop_ev": 177,
+   "contacts": 200,
+   "ep_contact": 36,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.08956861088912768,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ },
+ "sidewalk": {
+  "reattivi (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 75.74,
+   "stopped": 23.144969632954844,
+   "estop_ev": 238,
+   "contacts": 2,
+   "ep_contact": 1,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.618497975993405,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reattivi (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 81.85,
+   "stopped": 30.97128894318876,
+   "estop_ev": 588,
+   "contacts": 847,
+   "ep_contact": 39,
+   "ep_moving": 3,
+   "ep_moving_robot": 1,
+   "vmax": 0.8451265950390803,
+   "min_d_p5": 0.0220371559308815,
+   "cats": {
+    "covered": 3,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ },
+ "open": {
+  "reattivi (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 21.590000000000003,
+   "stopped": 12.135247799907365,
+   "estop_ev": 36,
+   "contacts": 3,
+   "ep_contact": 2,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.7128447985283196,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reattivi (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 25.009999999999998,
+   "stopped": 24.430227908836464,
+   "estop_ev": 147,
+   "contacts": 192,
+   "ep_contact": 29,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.06255235687075929,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ }
+}

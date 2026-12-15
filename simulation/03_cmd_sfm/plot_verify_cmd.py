@@ -1,0 +1,44 @@
+"""Verifica CMD (verify_cmd.py) — figura riassuntiva.
+results/verify_cmd_summary.json -> figures/verify_cmd.png
+"""
+import json
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt   # noqa: E402
+
+d = json.load(open("results/verify_cmd_summary.json"))
+autocorr = d["test_B_autocorrelation"]
+testA = d["test_A_predictability"]
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
+
+ax = axes[0]
+lags = [a["lag"] for a in autocorr]
+vals = [a["autocorr"] for a in autocorr]
+band = autocorr[0]["band_2se"]
+colors = ["#d62728" if a["significant"] else "#1f77b4" for a in autocorr]
+ax.bar(lags, vals, color=colors)
+ax.axhline(band, color="k", ls=":", lw=1)
+ax.axhline(-band, color="k", ls=":", lw=1, label=f"banda ±{band:.3f}")
+ax.axhline(0, color="gray", lw=0.8)
+ax.set_xlabel("lag")
+ax.set_ylabel("autocorrelazione di R_s")
+ax.set_title("Test B (screening lineare):\nsolo lag-1 lievemente oltre banda")
+ax.legend(fontsize=8)
+
+ax = axes[1]
+labels = ["continuo\n(R_s)"] + [f"indicatore\nr≤{k}" for k in testA["r2_binary_observed"]]
+obs = [testA["r2_continuous_observed"]] + list(testA["r2_binary_observed"].values())
+pvals = [testA["r2_continuous_p_perm"]] + list(testA["r2_binary_p_perm"].values())
+bars = ax.bar(labels, obs, color="#1f77b4")
+for i, (b, p) in enumerate(zip(bars, pvals)):
+    ax.text(b.get_x() + b.get_width() / 2, b.get_height(), f"p={p:.2f}",
+            ha="center", va="bottom", fontsize=8)
+ax.set_ylabel("R² osservato (predicibilità di R_s da F_{s-1})")
+ax.set_title("Test A (predicibilità, calibrato per\npermutazione): nessun p<0.05")
+
+fig.suptitle("Verifica empirica di (CMD) sullo stream SFM baseline (k_dep=0)", fontsize=11)
+fig.tight_layout(rect=[0, 0, 1, 0.93])
+fig.savefig("figures/verify_cmd.png", dpi=140)
+print("salvato figures/verify_cmd.png")

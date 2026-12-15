@@ -1,0 +1,516 @@
+{
+ "base": {
+  "frontale 0.8 y+0.0": {
+   "t_goal": 14.8,
+   "stopped": 6,
+   "cycles": 37,
+   "min_d": 0.36319952526005006,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.36,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 2,
+   "first_stop_d": 0.68
+  },
+  "frontale 1.3 y+0.0": {
+   "t_goal": 14.3,
+   "stopped": 5,
+   "cycles": 36,
+   "min_d": 0.008391109309183901,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.0,
+   "status": {
+    "optimal": 36
+   },
+   "brakes": 1,
+   "first_stop_d": 0.67
+  },
+  "frontale 0.8 y+0.2": {
+   "t_goal": 14.7,
+   "stopped": 6,
+   "cycles": 37,
+   "min_d": 0.46398826620503536,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.26,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 2,
+   "first_stop_d": 0.71
+  },
+  "frontale 1.3 y+0.2": {
+   "t_goal": 14.3,
+   "stopped": 5,
+   "cycles": 36,
+   "min_d": 0.22267956551499565,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.02,
+   "status": {
+    "optimal": 36
+   },
+   "brakes": 2,
+   "first_stop_d": 0.7
+  },
+  "frontale 0.8 y-0.3": {
+   "t_goal": 14.7,
+   "stopped": 6,
+   "cycles": 37,
+   "min_d": 0.519418643563102,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.22,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 2,
+   "first_stop_d": 0.74
+  },
+  "frontale 1.3 y-0.3": {
+   "t_goal": 14.3,
+   "stopped": 5,
+   "cycles": 36,
+   "min_d": 0.334151151478754,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.03,
+   "status": {
+    "optimal": 36
+   },
+   "brakes": 2,
+   "first_stop_d": 0.74
+  },
+  "incrocio 90 lag+0.0": {
+   "t_goal": 14.6,
+   "stopped": 6,
+   "cycles": 37,
+   "min_d": 0.4645654056346299,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.08,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 3,
+   "first_stop_d": 0.82
+  },
+  "incrocio 90 lag-0.8": {
+   "t_goal": 13.8,
+   "stopped": 3,
+   "cycles": 35,
+   "min_d": 0.7870050271094238,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.18,
+   "status": {
+    "optimal": 35
+   },
+   "brakes": 0,
+   "first_stop_d": 0.79
+  },
+  "incrocio 90 lag+0.8": {
+   "t_goal": 14.7,
+   "stopped": 6,
+   "cycles": 37,
+   "min_d": 0.33171175745892056,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.08,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 0,
+   "first_stop_d": 0.76
+  },
+  "incrocio 60 lag+0.0": {
+   "t_goal": 14.4,
+   "stopped": 5,
+   "cycles": 37,
+   "min_d": 0.5625348663127671,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.14,
+   "status": {
+    "optimal": 37
+   },
+   "brakes": 4,
+   "first_stop_d": 0.71
+  },
+  "incrocio 60 lag-0.8": {
+   "t_goal": 13.5,
+   "stopped": 2,
+   "cycles": 34,
+   "min_d": 0.841904374162279,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.28,
+   "status": {
+    "optimal": 34
+   },
+   "brakes": 0,
+   "first_stop_d": 0.9
+  },
+  "incrocio 60 lag+0.8": {
+   "t_goal": 14.9,
+   "stopped": 6,
+   "cycles": 38,
+   "min_d": 0.10664020144178632,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.11,
+   "status": {
+    "optimal": 38
+   },
+   "brakes": 2,
+   "first_stop_d": 0.79
+  },
+  "incrocio 120 lag+0.0": {
+   "t_goal": 15.1,
+   "stopped": 7,
+   "cycles": 38,
+   "min_d": 0.3820451068723969,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.1,
+   "status": {
+    "optimal": 38
+   },
+   "brakes": 5,
+   "first_stop_d": 1.01
+  },
+  "incrocio 120 lag-0.8": {
+   "t_goal": 15.1,
+   "stopped": 6,
+   "cycles": 38,
+   "min_d": 0.38375605511767086,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.63,
+   "status": {
+    "optimal": 38
+   },
+   "brakes": 4,
+   "first_stop_d": 0.84
+  },
+  "incrocio 120 lag+0.8": {
+   "t_goal": 14.8,
+   "stopped": 6,
+   "cycles": 38,
+   "min_d": 0.2796078494543065,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.17,
+   "status": {
+    "optimal": 38
+   },
+   "brakes": 3,
+   "first_stop_d": 0.7
+  },
+  "da dietro 1.5": {
+   "t_goal": 14.3,
+   "stopped": 5,
+   "cycles": 36,
+   "min_d": 0.11088336240640774,
+   "c_mov": 0,
+   "c_still": 1,
+   "v_c": 0.0,
+   "lat_pass": 0.01,
+   "status": {
+    "optimal": 36
+   },
+   "brakes": 2,
+   "first_stop_d": 0.94
+  },
+  "fermo in mezzo": {
+   "t_goal": null,
+   "stopped": 50,
+   "cycles": 63,
+   "min_d": 0.7257483836580378,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.63,
+   "status": {
+    "optimal": 63
+   },
+   "brakes": 0,
+   "first_stop_d": 0.84
+  }
+ },
+ "occ60": {
+  "frontale 0.8 y+0.0": {
+   "t_goal": 12.8,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.0360671084358577,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.03,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "frontale 1.3 y+0.0": {
+   "t_goal": 12.6,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.0145873844316922,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.01,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "frontale 0.8 y+0.2": {
+   "t_goal": 12.5,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.1347106456655185,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.93,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "frontale 1.3 y+0.2": {
+   "t_goal": 12.5,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.0826700174875066,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.88,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "frontale 0.8 y-0.3": {
+   "t_goal": 12.5,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.1525483568166348,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.85,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "frontale 1.3 y-0.3": {
+   "t_goal": 12.5,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.1052676414321692,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.81,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 90 lag+0.0": {
+   "t_goal": 12.9,
+   "stopped": 1,
+   "cycles": 33,
+   "min_d": 1.1204115750982755,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.52,
+   "status": {
+    "optimal": 33
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 90 lag-0.8": {
+   "t_goal": 15.8,
+   "stopped": 1,
+   "cycles": 40,
+   "min_d": 0.9792750620862584,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 4.11,
+   "status": {
+    "optimal": 40
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 90 lag+0.8": {
+   "t_goal": 12.4,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.2859881803767357,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.61,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 60 lag+0.0": {
+   "t_goal": 18.7,
+   "stopped": 1,
+   "cycles": 47,
+   "min_d": 0.9946775991287783,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 6.03,
+   "status": {
+    "optimal": 47
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 60 lag-0.8": {
+   "t_goal": 15.2,
+   "stopped": 3,
+   "cycles": 39,
+   "min_d": 1.206294794524275,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 2.5,
+   "status": {
+    "optimal": 39
+   },
+   "brakes": 0,
+   "first_stop_d": 1.3
+  },
+  "incrocio 60 lag+0.8": {
+   "t_goal": 12.4,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.3389118401960178,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.58,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 120 lag+0.0": {
+   "t_goal": 12.6,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.097907624812155,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.14,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 120 lag-0.8": {
+   "t_goal": 13.1,
+   "stopped": 1,
+   "cycles": 33,
+   "min_d": 1.0230212384218234,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.73,
+   "status": {
+    "optimal": 33
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "incrocio 120 lag+0.8": {
+   "t_goal": 12.4,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.2072799184767704,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 0.72,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "da dietro 1.5": {
+   "t_goal": 12.7,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.3448755399042442,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.2,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  },
+  "fermo in mezzo": {
+   "t_goal": 12.6,
+   "stopped": 1,
+   "cycles": 32,
+   "min_d": 1.223969281874779,
+   "c_mov": 0,
+   "c_still": 0,
+   "v_c": 0.0,
+   "lat_pass": 1.12,
+   "status": {
+    "optimal": 32
+   },
+   "brakes": 0,
+   "first_stop_d": null
+  }
+ }
+}

@@ -1,0 +1,24 @@
+
+=== shyN_crossing: 35405 righe k=1, vicini 2%, raggiungibili in un ciclo (d<2.24) 2% ===
+   schema                                        q vic  q lon miss vic miss tutti area vic m2 area tutti
+   static (un solo quantile, marginale)           2.72   2.72    6.86%      1.47%       0.166      0.101
+   mstatic (alpha1 in ogni gruppo)                4.58   2.60    0.71%      1.50%       0.471      0.100
+   marginale ottimo (a_vic 0.0591, a_lon 0.0156)   3.18   2.67    4.49%      1.50%       0.227      0.098
+   vicini alpha1, lontani alpha 0.05              4.58   1.87    0.71%      4.73%       0.471      0.057
+   vicini alpha1, lontani alpha 0.1               4.58   1.51    0.71%      9.70%       0.471      0.041
+
+=== shyN_sidewalk: 34570 righe k=1, vicini 11%, raggiungibili in un ciclo (d<2.24) 8% ===
+   schema                                        q vic  q lon miss vic miss tutti area vic m2 area tutti
+   static (un solo quantile, marginale)           3.22   3.22    3.20%      1.77%       0.280      0.253
+   mstatic (alpha1 in ogni gruppo)                4.33   3.03    1.15%      1.81%       0.507      0.253
+   marginale ottimo (a_vic 0.0276, a_lon 0.0153)   3.60   3.09    2.15%      1.83%       0.349      0.243
+   vicini alpha1, lontani alpha 0.05              4.33   2.23    1.15%      4.59%       0.507      0.163
+   vicini alpha1, lontani alpha 0.1               4.33   1.78    1.15%      8.87%       0.507      0.123
+
+=== shyN: 59857 righe k=1, vicini 7%, raggiungibili in un ciclo (d<2.24) 5% ===
+   schema                                        q vic  q lon miss vic miss tutti area vic m2 area tutti
+   static (un solo quantile, marginale)           3.66   3.66    3.05%      1.66%       0.368      0.268
+   mstatic (alpha1 in ogni gruppo)                4.27   3.57    1.52%      1.67%       0.503      0.265
+   marginale ottimo (a_vic 0.0188, a_lon 0.0165)   4.24   3.58    1.57%      1.66%       0.494      0.266
+   vicini alpha1, lontani alpha 0.05              4.27   2.52    1.52%      4.80%       0.503      0.150
+   vicini alpha1, lontani alpha 0.1               4.27   1.97    1.52%      9.44%       0.503      0.105

@@ -1,0 +1,30 @@
+=== sidewalk, reattivi (40 episodi)
+  standard                 t   75.7  percorso  65.7 m  fermo  23.1%  cont fermo 1  moto 0  min d p5 0.62
+  occupazione (v53)        t   87.8  percorso  88.1 m  fermo  14.5%  cont fermo 0  moto 0  min d p5 0.66
+  v60 incontro+goal        t   62.9  percorso  70.6 m  fermo  13.8%  cont fermo 2  moto 0  min d p5 0.61
+  v60 + selettore          t   63.7  percorso  71.5 m  fermo  12.7%  cont fermo 2  moto 0  min d p5 0.65
+=== open, reattivi (40 episodi)
+  standard                 t   21.6  percorso  22.9 m  fermo  12.1%  cont fermo 2  moto 0  min d p5 0.71
+  occupazione (v53)        t   19.3  percorso  25.0 m  fermo   5.2%  cont fermo 1  moto 0  min d p5 0.69
+  v60 incontro+goal        t   18.9  percorso  24.9 m  fermo   4.9%  cont fermo 1  moto 0  min d p5 0.80
+  v60 + selettore          t   20.8  percorso  25.9 m  fermo   7.4%  cont fermo 2  moto 0  min d p5 0.74
+=== crossing, reattivi (40 episodi)
+  standard                 t   55.6  percorso  65.0 m  fermo   7.6%  cont fermo 0  moto 0  min d p5 0.67
+  occupazione (v53)        t   52.4  percorso  68.7 m  fermo   5.7%  cont fermo 0  moto 0  min d p5 0.76
+  v60 incontro+goal        t   51.7  percorso  68.4 m  fermo   5.2%  cont fermo 0  moto 0  min d p5 0.82
+  v60 + selettore          t   51.4  percorso  67.8 m  fermo   4.8%  cont fermo 0  moto 0  min d p5 0.93
+=== sidewalk, non reattivi (40 episodi)
+  standard                 t   81.9  percorso  65.9 m  fermo  31.0%  cont fermo 39  moto 3  min d p5 0.02
+  occupazione (v53)        t   88.6  percorso  86.4 m  fermo  17.6%  cont fermo 32  moto 1  min d p5 0.05
+  v60 incontro+goal        t   68.5  percorso  71.6 m  fermo  18.3%  cont fermo 36  moto 2  min d p5 0.06
+  v60 + selettore          t   68.2  percorso  72.0 m  fermo  17.4%  cont fermo 33  moto 0  min d p5 0.11
+=== open, non reattivi (40 episodi)
+  standard                 t   25.0  percorso  22.9 m  fermo  24.4%  cont fermo 29  moto 0  min d p5 0.06
+  occupazione (v53)        t   21.8  percorso  25.0 m  fermo  13.3%  cont fermo 20  moto 1  min d p5 0.15
+  v60 incontro+goal        t   21.6  percorso  24.9 m  fermo  13.8%  cont fermo 18  moto 1  min d p5 0.12
+  v60 + selettore          t   22.6  percorso  26.1 m  fermo  13.1%  cont fermo 14  moto 0  min d p5 0.09
+=== crossing, non reattivi (40 episodi)
+  standard                 t   58.0  percorso  64.1 m  fermo  13.6%  cont fermo 36  moto 0  min d p5 0.09
+  occupazione (v53)        t   52.6  percorso  67.7 m  fermo   7.1%  cont fermo 17  moto 0  min d p5 0.19
+  v60 incontro+goal        t   52.5  percorso  67.8 m  fermo   7.0%  cont fermo 19  moto 1  min d p5 0.14
+  v60 + selettore          t   52.2  percorso  67.1 m  fermo   6.9%  cont fermo 14  moto 0  min d p5 0.11

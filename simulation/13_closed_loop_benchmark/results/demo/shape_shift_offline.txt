@@ -1,0 +1,15 @@
+
+== crossing: q sul D_cal normale, miss sullo stress (v45 base mbet) ==
+  k=1 (alpha 0.017): base1: area 0.097 miss stress  7.83% (vic  4.80%) | pow0.5: area 0.085 miss stress 11.03% (vic  7.38%) | shape0.5: area 0.095 miss stress  7.80% (vic  4.55%) | shape0.25: area 0.095 miss stress  7.85% (vic  4.67%)
+  k=3 (alpha 0.100): base1: area 0.470 miss stress 19.19% (vic 14.78%) | pow0.5: area 0.363 miss stress 28.94% (vic 24.97%) | shape0.5: area 0.462 miss stress 19.30% (vic 14.27%) | shape0.25: area 0.458 miss stress 19.50% (vic 14.90%)
+  k=6 (alpha 0.100): base1: area 2.740 miss stress 26.31% (vic 21.10%) | pow0.5: area 1.797 miss stress 39.26% (vic 33.42%) | shape0.5: area 2.673 miss stress 26.70% (vic 20.55%) | shape0.25: area 2.650 miss stress 26.84% (vic 20.55%)
+
+== sidewalk: q sul D_cal normale, miss sullo stress (v45 base mbet) ==
+  k=1 (alpha 0.017): base1: area 0.257 miss stress  3.81% (vic  3.81%) | pow0.5: area 0.162 miss stress  5.85% (vic  6.08%) | shape0.5: area 0.246 miss stress  3.99% (vic  3.95%) | shape0.25: area 0.244 miss stress  4.05% (vic  3.96%)
+  k=3 (alpha 0.100): base1: area 1.288 miss stress 12.90% (vic 13.52%) | pow0.5: area 0.913 miss stress 20.23% (vic 21.51%) | shape0.5: area 1.231 miss stress 13.46% (vic 14.06%) | shape0.25: area 1.201 miss stress 13.93% (vic 14.67%)
+  k=6 (alpha 0.100): base1: area 5.584 miss stress 19.30% (vic 20.02%) | pow0.5: area 3.934 miss stress 28.66% (vic 29.53%) | shape0.5: area 5.469 miss stress 19.49% (vic 20.12%) | shape0.25: area 5.434 miss stress 19.59% (vic 20.26%)
+
+== open: q sul D_cal normale, miss sullo stress (v45 base mbet) ==
+  k=1 (alpha 0.017): base1: area 0.268 miss stress  3.55% (vic  3.78%) | pow0.5: area 0.159 miss stress  6.25% (vic  7.41%) | shape0.5: area 0.262 miss stress  3.52% (vic  3.64%) | shape0.25: area 0.261 miss stress  3.57% (vic  3.78%)
+  k=3 (alpha 0.100): base1: area 1.329 miss stress 13.41% (vic 12.59%) | pow0.5: area 0.933 miss stress 20.10% (vic 20.69%) | shape0.5: area 1.301 miss stress 13.43% (vic 12.89%) | shape0.25: area 1.298 miss stress 13.51% (vic 12.89%)
+  k=6 (alpha 0.100): base1: area 7.220 miss stress 18.98% (vic 18.07%) | pow0.5: area 4.447 miss stress 29.67% (vic 28.23%) | shape0.5: area 7.064 miss stress 18.88% (vic 18.59%) | shape0.25: area 7.023 miss stress 19.05% (vic 19.10%)

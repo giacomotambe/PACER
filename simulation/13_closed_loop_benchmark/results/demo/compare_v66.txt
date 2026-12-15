@@ -1,0 +1,15 @@
+
+=== stress, crossing
+  D_cal shyB   n 40 t   70.1 fermo  17.8% ep cont 35 ep moto  2 (verso p. 0, vmax 1.00) miss vicini  2.39% lontani 19.18% area k1 0.24 p5 0.05
+  D_cal shyBS  n 40 t   68.0 fermo  17.5% ep cont 28 ep moto  2 (verso p. 1, vmax 0.40) miss vicini  1.35% lontani 13.76% area k1 0.39 p5 0.08
+  D_cal shyS   n 40 t   74.4 fermo  20.0% ep cont 31 ep moto  5 (verso p. 4, vmax 1.00) miss vicini  0.75% lontani  9.46% area k1 0.66 p5 0.07
+
+=== stress, sidewalk
+  D_cal shyB   n 40 t  127.1 fermo  38.1% ep cont 40 ep moto  4 (verso p. 3, vmax 0.40) miss vicini  1.41% lontani 12.98% area k1 0.45 p5 0.03
+  D_cal shyBS  n 40 t  127.8 fermo  37.3% ep cont 40 ep moto  8 (verso p. 4, vmax 0.80) miss vicini  1.29% lontani 11.21% area k1 0.45 p5 0.02
+  D_cal shyS   n 40 t  129.7 fermo  37.0% ep cont 40 ep moto  3 (verso p. 2, vmax 0.40) miss vicini  1.19% lontani  9.46% area k1 0.47 p5 0.02
+
+=== stress, open
+  D_cal shyB   n 40 t   27.3 fermo  23.9% ep cont 26 ep moto  0 (verso p. 0, vmax 0.00) miss vicini  1.83% lontani 12.76% area k1 0.36 p5 0.08
+  D_cal shyBS  n 40 t   28.6 fermo  25.7% ep cont 29 ep moto  1 (verso p. 0, vmax 0.60) miss vicini  1.28% lontani 10.42% area k1 0.50 p5 0.11
+  D_cal shyS   n 40 t   30.5 fermo  27.4% ep cont 24 ep moto  0 (verso p. 0, vmax 0.00) miss vicini  1.41% lontani  8.08% area k1 0.63 p5 0.09

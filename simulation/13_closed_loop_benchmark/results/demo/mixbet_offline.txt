@@ -1,0 +1,20 @@
+
+=== crossing: vicini k=1, D_cal n=867, quantile empirico D_cal 4.37 ===
+  bet  delta 0.05 (oggi)   q avvio  4.86 | normale: q medio  4.79 (1.00x area) miss  0.64% (n=3778) | stress: q medio  4.83 (1.02x area) miss  1.63% (n=5153)
+  bet  delta 0.10          q avvio  4.73 | normale: q medio  4.74 (0.98x area) miss  0.64% (n=3778) | stress: q medio  4.77 (0.99x area) miss  1.69% (n=5153)
+  mix  delta 0.05          q avvio  4.86 | normale: q medio  4.83 (1.02x area) miss  0.64% (n=3778) | stress: q medio  4.91 (1.05x area) miss  1.59% (n=5153)
+  mix  delta 0.10          q avvio  4.73 | normale: q medio  4.74 (0.98x area) miss  0.64% (n=3778) | stress: q medio  4.78 (1.00x area) miss  1.69% (n=5153)
+
+=== sidewalk: vicini k=1, D_cal n=3765, quantile empirico D_cal 4.10 ===
+  bet  delta 0.05 (oggi)   q avvio  4.90 | normale: q medio  4.90 (1.00x area) miss  0.50% (n=15210) | stress: q medio  4.90 (1.00x area) miss  1.27% (n=37896)
+  bet  delta 0.10          q avvio  4.79 | normale: q medio  4.79 (0.96x area) miss  0.53% (n=15210) | stress: q medio  4.79 (0.96x area) miss  1.34% (n=37896)
+  mix  delta 0.05          q avvio  4.77 | normale: q medio  4.75 (0.94x area) miss  0.54% (n=15210) | stress: q medio  4.76 (0.94x area) miss  1.36% (n=37896)
+  mix  delta 0.10          q avvio  4.73 | normale: q medio  4.68 (0.91x area) miss  0.59% (n=15210) | stress: q medio  4.70 (0.92x area) miss  1.39% (n=37896)
+
+=== open: vicini k=1, D_cal n=4104, quantile empirico D_cal 4.24 ===
+  bet  delta 0.05 (oggi)   q avvio  4.89 | normale: q medio  4.89 (1.00x area) miss  0.73% (n=2723) | stress: q medio  4.89 (1.00x area) miss  1.47% (n=4147)
+  bet  delta 0.10          q avvio  4.87 | normale: q medio  4.87 (0.99x area) miss  0.73% (n=2723) | stress: q medio  4.88 (0.99x area) miss  1.47% (n=4147)
+  mix  delta 0.05          q avvio  4.74 | normale: q medio  4.74 (0.94x area) miss  0.77% (n=2723) | stress: q medio  4.74 (0.94x area) miss  1.59% (n=4147)
+  mix  delta 0.10          q avvio  4.70 | normale: q medio  4.69 (0.92x area) miss  0.84% (n=2723) | stress: q medio  4.70 (0.92x area) miss  1.69% (n=4147)
+
+alpha1 = 1.67%

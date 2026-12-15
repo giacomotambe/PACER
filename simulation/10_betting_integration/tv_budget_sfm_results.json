@@ -1,0 +1,86 @@
+{
+  "1": {
+    "n_online": 1500,
+    "budget_total": 14.059468568561343,
+    "budget_online_only": 1.6982231306722215,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 1.35587900753807
+  },
+  "2": {
+    "n_online": 1500,
+    "budget_total": 13.137749987226277,
+    "budget_online_only": 0.48570829738127597,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 4.74067481533374
+  },
+  "3": {
+    "n_online": 1500,
+    "budget_total": 13.895119890054316,
+    "budget_online_only": 0.42320437836335184,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 5.440834761442635
+  },
+  "4": {
+    "n_online": 1500,
+    "budget_total": 12.974173936453044,
+    "budget_online_only": 0.6714337501808686,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 3.429355602654444
+  },
+  "5": {
+    "n_online": 1500,
+    "budget_total": 12.465886155059867,
+    "budget_online_only": 1.604492026074161,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 1.4350866539536284
+  },
+  "6": {
+    "n_online": 1500,
+    "budget_total": 7.931933306414358,
+    "budget_online_only": 0.3603969087654909,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 6.3890256464223185
+  },
+  "7": {
+    "n_online": 1500,
+    "budget_total": 18.135841494556622,
+    "budget_online_only": 2.1277189944287658,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 1.0821847711202235
+  },
+  "8": {
+    "n_online": 1500,
+    "budget_total": 5.945233523105716,
+    "budget_online_only": 0.4066836640464795,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 5.661857843227471
+  },
+  "9": {
+    "n_online": 1500,
+    "budget_total": 25.281753737049968,
+    "budget_online_only": 3.9163852247827244,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 0.5879363139313728
+  },
+  "10": {
+    "n_online": 1500,
+    "budget_total": 21.772938312422422,
+    "budget_online_only": 3.6368055122218492,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 0.6331339647545017
+  },
+  "11": {
+    "n_online": 1500,
+    "budget_total": 22.985745071538147,
+    "budget_online_only": 4.269289207079628,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 0.539336873495415
+  },
+  "12": {
+    "n_online": 1500,
+    "budget_total": 19.336507711909725,
+    "budget_online_only": 3.2661048672306623,
+    "log_target": 2.302585092994046,
+    "margin_ratio": 0.7049942321498125
+  }
+}

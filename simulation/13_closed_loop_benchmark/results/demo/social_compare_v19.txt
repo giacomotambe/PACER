@@ -1,0 +1,90 @@
+
+=== crossing === colonne: sociale off | on
+N=12 (20 ep)
+   intrusioni <1.2m % cicli in moto     2.1 |    1.2
+   rallentamento indotto %             21.1 |   16.2
+   taglio davanti % cicli in moto       3.4 |    2.4
+   passa a sinistra (destra ok) %      46.0 |   44.5
+   distanza minima media m             1.01 |   1.04
+   stop/min                             0.7 |    0.6
+   contatti                               0 |      0
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                              57 |     55
+   lunghezza percorso m                64.7 |   66.1
+   rotazione totale rad                17.0 |   18.1
+   solve medio ms                       104 |    163
+N=20 (20 ep)
+   intrusioni <1.2m % cicli in moto     4.8 |    5.0
+   rallentamento indotto %             20.7 |   21.8
+   taglio davanti % cicli in moto       4.8 |    4.7
+   passa a sinistra (destra ok) %      52.1 |   47.2
+   distanza minima media m             0.91 |   0.88
+   stop/min                             1.0 |    1.1
+   contatti                               0 |      0
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                              63 |     65
+   lunghezza percorso m                65.0 |   67.0
+   rotazione totale rad                20.3 |   22.2
+   solve medio ms                       109 |    189
+
+=== sidewalk === colonne: sociale off | on
+N=12 (20 ep)
+   intrusioni <1.2m % cicli in moto     7.0 |    4.4
+   rallentamento indotto %             20.1 |   18.2
+   taglio davanti % cicli in moto       7.8 |    5.3
+   passa a sinistra (destra ok) %      50.8 |   50.1
+   distanza minima media m             0.78 |   0.79
+   stop/min                             3.1 |    2.6
+   contatti                               3 |      2
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                              76 |     72
+   lunghezza percorso m                65.8 |   67.2
+   rotazione totale rad                21.4 |   24.6
+   solve medio ms                       154 |    166
+N=20 (20 ep)
+   intrusioni <1.2m % cicli in moto     9.1 |    8.1
+   rallentamento indotto %             23.2 |   23.2
+   taglio davanti % cicli in moto      12.5 |   13.9
+   passa a sinistra (destra ok) %      46.6 |   47.7
+   distanza minima media m             0.69 |   0.72
+   stop/min                             2.9 |    2.5
+   contatti                               4 |      1
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                             121 |    134
+   lunghezza percorso m                66.9 |   67.9
+   rotazione totale rad                26.0 |   32.5
+   solve medio ms                       256 |    295
+
+=== open === colonne: sociale off | on
+N=10 (20 ep)
+   intrusioni <1.2m % cicli in moto     4.2 |    3.7
+   rallentamento indotto %             20.0 |   18.1
+   taglio davanti % cicli in moto       4.5 |    3.2
+   passa a sinistra (destra ok) %      44.3 |   40.6
+   distanza minima media m             1.17 |   1.13
+   stop/min                             2.2 |    1.2
+   contatti                               1 |      1
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                              19 |     20
+   lunghezza percorso m                22.7 |   23.0
+   rotazione totale rad                 3.5 |    4.3
+   solve medio ms                       112 |    157
+N=20 (20 ep)
+   intrusioni <1.2m % cicli in moto    10.8 |   10.5
+   rallentamento indotto %             25.0 |   24.9
+   taglio davanti % cicli in moto      10.8 |   10.6
+   passa a sinistra (destra ok) %      50.8 |   54.8
+   distanza minima media m             0.81 |   0.89
+   stop/min                             2.8 |    2.5
+   contatti                               0 |      0
+     di cui in moto                       0 |      0
+   goal                                1.00 |   1.00
+   t_goal s                              30 |     29
+   lunghezza percorso m                23.0 |   23.1
+   rotazione totale rad                 5.5 |    6.5
+   solve medio ms                       155 |    180

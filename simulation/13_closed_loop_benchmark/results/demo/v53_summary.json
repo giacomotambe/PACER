@@ -1,0 +1,368 @@
+{
+ "crossing": {
+  "reattivi std (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 55.65,
+   "stopped": 7.601078167115903,
+   "estop_ev": 70,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.6702913164003236,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi occ60 (v53)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 52.38000000000001,
+   "stopped": 5.689194348988163,
+   "estop_ev": 20,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.7646373109894675,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. std (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 58.0,
+   "stopped": 13.637931034482758,
+   "estop_ev": 177,
+   "contacts": 200,
+   "ep_contact": 36,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.08956861088912768,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. occ60": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 52.589999999999996,
+   "stopped": 7.09260315649363,
+   "estop_ev": 60,
+   "contacts": 57,
+   "ep_contact": 17,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.1875886207625328,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi strategia (v54)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 53.21,
+   "stopped": 5.186994925765833,
+   "estop_ev": 2,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.8685117908752683,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. strategia": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 52.34000000000001,
+   "stopped": 5.273213603362629,
+   "estop_ev": 17,
+   "contacts": 28,
+   "ep_contact": 8,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.1775763086704768,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ },
+ "sidewalk": {
+  "reattivi std (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 75.74,
+   "stopped": 23.144969632954844,
+   "estop_ev": 238,
+   "contacts": 2,
+   "ep_contact": 1,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.618497975993405,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi occ60 (v53)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 87.85,
+   "stopped": 14.536141149686966,
+   "estop_ev": 56,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.6639395781123258,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. std (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 81.85,
+   "stopped": 30.97128894318876,
+   "estop_ev": 588,
+   "contacts": 847,
+   "ep_contact": 39,
+   "ep_moving": 3,
+   "ep_moving_robot": 1,
+   "vmax": 0.8451265950390803,
+   "min_d_p5": 0.0220371559308815,
+   "cats": {
+    "covered": 3,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. occ60": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 88.63,
+   "stopped": 17.589980819135732,
+   "estop_ev": 194,
+   "contacts": 361,
+   "ep_contact": 32,
+   "ep_moving": 1,
+   "ep_moving_robot": 1,
+   "vmax": 0.34916053744535835,
+   "min_d_p5": 0.054264622207025624,
+   "cats": {
+    "covered": 1,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi strategia (v54)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 99.09,
+   "stopped": 18.851549096780705,
+   "estop_ev": 25,
+   "contacts": 7,
+   "ep_contact": 2,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.6346182936590371,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. strategia": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 101.62000000000002,
+   "stopped": 21.413107655973235,
+   "estop_ev": 189,
+   "contacts": 487,
+   "ep_contact": 37,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.060920281081140185,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ },
+ "open": {
+  "reattivi std (v51)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 21.590000000000003,
+   "stopped": 12.135247799907365,
+   "estop_ev": 36,
+   "contacts": 3,
+   "ep_contact": 2,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.7128447985283196,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi occ60 (v53)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 19.270000000000003,
+   "stopped": 5.241307732226258,
+   "estop_ev": 7,
+   "contacts": 1,
+   "ep_contact": 1,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.694175014245805,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. std (v52)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 25.009999999999998,
+   "stopped": 24.430227908836464,
+   "estop_ev": 147,
+   "contacts": 192,
+   "ep_contact": 29,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.06255235687075929,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. occ60": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 21.770000000000003,
+   "stopped": 13.275149288011024,
+   "estop_ev": 55,
+   "contacts": 79,
+   "ep_contact": 20,
+   "ep_moving": 1,
+   "ep_moving_robot": 0,
+   "vmax": 0.1999993072659576,
+   "min_d_p5": 0.14667599869652112,
+   "cats": {
+    "covered": 1,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "reattivi strategia (v54)": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 27.15,
+   "stopped": 13.333333333333334,
+   "estop_ev": 5,
+   "contacts": 0,
+   "ep_contact": 0,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.811834104640351,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  },
+  "non reatt. strategia": {
+   "n": 40,
+   "goal": 100.0,
+   "t_goal": 27.690000000000005,
+   "stopped": 13.795594077284218,
+   "estop_ev": 19,
+   "contacts": 73,
+   "ep_contact": 16,
+   "ep_moving": 0,
+   "ep_moving_robot": 0,
+   "vmax": 0.0,
+   "min_d_p5": 0.10283498634336234,
+   "cats": {
+    "covered": 0,
+    "miss": 0,
+    "inactive": 0,
+    "unpred": 0
+   },
+   "not_reached": []
+  }
+ }
+}
