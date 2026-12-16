@@ -15,6 +15,8 @@ di punteggi, dando una vera distribuzione empirica contro cui confrontare
 B (p-value di permutazione, non un'approssimazione normale).
 """
 import bisect
+import os
+import sys
 import json
 import math
 import time
@@ -84,7 +86,9 @@ def tv_budget(R, lam_hist, Y_hist, lag=3, win=5, n_folds=5, seed=0):
 
 
 t0 = time.time()
-data = np.load("/mnt/user-data/uploads/phd/Claude outputs/pacer-tupac-code/data_raw_atc/scores.npz")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+data = np.load(percorsi.SCORES_ATC)
 R_cal, R_test = data["R_cal"], data["R_test"]
 n0, n_test = int(data["n0"]), int(data["n_test"])
 print(f"n0={n0}, n_test={n_test}, H={H}")

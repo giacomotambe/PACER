@@ -23,11 +23,12 @@ from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "model_checkpoint"))
 from social_stgcnn import SocialSTGCNN  # noqa: E402
 
-PACER_ROOT = os.environ.get("PACER_ROOT") or os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+PACER_ROOT = os.environ.get("PACER_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 OUT = os.path.join(PACER_ROOT, "figures_updated")
-CHECKPOINT = os.path.join(HERE, "predictor.pt")
+CHECKPOINT = os.path.join(PACER_ROOT, "model_checkpoint", "predictor.pt")
 KITTI_RAW_DIR = os.environ.get("KITTI_RAW_DIR", "/home/claude/kitti/raw/training/label_02")
 OBS_LEN, PRED_LEN = 8, 12
 K_SHOW = 4

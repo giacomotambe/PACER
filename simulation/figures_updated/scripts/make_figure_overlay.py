@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-ROOT = os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 OUT = os.path.join(ROOT, "figures_updated")
 
 plt.rcParams.update({

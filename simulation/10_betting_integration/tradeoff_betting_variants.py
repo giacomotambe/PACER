@@ -13,8 +13,8 @@ import pickle
 import time
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "calibration"))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tupac_betting"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 from quantile_tupac_betting_variants import BettingQuantileTrackerV
 from quantile_tupac import HFunction, psi_bernoulli_kl, _u_s
@@ -53,7 +53,7 @@ def ellipse_area(Sigma, q):
 
 
 t0 = time.time()
-b = pickle.load(open("precompute_cache.pkl", "rb"))
+b = pickle.load(open(percorsi.CACHE_SFM, "rb"))
 cal_pools, n0, groups, cache = b["cal_pools"], b["n0"], b["groups"], b["cache"]
 print(f"cache: n0={n0}, {b['n_groups']} traiettorie, {b['n_windows']} finestre ({time.time()-t0:.1f}s)")
 

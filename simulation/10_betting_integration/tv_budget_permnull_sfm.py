@@ -19,7 +19,8 @@ import time
 import math
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 H, alpha, delta = 12, 0.1, 0.1
 alpha_win = alpha / H
@@ -86,7 +87,7 @@ def tv_budget(R, lam_hist, Y_hist, lag=3, win=5, n_folds=5, seed=0):
 
 
 t0 = time.time()
-b = pickle.load(open("precompute_cache.pkl", "rb"))
+b = pickle.load(open(percorsi.CACHE_SFM, "rb"))
 cal_pools, n0, groups, cache = b["cal_pools"], b["n0"], b["groups"], b["cache"]
 all_pids = list(groups.keys())
 

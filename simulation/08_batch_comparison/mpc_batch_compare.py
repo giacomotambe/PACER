@@ -30,11 +30,11 @@ import numpy as np
 import torch
 import yaml
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
-sys.path.insert(0, os.path.join(ROOT, "mpc"))
+ROOT = os.path.abspath(os.path.dirname(__file__))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+for _d in ("06_mpc_hard/mpc", "06_mpc_hard/experiment", "07_mpc_soft/mpc", "07_mpc_soft/experiment"):
+    sys.path.append(os.path.join(percorsi.SIM, _d))   # 06 prima: il controllo rigido e' il suo
 sys.path.insert(0, os.path.dirname(__file__))
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN   # noqa: E402
@@ -168,7 +168,7 @@ def run_one_mission(controller, mission_seed, model, pool_sorted0, s0, q_warmsta
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg = dict(cfg["sfm"])
     sfm_cfg.update(cfg["scenarios"]["open_field"])
     alpha, delta, H = cfg["alpha"], cfg["delta"], cfg["H"]
@@ -177,7 +177,7 @@ def main():
     print("== predittore riusato (results/predictor_open_field.pt) ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor_open_field.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_OPEN))
     model.eval()
 
     t0 = time.time()

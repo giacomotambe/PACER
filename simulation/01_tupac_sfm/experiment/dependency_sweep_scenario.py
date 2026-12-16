@@ -12,9 +12,8 @@ import numpy as np
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 sys.path.insert(0, os.path.dirname(__file__))
 
 from generate_dataset import generate_pool                     # noqa: E402
@@ -102,5 +101,5 @@ def run_sweep(cfg, scenario):
 
 if __name__ == "__main__":
     scenario = sys.argv[1] if len(sys.argv) > 1 else "open_field"
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     run_sweep(cfg, scenario)

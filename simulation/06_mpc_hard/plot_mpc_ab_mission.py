@@ -1,7 +1,12 @@
 """Missione A->B uniciclo NMPC + vincolo rigido TUPAC (§6 spec_mpc_unicycle.md).
-results/mpc_ab_mission_summary.json, results/mpc_ab_mission_log.npz
+results/mpc_ab_mission_threaded_summary.json, results/mpc_ab_mission_threaded_log.npz
 -> figures/mpc_ab_mission.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib
@@ -9,8 +14,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt   # noqa: E402
 from matplotlib.patches import Ellipse   # noqa: E402
 
-summary = json.load(open("results/mpc_ab_mission_summary.json"))
-d = np.load("results/mpc_ab_mission_log.npz", allow_pickle=True)
+summary = json.load(open("results/mpc_ab_mission_threaded_summary.json"))
+d = np.load("results/mpc_ab_mission_threaded_log.npz", allow_pickle=True)
 t, robot_xy = d["t"], d["robot_xy"]
 min_real_dist, status = d["min_real_dist"], d["status"]
 frames = [f for f in d["frames"] if f["status"] != "warmup"]   # solo fase di guida

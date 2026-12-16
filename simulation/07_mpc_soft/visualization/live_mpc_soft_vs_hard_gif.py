@@ -29,7 +29,9 @@ import matplotlib.pyplot as plt   # noqa: E402
 import matplotlib.cm as cm          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from ellipse import covariance_ellipse_patch   # noqa: E402
 
 S = 18.0
@@ -143,8 +145,8 @@ def main():
                            "suboptimal": "solver non converso del tutto (comunque un'azione valida)",
                            "warmup": "warm-up: robot fermo in A"}
 
-    make_gif(os.path.join(ROOT, "results/mpc_ab_mission_threaded_log.npz"),
-              os.path.join(ROOT, "results/mpc_ab_mission_threaded_summary.json"),
+    make_gif(os.path.join(percorsi.SIM, "06_mpc_hard/results/mpc_ab_mission_threaded_log.npz"),
+              os.path.join(percorsi.SIM, "06_mpc_hard/results/mpc_ab_mission_threaded_summary.json"),
               os.path.join(ROOT, "figures/mpc_ab_mission_hard_evolution.gif"),
               "VINCOLO RIGIDO", STATUS_COLOR_HARD, STATUS_LABEL_HARD,
               ellipse_r=lambda fr, k: fr["q_by_k"][k],

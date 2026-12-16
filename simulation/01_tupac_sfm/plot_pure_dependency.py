@@ -1,6 +1,11 @@
 """§17: dipendenza pura a marginale fissata (block-bootstrap).
 results/pure_dependency_summary.json -> figures/pure_dependency_sweep.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib

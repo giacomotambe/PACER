@@ -1,6 +1,6 @@
 #!/bin/bash
 # Catena (rev. 2026-11-20, §3s): attende il D_cal shyB, costruisce i pool base e pow, prova B completa, v44.
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 OUT="$1"
 while ! grep -q "shyB done" "$OUT" 2>/dev/null; do sleep 60; done
 for T in shyB_crossing shyB_sidewalk shyB; do

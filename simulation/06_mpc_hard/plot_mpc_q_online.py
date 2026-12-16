@@ -3,16 +3,21 @@
 il quantile non resta congelato al valore di warm start ma viene ricalcolato
 ad ogni evento di calibrazione maturato (bisect.insort + ricalcolo KL-
 Bernoulli, stessa formula di calibration/online_loop.py::run_online).
-results/mpc_ab_mission_log.npz -> figures/mpc_q_online_evolution.png
+results/mpc_ab_mission_threaded_log.npz -> figures/mpc_q_online_evolution.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt   # noqa: E402
 
-summary = json.load(open("results/mpc_ab_mission_summary.json"))
-d = np.load("results/mpc_ab_mission_log.npz", allow_pickle=True)
+summary = json.load(open("results/mpc_ab_mission_threaded_summary.json"))
+d = np.load("results/mpc_ab_mission_threaded_log.npz", allow_pickle=True)
 q_evo = list(d["q_evolution"])
 t = np.array([e["t"] for e in q_evo])
 ks = sorted(int(k) for k in q_evo[0]["q"].keys())

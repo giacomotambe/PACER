@@ -3,7 +3,7 @@ minima — indipendente dalla calibrazione."""
 import os
 import numpy as np
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "01_tupac_sfm"))   # sweep SFM
 
 
 def ade_fde(Mu_test, Truth_test):

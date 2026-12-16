@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt   # noqa: E402
 from coverage import load_calib, pooled_series, binned_coverage, cumulative_min_coverage  # noqa: E402
 from metrics import ade_fde   # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "01_tupac_sfm"))   # sweep SFM
 FIGDIR = os.path.join(ROOT, "figures")
 os.makedirs(FIGDIR, exist_ok=True)
 ALPHA = 0.1

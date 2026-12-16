@@ -13,10 +13,12 @@ import argparse
 import numpy as np
 import yaml
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from quantile_tupac import HFunction, quantile_from_sorted_pool, static_split_conformal_quantile  # noqa: E402
 from nonconformity import ellipse_area   # noqa: E402
-from online_loop import ROOT              # noqa: E402
+
+ROOT = percorsi.COMMON
 
 
 def run(h_kind, cfg):
@@ -25,7 +27,7 @@ def run(h_kind, cfg):
     alpha_win = alpha / H
     h = HFunction(h_kind, mode=cfg.get("h_peaked_mode", 150))
 
-    data = np.load(os.path.join(ROOT, "results/scores.npz"))
+    data = np.load(percorsi.SCORES_ATC)
     R_cal, S_cal = data["R_cal"], data["S_cal"]
     R_test, S_test = data["R_test"], data["S_test"]
     n0 = int(data["n0"])
@@ -77,7 +79,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--h", required=True, choices=["heavy_tail", "peaked"])
     args = ap.parse_args()
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
+    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     out, n0, n_test = run(args.h, cfg)
     save(out, cfg["H"], os.path.join(ROOT, f"results/calib_{args.h}.npz"))
     print(f"salvato results/calib_{args.h}.npz  (n0={n0}, n_test={n_test})")

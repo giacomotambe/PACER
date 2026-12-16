@@ -33,9 +33,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.dirname(__file__))
-sys.path.insert(0, os.path.join(ROOT, "data"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 from load_raw import load_all_sites                       # noqa: E402
 from split import stratified_split                          # noqa: E402
@@ -148,20 +147,20 @@ def lag1_autocorr_within_trajectory(stream, model, H):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
     H = cfg["H"]
     seed = cfg["seed"]
     h_kind = cfg["h_variants"][0]
     t0 = time.time()
 
     print(f"carico i 3 siti ATC (no ETH/UCY)...  ({time.time()-t0:.0f}s)")
-    all_sites = load_all_sites(os.path.join(ROOT, "data_raw"), ATC_SITES)
+    all_sites = load_all_sites(percorsi.DATA_RAW, ATC_SITES)
     splits = stratified_split(all_sites, cfg["dataset"]["split_fracs"], seed=seed)
     print(f"  fatto  ({time.time()-t0:.0f}s)")
 
     print("modello (riuso predictor.pt, allenato sul pool misto — vedi nota)...")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN, hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_ATC))
     model.eval()
 
     print(f"D_cal (offline, solo ATC, invariato per tutta la griglia)...  ({time.time()-t0:.0f}s)")

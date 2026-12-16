@@ -5,14 +5,17 @@ non dipende da h(t), vedi nota: la martingala di scommessa incorpora la
 uniformita' nel tempo senza bisogno di allocare un budget h(t) esplicito).
 Genera tabelle (stdout, markdown) e figure in figures/."""
 import os
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt   # noqa: E402
 
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from coverage import load_calib, pooled_series, binned_coverage, cumulative_min_coverage  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.dirname(__file__))
 FIGDIR = os.path.join(ROOT, "figures")
 os.makedirs(FIGDIR, exist_ok=True)
 ALPHA = 0.1

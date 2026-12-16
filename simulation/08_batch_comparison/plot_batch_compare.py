@@ -2,6 +2,11 @@
 (results/mpc_batch_compare.json, experiment/mpc_batch_compare.py). Codice
 NUOVO. -> figures/batch_compare_*.png, results/batch_compare_table.md
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib

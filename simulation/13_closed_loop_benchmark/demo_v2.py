@@ -22,8 +22,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FFMPEG = os.environ.get("FFMPEG_EXE", "C:/Users/Giacomo/AppData/Local/Programs/Python/Python312/Lib/"
-                        "site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe")
+FFMPEG = os.environ.get("FFMPEG_EXE", "ffmpeg")
 CFG = {"v1": dict(PACER_MPC="v1", PACER_VLIM="pred"), "v2": dict(PACER_MPC="v2", PACER_VLIM="0"),
        # rev. 2026-11-19 (nota §3s): v2 senza limiti di tempo (come v19) contro v2 veloce (v26)
        "v19": dict(PACER_MPC="v2", PACER_VLIM="0", PACER_PRUNE="0", PACER_MAX_ITER="50",

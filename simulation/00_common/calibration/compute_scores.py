@@ -12,8 +12,9 @@ import time
 import numpy as np
 import yaml
 
-sys.path.insert(0, os.path.dirname(__file__))
-from online_loop import load_everything, predict_window, ROOT   # noqa: E402
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+from online_loop_atc import load_everything, predict_window, ROOT   # noqa: E402
 from nonconformity import mahalanobis_score                       # noqa: E402
 
 
@@ -36,7 +37,7 @@ def compute_all_scores(model, windows, H):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
     H = cfg["H"]
     model, cal_windows, stream, n_traj, all_sites, splits = load_everything(cfg)
     print(f"D_cal: {len(cal_windows)} finestre | stream test: {len(stream)} finestre "

@@ -23,15 +23,16 @@ from scipy.sparse.csgraph import dijkstra
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "model_checkpoint"))
 from social_stgcnn import SocialSTGCNN  # noqa: E402
 
-MAP_AWARE_DIR = "/home/claude/map_aware"
+MAP_AWARE_DIR = os.path.join(HERE, "..", "..", "map_aware_experiment")
 sys.path.insert(0, MAP_AWARE_DIR)
 from compute_geo_scores import is_occupied_world  # noqa: E402
 
-ROOT = os.environ.get("PACER_ROOT") or os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+ROOT = os.environ.get("PACER_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 OUT = os.path.join(ROOT, "figures_updated")
-CHECKPOINT = os.path.join(HERE, "predictor.pt")
+CHECKPOINT = os.path.join(ROOT, "model_checkpoint", "predictor.pt")
 OBS_LEN, PRED_LEN = 8, 12
 CAP = 1.0
 K_SHOW = 4

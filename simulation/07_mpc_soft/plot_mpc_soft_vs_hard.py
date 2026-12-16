@@ -3,15 +3,20 @@
 soft (gaussiane ad area costante, results/mpc_ab_mission_soft_log.npz).
 Codice NUOVO (non modifica plot_mpc_ab_mission.py). -> figures/mpc_soft_vs_hard.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt   # noqa: E402
 
-hard = json.load(open("results/mpc_ab_mission_threaded_summary.json"))
+hard = json.load(open("../06_mpc_hard/results/mpc_ab_mission_threaded_summary.json"))
 soft = json.load(open("results/mpc_ab_mission_soft_summary.json"))
-dh = np.load("results/mpc_ab_mission_threaded_log.npz", allow_pickle=True)
+dh = np.load("../06_mpc_hard/results/mpc_ab_mission_threaded_log.npz", allow_pickle=True)
 ds = np.load("results/mpc_ab_mission_soft_log.npz", allow_pickle=True)
 
 fig, axes = plt.subplots(1, 3, figsize=(17, 5.5))

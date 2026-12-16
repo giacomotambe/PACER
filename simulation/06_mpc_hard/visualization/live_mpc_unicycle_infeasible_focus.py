@@ -10,7 +10,7 @@ experiment/mpc_ab_mission.py (nessuna nuova simulazione), ma:
     scorrendo la gif a velocita' normale, non solo 1 frame su 39;
   - banner rosso esplicito "VINCOLO RIGIDO NON SODDISFACIBILE" sui frame
     infeasible.
-results/mpc_ab_mission_log.npz -> figures/mpc_ab_mission_infeasible_focus.gif
+results/mpc_ab_mission_threaded_log.npz -> figures/mpc_ab_mission_infeasible_focus.gif
 """
 import os
 import sys
@@ -24,7 +24,9 @@ import matplotlib.pyplot as plt                 # noqa: E402
 import matplotlib.cm as cm                          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from ellipse import covariance_ellipse_patch   # noqa: E402
 
 STATUS_COLOR = {"optimal": "#2ca02c", "fallback_stop": "#ff7f0e", "infeasible": "#d62728"}
@@ -39,8 +41,8 @@ MARGIN = 2.5
 
 
 def main():
-    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_summary.json")))
-    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_log.npz"), allow_pickle=True)
+    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_threaded_summary.json")))
+    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_threaded_log.npz"), allow_pickle=True)
     all_frames = list(d["frames"])
     n_drive = sum(1 for f in all_frames if f["status"] != "warmup")
     q_tupac_warmstart_by_k = d["q_tupac_warmstart_by_k"]

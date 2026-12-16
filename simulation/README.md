@@ -17,7 +17,15 @@ Main entry points:
 - `15_sit/`: calibration on SiT.
 - `11_multiclass/`, `12_multiclass_yolo/`: multi-class extension, a separate line of work.
 
-Scripts use the author's local paths (for example the Python of a virtualenv). Adapt them before running.
+**Running the scripts.** Run each script with `python <script>` from any folder. `percorsi.py` says where the shared libraries (`00_common/`), the configurations, the trained models and the data are. The `.sh` scripts use `python` from the active virtualenv, or the one in the `PY` variable, and must be started from `13_closed_loop_benchmark/`.
+
+Order, where one script needs the output of another:
+- `01_tupac_sfm/experiment/`: `dependency_sweep.py`, `density_sweep.py`, `scenario_comparison.py` and `dependency_sweep_scenario.py open_field` train the predictors used by the other scripts in `01`, `03`, `05`, `06`, `07` and `08`.
+- `03_cmd_sfm/extra_independent_run_ablation/block_experiment.py` writes the cache read by the SFM scripts in `10_betting_integration/`.
+- `06_mpc_hard` before the figures of `07_mpc_soft`.
+- `13_closed_loop_benchmark`: `prepare.py`, then `prepare_groups.py`, then `run_benchmark.py`.
+
+Not runnable from this repository: scripts that read the raw ATC days (`atc_*.txt`), and the map-aware ones, which also need `compute_geo_scores.py`, `area_real.py` and `hybrid_area_real.py`.
 
 ---
 

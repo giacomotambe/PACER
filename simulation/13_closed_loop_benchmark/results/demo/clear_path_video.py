@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, FFMpegWriter
 from matplotlib.patches import Circle
-matplotlib.rcParams["animation.ffmpeg_path"] = os.environ.get("FFMPEG_EXE", "C:/Users/Giacomo/AppData/Local/Programs/Python/Python312/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v9.0.2.exe")
+matplotlib.rcParams["animation.ffmpeg_path"] = os.environ.get("FFMPEG_EXE", "ffmpeg")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

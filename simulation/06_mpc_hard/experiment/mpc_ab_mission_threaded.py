@@ -22,9 +22,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 sys.path.insert(0, os.path.join(ROOT, "mpc"))
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN   # noqa: E402
@@ -128,7 +127,7 @@ def resolve_maturations(t_now, mature_at, live):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg = dict(cfg["sfm"])
     sfm_cfg.update(cfg["scenarios"]["open_field"])
     alpha, delta, H = cfg["alpha"], cfg["delta"], cfg["H"]
@@ -137,7 +136,7 @@ def main():
     print("== predittore riusato (results/predictor_open_field.pt) ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor_open_field.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_OPEN))
     model.eval()
 
     t0 = time.time()

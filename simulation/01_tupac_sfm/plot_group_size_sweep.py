@@ -4,6 +4,11 @@ corridoio perde la struttura bidirezionale (n_groups -> 1 -> tutti nella
 stessa direzione).
 results/group_size_sweep_summary.json -> figures/group_size_sweep.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import math
 import numpy as np

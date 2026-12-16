@@ -1,4 +1,9 @@
 """Figure per l'esperimento missioni brevi ATC (results/short_missions_atc.json)."""
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib
@@ -65,7 +70,6 @@ print("salvato figures/short_missions_atc.png")
 
 # Figura 2: soglia di vacuita' del bound KL al variare della dimensione del pool
 import sys
-sys.path.insert(0, "calibration")
 from quantile_tupac import HFunction, quantile_from_sorted_pool
 h = HFunction("heavy_tail")
 rng = np.random.default_rng(0)

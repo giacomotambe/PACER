@@ -3,6 +3,11 @@ dipendenza-vs-difficolta'-marginale (rapporto area TUPAC/statico, frazione
 di quantili infiniti) su §12, §15, §16.
 -> figures/density_nofilter_compare.png, figures/dependency_diagnostic.png
 """
+import os
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+percorsi.cartella_di(__file__)
 import json
 import numpy as np
 import matplotlib

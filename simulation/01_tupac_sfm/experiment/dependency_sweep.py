@@ -24,9 +24,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN   # noqa: E402
 from independence import filter_windows_by_kdep                   # noqa: E402
@@ -67,7 +66,7 @@ def save_calib(records, H, n0, n_test, path):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg = cfg["sfm"]
     dep_cfg = cfg["dependency"]
     scale = cfg["dataset_scale"]

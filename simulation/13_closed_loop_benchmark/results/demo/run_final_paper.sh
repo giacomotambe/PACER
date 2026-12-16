@@ -9,7 +9,7 @@
 #   3. tempi online: un processo, 20 persone, sidewalk e open, con lo strato di movimento.
 # Ablazione D_cal: v65/v66 (stessa configurazione, 40 episodi), non rifatta.
 cd "$(dirname "$0")/../.."
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 export EPIS=20
 NEW="PACER_W_OCC=60 PACER_OCC_APPROACH=1 PACER_OCC_GOAL_R=1.5 PACER_V_NEAR=0.6 PACER_V_NEAR_R=1.5 PACER_V_NEAR_MODE=front"
 M_ALL="none static aci pid kl bet mstatic mxbet xbet mfbet"

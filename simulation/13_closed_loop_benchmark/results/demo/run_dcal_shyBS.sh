@@ -4,7 +4,7 @@
 # di shyB + episodi di stress (meta' e meta'), poi build_dcal_robot.py.
 # Poi v65: versione candidata (occupazione + limite mirato), mxbet, D_cal shyBS, stress e normali, 40 episodi.
 cd "$(dirname "$0")/../.."
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 export PACER_ROBOT_A=2 PACER_ROBOT_B=3 PACER_LAPS=4 PACER_SCORE_LOG=1 PACER_ERRATIC=0.05
 for S in crossing sidewalk; do
   PACER_SCENE=$S $PY run_benchmark.py --methods static --first-episode 500 --episodes 40 --densities 12 20 \

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Demo Mondrian su scene strutturate (rev. 2026-11-13, nota §3o): D_cal per scena con
 # robot in movimento (seed 500+), poi test v14 (seed 0..19), persone timide verso il robot.
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 export PACER_ROBOT_A=2 PACER_ROBOT_B=3 PACER_LAPS=4
 for S in crossing sidewalk; do
   export PACER_SCENE=$S

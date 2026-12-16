@@ -19,9 +19,8 @@ import sys
 ROOT = os.path.abspath(os.path.dirname(__file__))
 # NOTA: adattare questi path alla posizione reale dei moduli quando
 # disponibili (qui presunta come nell'originale 04_cmd_atc/, da verificare).
-sys.path.insert(0, os.path.join(ROOT, "data"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 sys.path.insert(0, ROOT)  # quantile_tupac_betting.py, online_loop_betting.py
 
 import numpy as np
@@ -44,11 +43,21 @@ H, ALPHA, DELTA = 12, 0.1, 0.1
 
 
 def load_site_df(site):
-    path = os.path.join(ROOT, "data_raw", f"{site}.txt")
+    path = os.path.join(percorsi.DATA_RAW, f"{site}.txt")
     df = pd.read_csv(path, sep="\t", header=None, names=["frame", "ped", "x", "y"],
                       dtype={"frame": np.int64, "ped": np.int64, "x": np.float32, "y": np.float32})
     df["frame_idx"] = df["frame"] // 10
     return df
+
+
+def build_site_data(df, ped_whitelist):
+    sub = df[df["ped"].isin(ped_whitelist)]
+    peds = {pid: list(zip(g["frame_idx"].tolist(), g["x"].tolist(), g["y"].tolist()))
+            for pid, g in sub.groupby("ped", sort=False)}
+    frames = {}
+    for fi, g in sub.groupby("frame_idx", sort=False):
+        frames[int(fi)] = dict(zip(g["ped"].tolist(), zip(g["x"].tolist(), g["y"].tolist())))
+    return {"frames": frames, "peds": peds}
 
 
 def group_by_trajectory(windows_with_site):
@@ -75,7 +84,7 @@ def build_stream(trajectories, seed):
 def main():
     rng = np.random.default_rng(SEED)
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN, hidden_dim=32)
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results", "predictor.pt"),
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_ATC,
                                       map_location="cpu"))
     model.eval()
 
@@ -86,8 +95,8 @@ def main():
         rng.shuffle(all_peds)
         dcal_peds = all_peds[:N_PEDS_DCAL_PER_SITE]
         test_peds = all_peds[N_PEDS_DCAL_PER_SITE:N_PEDS_DCAL_PER_SITE + N_PEDS_TEST_PER_SITE]
-        cal_windows += build_windows(df, dcal_peds, OBS_LEN, PRED_LEN, stride=SEQ_LEN)
-        test_ws = build_windows(df, test_peds, OBS_LEN, PRED_LEN, stride=SEQ_LEN)
+        cal_windows += build_windows(build_site_data(df, dcal_peds), set(dcal_peds), stride=SEQ_LEN)
+        test_ws = build_windows(build_site_data(df, test_peds), set(test_peds), stride=SEQ_LEN)
         test_windows_by_site += [(site, w) for w in test_ws]
 
     trajectories = group_by_trajectory(test_windows_by_site)

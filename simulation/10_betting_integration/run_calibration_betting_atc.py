@@ -21,10 +21,12 @@ import sys
 import time
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from quantile_tupac_betting import BettingQuantileTracker   # noqa: E402
 from nonconformity import ellipse_area                          # noqa: E402
-from online_loop import ROOT                                      # noqa: E402
+
+ROOT = os.path.abspath(os.path.dirname(__file__))
 
 WARMUP_SHUFFLE_SEED = 999   # fisso, diverso per ciascun k (WARMUP_SHUFFLE_SEED + k)
 
@@ -32,7 +34,7 @@ WARMUP_SHUFFLE_SEED = 999   # fisso, diverso per ciascun k (WARMUP_SHUFFLE_SEED 
 def run(cfg_alpha, cfg_delta, H):
     alpha_win = cfg_alpha / H
 
-    data = np.load(os.path.join(ROOT, "results/scores.npz"))
+    data = np.load(percorsi.SCORES_ATC)
     R_cal, R_test, S_test = data["R_cal"], data["R_test"], data["S_test"]
     n0 = int(data["n0"])
     n_test = int(data["n_test"])
@@ -72,7 +74,8 @@ def save(out, H, path):
 
 if __name__ == "__main__":
     import yaml
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
+    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     out, n0, n_test = run(cfg["alpha"], cfg["delta"], cfg["H"])
     save(out, cfg["H"], os.path.join(ROOT, "results/calib_betting.npz"))
     print(f"salvato results/calib_betting.npz  (n0={n0}, n_test={n_test})")

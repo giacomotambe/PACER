@@ -2,7 +2,7 @@
 # v42 (rev. 2026-11-20, nota §3s): (B) diagnosi dei contatti in moto nello stress di v37 per mbet, mfbet, aci
 # con registro dettagliato dei contatti (PACER_COLL_LOG) e score con feature per persona (PACER_SCORE_LOG);
 # (A) D_cal rigenerato con le nuove feature (stessa ricetta di run_scenes.sh) per lo score normalizzato.
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 (
 export PACER_ROBOT_A=2 PACER_ROBOT_B=3 PACER_GROUP=dist PACER_ESTOP=cv PACER_ACCEL=1 PACER_MPC=v2 PACER_VLIM=0 PACER_ESTOP_APED=0.0 PACER_SOCIAL=0 PACER_N_MPC=6 PACER_ALPHA_LONG=0.1 PACER_ERRATIC=0.05
 export PACER_COLL_LOG=1 PACER_SCORE_LOG=1

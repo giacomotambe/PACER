@@ -35,9 +35,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.dirname(__file__))
-sys.path.insert(0, os.path.join(ROOT, "data"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 from windowing import build_windows, OBS_LEN, PRED_LEN, SEQ_LEN   # noqa: E402
 from online_loop import predict_window                              # noqa: E402
@@ -58,7 +57,7 @@ SEED = 42
 
 
 def load_site_df(site):
-    path = os.path.join(ROOT, "data_raw", f"{site}.txt")
+    path = os.path.join(percorsi.DATA_RAW, f"{site}.txt")
     df = pd.read_csv(path, sep="\t", header=None, names=["frame", "ped", "x", "y"],
                       dtype={"frame": np.int64, "ped": np.int64, "x": np.float32, "y": np.float32})
     df["frame_idx"] = df["frame"] // 10
@@ -177,13 +176,13 @@ def ville_check(trajectories, r_thr, p_hat, q, delta_nominal, r_cache):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
     t0 = time.time()
 
     print("== 1/5: predittore riusato (results/predictor.pt, ETH/UCY+ATC) ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_ATC))
     model.eval()
 
     print(f"== 2/5: caricamento + campionamento pedoni, {len(ATC_SITES)} giornate ATC ==")

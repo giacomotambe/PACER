@@ -10,7 +10,7 @@ import time
 import numpy as np
 
 SP = os.path.dirname(os.path.abspath(__file__))
-PROF = r"C:\Users\Giacomo\Desktop\phd_obsidian\phd\Claude outputs\pacer-tupac-code\13_closed_loop_benchmark\results\prof"
+PROF = SP
 os.environ.pop("PACER_DUMP", None)
 
 

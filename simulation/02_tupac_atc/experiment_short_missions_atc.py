@@ -28,9 +28,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.dirname(__file__))
-sys.path.insert(0, os.path.join(ROOT, "data"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 
 from split import stratified_split                                     # noqa: E402
 from windowing import build_windows, OBS_LEN, PRED_LEN, SEQ_LEN            # noqa: E402
@@ -51,7 +50,7 @@ MIN_CAL_WINDOWS = 5  # sotto questa soglia il blocco e' "degenere", escluso
 
 
 def load_site_df(site):
-    path = os.path.join(ROOT, "data_raw", f"{site}.txt")
+    path = os.path.join(percorsi.DATA_RAW, f"{site}.txt")
     df = pd.read_csv(path, sep="\t", header=None, names=["frame", "ped", "x", "y"],
                       dtype={"frame": np.int64, "ped": np.int64, "x": np.float32, "y": np.float32})
     df["frame_idx"] = df["frame"] // 10
@@ -165,7 +164,7 @@ def summarize_block(records):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_ATC))
     H = cfg["H"]
     seed = cfg["seed"]
     h_kind = "heavy_tail"
@@ -173,7 +172,7 @@ def main():
 
     print(f"carico predittore riusato (results/predictor.pt)...  ({time.time()-t0:.0f}s)")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN, hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_ATC))
     model.eval()
 
     print(f"carico e ordino le 10 giornate ATC...  ({time.time()-t0:.0f}s)")

@@ -4,7 +4,7 @@
 # Motivo: il q necessario in ciclo chiuso e' piu' basso del quantile di shyB (fattore 1.2-1.3 in area), perche' il
 # robot finale si comporta diversamente; e i vicini in shyB sono pochi (870-4100 righe). Doppio degli episodi di
 # shyB nelle scene strutturate, densita' del test. Seed 500+ (disgiunti dal test, episodi 0-19).
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 export PACER_ROBOT_A=2 PACER_ROBOT_B=3 PACER_GROUP=dist PACER_ESTOP=cv PACER_ACCEL=1 PACER_MPC=v2 PACER_VLIM=0 PACER_ESTOP_APED=0.0 PACER_SOCIAL=0 PACER_SOFT=1 PACER_W_SLACK=1000 PACER_PREV_FALLBACK=1 PACER_N_MPC=6 PACER_W_HEAD=0.3 PACER_ALPHA_LONG=0.1 PACER_SCORE_LOG=1
 export PACER_ALPHA_FAR=0.1 PACER_ESTOP_AWAY=1 PACER_NEAR_FULL_DELTA=1 PACER_LAPS=4
 for S in crossing sidewalk; do

@@ -16,7 +16,7 @@ Uso: python ros_timing_check.py   (stampa tabella, scrive ros_timing_check.json)
 import json, math, os, sys
 import numpy as np
 
-sys.path.insert(0, os.environ.get("PACER_CORE", r"C:\Users\Giacomo\AppData\Local\Temp\pacer_remote\pacer\pacer_core"))
+sys.path.insert(0, os.environ.get("PACER_CORE", os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "pacer", "pacer_core")))
 from pacer_core.safety_layer import unsafe_people, brake_command
 
 DT = 0.01; TICK = 0.4; A_DEC = 1.5; A_ACC = 1.0; V_DES = 1.0

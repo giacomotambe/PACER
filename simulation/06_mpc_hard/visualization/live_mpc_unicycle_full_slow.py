@@ -4,7 +4,7 @@ cicli della missione (non solo la finestra attorno ai cicli infeasible),
 inquadratura sull'intero campo 18x18 (non zoomata), riproduzione rallentata
 e i cicli infeasible restano a schermo piu' a lungo con banner/bordo rosso
 (stessa idea di live_mpc_unicycle_infeasible_focus.py). Nessuna nuova
-simulazione: stessi dati di results/mpc_ab_mission_log.npz.
+simulazione: stessi dati di results/mpc_ab_mission_threaded_log.npz.
 -> figures/mpc_ab_mission_full_slow.gif
 """
 import os
@@ -19,7 +19,9 @@ import matplotlib.pyplot as plt   # noqa: E402
 import matplotlib.cm as cm          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from ellipse import covariance_ellipse_patch   # noqa: E402
 
 STATUS_COLOR = {"optimal": "#2ca02c", "fallback_stop": "#ff7f0e", "infeasible": "#d62728",
@@ -45,8 +47,8 @@ def frame_duration(status):
 
 
 def main():
-    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_summary.json")))
-    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_log.npz"), allow_pickle=True)
+    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_threaded_summary.json")))
+    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_threaded_log.npz"), allow_pickle=True)
     frames = list(d["frames"])
     n_drive = sum(1 for f in frames if f["status"] != "warmup")
     q_tupac_warmstart_by_k = d["q_tupac_warmstart_by_k"]

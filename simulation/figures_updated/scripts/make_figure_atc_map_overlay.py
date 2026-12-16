@@ -18,11 +18,12 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.join(HERE, "..", "..", "model_checkpoint"))
 from social_stgcnn import SocialSTGCNN  # noqa: E402
 
-ROOT = os.environ.get("PACER_ROOT") or os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+ROOT = os.environ.get("PACER_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 OUT = os.path.join(ROOT, "figures_updated")
-CHECKPOINT = os.path.join(HERE, "predictor.pt")
+CHECKPOINT = os.path.join(ROOT, "model_checkpoint", "predictor.pt")
 OBS_LEN, PRED_LEN = 8, 12
 
 plt.rcParams.update({

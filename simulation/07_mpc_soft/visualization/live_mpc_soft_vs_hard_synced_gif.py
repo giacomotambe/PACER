@@ -21,7 +21,9 @@ import matplotlib.pyplot as plt   # noqa: E402
 import matplotlib.cm as cm          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from ellipse import covariance_ellipse_patch   # noqa: E402
 
 S = 18.0
@@ -103,9 +105,9 @@ def draw_panel(ax, frames, i_show, A, B, title, status_color, status_label,
 
 
 def main():
-    hard_summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_threaded_summary.json")))
+    hard_summary = json.load(open(os.path.join(percorsi.SIM, "06_mpc_hard/results/mpc_ab_mission_threaded_summary.json")))
     soft_summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_soft_summary.json")))
-    dh = np.load(os.path.join(ROOT, "results/mpc_ab_mission_threaded_log.npz"), allow_pickle=True)
+    dh = np.load(os.path.join(percorsi.SIM, "06_mpc_hard/results/mpc_ab_mission_threaded_log.npz"), allow_pickle=True)
     ds = np.load(os.path.join(ROOT, "results/mpc_ab_mission_soft_log.npz"), allow_pickle=True)
     frames_h = list(dh["frames"])
     frames_s = list(ds["frames"])

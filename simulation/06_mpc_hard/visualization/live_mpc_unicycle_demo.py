@@ -6,7 +6,7 @@ solo rendering), un frame per ciclo di controllo (dt=0.4s). Mostra il robot
 pedone trattato come vincolo, il "cono" di ellissi TUPAC k=1..N_mpc lungo la
 sua traiettoria predetta — stesso stile grafico di
 visualization/live_open_field_demo.py.
-results/mpc_ab_mission_log.npz, results/mpc_ab_mission_summary.json
+results/mpc_ab_mission_threaded_log.npz, results/mpc_ab_mission_threaded_summary.json
 -> figures/mpc_ab_mission_live.gif
 """
 import os
@@ -20,7 +20,9 @@ import matplotlib.animation as animation          # noqa: E402
 import matplotlib.cm as cm                          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.dirname(__file__))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 from ellipse import covariance_ellipse_patch   # noqa: E402
 
 STATUS_COLOR = {"optimal": "#2ca02c", "fallback_stop": "#ff7f0e", "infeasible": "#d62728",
@@ -32,8 +34,8 @@ STATUS_LABEL = {"optimal": "ottimo (vincolo rigido soddisfatto)",
 
 
 def main():
-    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_summary.json")))
-    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_log.npz"), allow_pickle=True)
+    summary = json.load(open(os.path.join(ROOT, "results/mpc_ab_mission_threaded_summary.json")))
+    d = np.load(os.path.join(ROOT, "results/mpc_ab_mission_threaded_log.npz"), allow_pickle=True)
     frames = list(d["frames"])
     n_drive = sum(1 for f in frames if f["status"] != "warmup")
     q_tupac_warmstart_by_k = d["q_tupac_warmstart_by_k"]

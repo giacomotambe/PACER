@@ -12,7 +12,7 @@ import matplotlib.patches as patches
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PACER_ROOT = os.environ.get("PACER_ROOT") or os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+PACER_ROOT = os.environ.get("PACER_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 IMG_PATH = os.path.join(PACER_ROOT, "figures_updated", "_kitti_camera_frame_tmp.png")
 
 SEQ, FRAME = "0015", 50

@@ -1,7 +1,7 @@
 import os, sys, bisect, math, time
 import numpy as np
 
-ROOT = os.path.join(os.environ["HOME"], "mnt", "phd", "Claude outputs", "pacer-tupac-code")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))   # simulation/
 OUT = os.path.join(ROOT, "figures_updated")
 os.makedirs(OUT, exist_ok=True)
 

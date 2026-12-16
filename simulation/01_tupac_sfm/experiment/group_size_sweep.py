@@ -25,9 +25,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 sys.path.insert(0, os.path.dirname(__file__))
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN    # noqa: E402
@@ -43,7 +42,7 @@ GROUP_SIZE_GRID = [1, 2, 3, 5, 10, 20, 35, 50]
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg_indiv = dict(cfg["sfm"])
     sfm_cfg_indiv.update(cfg["scenarios"]["corridor"])
     scale = cfg["dataset_scale"]
@@ -55,7 +54,7 @@ def main():
     print("== 1/2: riuso predittore §12 + rigenerazione D_cal (stesso seed, deterministico) ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor_density_sweep.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_DENSITY))
     model.eval()
     raw_cal = generate_pool(sfm_cfg_indiv, scale["n_runs_cal"], n_peds_baseline,
                              seed0=seed * 1000 + 500000, scenario="corridor")

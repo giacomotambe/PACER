@@ -1,0 +1,59 @@
+# Parametri di configurazione — vedi §7 della spec (Spec Implementazione TUPAC-MPC.md)
+alpha: 0.1          # miscoverage per offset (prima della divisione per H)
+delta: 0.1           # budget PAC
+H: 12                 # orizzonte Social-STGCNN (frame predetti)
+obs_len: 8             # frame osservati in input
+seed: 42               # seed per riproducibilita' split 33/33/33
+
+# Scelta di h(t): due varianti confrontate (§12.4 nota, punto 5 spec)
+h_variants: ["heavy_tail", "peaked"]
+# IMPORTANTE: h(s) e' definita sull'indice CUMULATIVO s = n0 + t (dimensione
+# del pool, warm start incluso — vedi formula u_s in calibration/quantile_tupac.py),
+# non sul solo numero di passi online t. Con n0≈9906 (D_cal, dopo il tetto
+# max_cal_windows_per_site necessario a scala ATC) e uno stream di test a
+# finestre NON sovrapposte (§2.1/§12.6, stride=SEQ_LEN=20, tetto
+# max_test_trajectories_per_site) di ~4013 eventi, una moda "durata attesa" di
+# ~2000 passi online (circa meta' dello stream reale) corrisponde a moda in
+# s-space ≈ 9906+2000 = 11906.
+h_peaked_mode: 11906
+
+# Predittore
+predictor:
+  epochs: 8   # ridotto da 20: col dataset ~10x piu' grande (ATC), 8 epoche
+              # coprono un numero di update comparabile, restando eseguibile
+              # in sessione (vedi max_train_windows_per_site)
+  lr: 0.005
+  hidden_dim: 32
+  batch_by_scene_window: true
+
+# Dataset (vedi deviazione documentata nel report: ACME sostituito con ETH/UCY + ATC)
+# ATC (Brscic et al. 2013, centro commerciale di Osaka): 3 giornate intere
+# (20121024, 20121031, 20121114), sottocampionate da ~29-30Hz nativi a 2.5Hz
+# per coerenza col protocollo 8:12, coordinate convertite mm->m. Affiancato a
+# ETH/UCY (non lo sostituisce), ogni giornata trattata come "sito" a se'.
+dataset:
+  sites: ["biwi_eth", "biwi_hotel", "crowds_zara01", "crowds_zara02", "crowds_zara03",
+          "students001", "students003", "uni_examples",
+          "atc_20121024", "atc_20121031", "atc_20121114"]
+  split_fracs: [0.3334, 0.3333, 0.3333]   # train / cal (D_cal) / test (missione simulata)
+  # Le traiettorie ATC sono molto piu' lunghe in media (~101 frame contro
+  # spesso <40 in ETH/UCY): con lo stesso stride denso usato prima per
+  # training/warm start, il numero di finestre esploderebbe (stimato >250k),
+  # rendendo il training intrattabile in sessione. train_stride/cal_stride
+  # usano quindi SEQ_LEN (finestre non sovrapposte, §3.1 punto 5 del report)
+  # anche per Split1/Split2, non solo per lo stream di test.
+  train_stride: 20
+  cal_stride: 20
+  # Anche con stride=SEQ_LEN, ATC produce ~26k finestre/sito (contro poche
+  # decine-centinaia in ETH/UCY): training (fwd+bwd per finestra) e
+  # calibrazione online (bisect.insort, costo O(dimensione pool) per
+  # inserimento, su pool che altrimenti arrivano a decine di migliaia) non
+  # sarebbero eseguibili in sessione. Si sottocampiona quindi per sito
+  # (seed fisso), lasciando invariati i siti/giorni usati:
+  max_train_windows_per_site: 2500
+  max_cal_windows_per_site: 3000
+  max_test_trajectories_per_site: 200
+
+# Stream di test (Split 3): concatenazione di traiettorie indipendenti
+test_stream:
+  shuffle_seed: 123

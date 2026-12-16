@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
 with open(os.path.join(ROOT, "results/scenario_comparison.json")) as f:
     R = json.load(f)
 

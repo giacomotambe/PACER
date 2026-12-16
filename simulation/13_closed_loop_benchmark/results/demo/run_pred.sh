@@ -2,7 +2,7 @@
 # Governatore sulle predizioni + stop sulla traiettoria (rev. 2026-11-17, nota §3q). Stessi seed
 # di v13/v14. Varianti: gov = solo governatore; gov_cv0 = + stop con persone a velocita'
 # costante (a_ped = 0); gov_cv05 = + stop con deviazione a_ped = 0.5 m/s^2.
-PY=C:/Users/Giacomo/.venvs/pacer/Scripts/python
+PY=${PY:-C:/Users/Giacomo/.venvs/pacer/Scripts/python}; [ -x "$PY" ] || PY=python   # fuori dal PC Windows: attivare prima il venv
 export PACER_ROBOT_A=2 PACER_ROBOT_B=3 PACER_GROUP=dist PACER_SCORE_LOG=1 PACER_VLIM=pred
 for V in "gov 0 1.0" "gov_cv0 cv 0.0" "gov_cv05 cv 0.5"; do
   set -- $V

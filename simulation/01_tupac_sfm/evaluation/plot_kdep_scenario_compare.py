@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt   # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+os.makedirs(os.path.join(ROOT, "figures"), exist_ok=True)
 FIGDIR = os.path.join(ROOT, "figures")
 ALPHA = 0.1
 

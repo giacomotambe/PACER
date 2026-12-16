@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "06_mpc_hard", "mpc"))
-sys.path.insert(0, os.environ.get("PACER_CORE", r"C:\Users\Giacomo\AppData\Local\Temp\pacer_remote\pacer\pacer_core"))
+sys.path.insert(0, os.environ.get("PACER_CORE", os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4, "pacer", "pacer_core")))
 import unicycle_nmpc_v2 as M                       # noqa: E402
 from pacer_core.safety_layer import unsafe_people, brake_command   # noqa: E402
 

@@ -39,9 +39,8 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
 sys.path.insert(0, os.path.dirname(__file__))
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN   # noqa: E402
@@ -172,7 +171,7 @@ def ville_check(trajectories, model, r_thr, p_hat, q, delta_nominal, r_cache):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg = dict(cfg["sfm"])
     sfm_cfg.update(cfg["scenarios"]["corridor"])
     seed = cfg["seed"]
@@ -183,7 +182,7 @@ def main():
     print(f"== 1/4: predittore (riuso §11) + pool indipendente per soglie/p a priori ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor_density_sweep.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_DENSITY))
     model.eval()
 
     raw_dcal = generate_pool(sfm_cfg, N_RUNS_DCAL, n_peds_baseline,

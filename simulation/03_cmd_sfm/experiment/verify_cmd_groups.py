@@ -25,9 +25,9 @@ import torch
 import yaml
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "sfm"))
-sys.path.insert(0, os.path.join(ROOT, "predictor"))
-sys.path.insert(0, os.path.join(ROOT, "calibration"))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+import percorsi  # noqa: E402  (librerie condivise, configurazione, modelli)
+sys.path.append(os.path.join(percorsi.SIM, "01_tupac_sfm", "experiment"))
 sys.path.insert(0, os.path.dirname(__file__))
 
 from generate_dataset import generate_pool, OBS_LEN, PRED_LEN   # noqa: E402
@@ -201,7 +201,7 @@ def run_one_level(model, n_peds, sfm_cfg_groups, seed):
 
 
 def main():
-    cfg = yaml.safe_load(open(os.path.join(ROOT, "config.yaml")))
+    cfg = yaml.safe_load(open(percorsi.CONFIG_SFM))
     sfm_cfg_groups = dict(cfg["sfm"])
     sfm_cfg_groups.update(cfg["scenarios"]["corridor_groups"])
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
@@ -210,7 +210,7 @@ def main():
     print("== predittore riusato (results/predictor_density_sweep.pt, §11) ==")
     model = SocialSTGCNN(obs_len=OBS_LEN, pred_len=PRED_LEN,
                           hidden_dim=cfg["predictor"]["hidden_dim"])
-    model.load_state_dict(torch.load(os.path.join(ROOT, "results/predictor_density_sweep.pt")))
+    model.load_state_dict(torch.load(percorsi.PREDICTOR_DENSITY))
     model.eval()
 
     levels = []

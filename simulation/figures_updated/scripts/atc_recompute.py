@@ -1,7 +1,7 @@
 import os, sys, bisect, math, time
 import numpy as np
 
-ROOT = sys.argv[1]
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(ROOT, "figures_updated")
 os.makedirs(OUT, exist_ok=True)
 
