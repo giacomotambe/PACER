@@ -49,7 +49,12 @@ class _Stamp:
         return None
 
 
-Header = _msg("Header", stamp=None, frame_id="")
+class _HeaderStamp:                       # in ROS header.stamp esiste sempre: 0 se non impostato
+    sec = 0
+    nanosec = 0
+
+
+Header = _msg("Header", stamp=_HeaderStamp, frame_id="")
 Point = _msg("Point", x=0.0, y=0.0, z=0.0)
 PointStamped = _msg("PointStamped", header=Header, point=Point)
 PedestrianPrediction = _msg("PedestrianPrediction", id="", kind=0, current_xy=Point, n_steps=0,
