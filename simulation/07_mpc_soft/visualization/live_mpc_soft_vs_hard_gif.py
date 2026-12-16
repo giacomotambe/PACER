@@ -54,7 +54,7 @@ def make_gif(log_path, summary_path, out_path, title, status_color, status_label
     frames = list(d["frames"])
     n_drive = sum(1 for f in frames if f["status"] != "warmup")
     A, B = np.array(summary["A"]), np.array(summary["B"])
-    cmap = cm.get_cmap("Reds")
+    cmap = plt.get_cmap("Reds")
 
     fig, ax = plt.subplots(figsize=(7.2, 7.2))
 

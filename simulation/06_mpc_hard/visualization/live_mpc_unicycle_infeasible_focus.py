@@ -47,7 +47,7 @@ def main():
     n_drive = sum(1 for f in all_frames if f["status"] != "warmup")
     q_tupac_warmstart_by_k = d["q_tupac_warmstart_by_k"]
     N_mpc = len(q_tupac_warmstart_by_k)
-    cmap = cm.get_cmap("Reds")
+    cmap = plt.get_cmap("Reds")
 
     # finestra individuata dinamicamente attorno al blocco di cicli infeasible
     # (indipendente dal ritardo di partenza/warm-up, §richiesta utente): non

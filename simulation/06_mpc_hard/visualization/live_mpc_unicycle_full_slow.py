@@ -54,7 +54,7 @@ def main():
     q_tupac_warmstart_by_k = d["q_tupac_warmstart_by_k"]
     N_mpc = len(q_tupac_warmstart_by_k)
     A, B = np.array(summary["A"]), np.array(summary["B"])
-    cmap = cm.get_cmap("Reds")
+    cmap = plt.get_cmap("Reds")
 
     fig, ax = plt.subplots(figsize=(7.4, 7.4))
 

@@ -112,7 +112,7 @@ def main():
     frames_h = list(dh["frames"])
     frames_s = list(ds["frames"])
     A, B = np.array(hard_summary["A"]), np.array(hard_summary["B"])
-    cmap = cm.get_cmap("Reds")
+    cmap = plt.get_cmap("Reds")
 
     n_total = max(len(frames_h), len(frames_s))
     fig, axes = plt.subplots(1, 2, figsize=(13.6, 7.0))

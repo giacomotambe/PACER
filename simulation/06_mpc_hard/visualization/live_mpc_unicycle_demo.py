@@ -43,7 +43,7 @@ def main():
     S = 18.0
     A, B = np.array(summary["A"]), np.array(summary["B"])
     TRAIL = 5
-    cmap = cm.get_cmap("Reds")
+    cmap = plt.get_cmap("Reds")
 
     fig, ax = plt.subplots(figsize=(7.2, 7.2))
 
