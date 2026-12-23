@@ -75,8 +75,11 @@ pacer_calibration:
 pacer_mpc_solver:
   ros__parameters:
     dt: 0.4
-    k_neigh: 6
-    cutoff_m: 7.0
+    k_neigh: 6                  # solo con active_mode knn
+    cutoff_m: 7.0               # knn; e pedoni con storico corto (build_unpredicted_hard)
+    active_mode: "reach"        # rev. 2026-12-21: entro rho_1 + regioni raggiungibili, senza tetto (paper)
+    active_v_ped_max: 2.5       # [m/s] in rho_1 = L + R_robot(1) + v_ped_max * dt
+    active_margin: 0.10         # [m]
     weights: [6.0, 0.15, 0.02, 0.05]
     lambda_soft: 1500.0
     beta: 1.0
