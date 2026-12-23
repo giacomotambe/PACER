@@ -8,6 +8,7 @@ Twist e tf2_ros, e fa girare i nodi VERI:
      persona che cammina parallela o robot fermo -> sicuro.
   3. pacer_mpc_solver.safety_filter_node: comando lasciato passare, frenata con persona sul
      percorso, frenata fail-safe con tracce vecchie o senza TF.
+  4. insieme attivo di pacer_mpc_solver (active_mode reach / knn, rev. 2026-12-21).
 
 Uso: python tools/test_mpc_v2_offline.py   (dalla radice di pacer-tupac-code-ros; serve casadi)
 """
@@ -153,8 +154,41 @@ def test_safety_filter():
     print("    OK")
 
 
+
+def test_active_set():
+    """Rev. 2026-12-21: insieme attivo del nodo. 9 persone ferme entro rho_1 (1.5 m) e due lontane
+    (6 m): una si allontana, una viene incontro al robot. reach: le 9 vicine + quella che viene
+    incontro, senza tetto; knn: le 6 piu' vicine."""
+    from pacer_mpc_solver import mpc_solver_node as mn
+    sig = np.tile((0.04 * np.eye(2)).reshape(-1), N).tolist()
+
+    def ped(pid, x, y, vx, vy):
+        mu = [T.Point(x=x + vx * DT * (k + 1), y=y + vy * DT * (k + 1)) for k in range(N)]
+        return T.PedestrianPrediction(id=pid, kind=0, n_steps=N, current_xy=T.Point(x=x, y=y), mu=mu,
+                                      sigma_flat=sig, group=0, d_robot=float(np.hypot(x, y)))
+    peds = [ped(f"n{j}", 1.5 * math.cos(2 * math.pi * j / 9), 1.5 * math.sin(2 * math.pi * j / 9), 0.0, 0.0)
+            for j in range(9)]
+    peds += [ped("via", 6.0, 0.0, 1.2, 0.0), ped("incontro", 0.0, 6.0, 0.0, -1.5)]
+    req = types.SimpleNamespace(
+        controller_mode="hard", robot_x=0.0, robot_y=0.0, robot_theta=0.0, robot_v=0.0, robot_omega=0.0,
+        goal_x=10.0, goal_y=0.0, n_mpc=N, v_max=1.6, omega_max=2.0, u_warm_flat=[], static_obstacles=[],
+        pedestrians=T.PedestrianPredictionArray(predictions=peds),
+        q_tupac=T.QTupacSnapshot(k=list(range(1, N + 1)), q=[2.0] * N, n_groups=1, d_near=2.5))
+    out = {}
+    for mode in ("reach", "knn"):
+        T.Node.PARAMS = {"active_mode": mode, "v2_precompile": False}
+        node = mn.MpcSolverNode()
+        node._solve(req, types.SimpleNamespace())
+        out[mode] = (node._n_active, node._n_safe)
+    print(f"[4] insieme attivo: reach {out['reach'][0]} attivi ({out['reach'][1]} entro rho_1), knn {out['knn'][0]}")
+    assert out["reach"] == (10, 9), out
+    assert out["knn"] == (6, 9), out
+    T.Node.PARAMS = {}
+    print("    OK (reach senza tetto, chi si allontana fuori, chi viene incontro dentro)")
+
 if __name__ == "__main__":
     test_safety_layer()
     test_safety_filter()
     test_hard_v2()
+    test_active_set()
     print("\nTutti i test passati.")

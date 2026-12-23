@@ -297,7 +297,7 @@ def test_mpc():
                                     group=g, d_robot=0.0)
     q0, q1 = [2.0] * N_MPC, [3.5] * N_MPC
     req = types.SimpleNamespace(
-        controller_mode="hard", robot_x=0.0, robot_y=0.0, robot_theta=0.0, goal_x=10.0, goal_y=0.0,
+        controller_mode="hard", robot_x=0.0, robot_y=0.0, robot_theta=0.0, robot_v=0.0, robot_omega=0.0, goal_x=10.0, goal_y=0.0,
         n_mpc=N_MPC, v_max=1.6, omega_max=2.0, u_warm_flat=[], static_obstacles=[],
         pedestrians=PedestrianPredictionArray(predictions=[pred("far", 4.0, 0), pred("near", 2.0, 1),
                                                            pred("unk", 6.0, GROUP_UNKNOWN)]),

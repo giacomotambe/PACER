@@ -19,7 +19,7 @@ try:   # MPC v2 (rev. 2026-11-17, nota PACER §3r): richiede casadi (pip install
 except ImportError:     # pragma: no cover
     v2_nmpc = None
 from pacer_core.obstacle_builder import (build_obstacles_hard, build_obstacles_soft,
-                                        build_unpredicted_hard, unpredicted_as_static)
+                                        build_unpredicted_hard, unpredicted_as_static, select_active)
 from pacer_core.mondrian import unpack_q, q_for_group
 
 
@@ -30,6 +30,12 @@ class MpcSolverNode(Node):
         self.declare_parameter("dt", 0.4)
         self.declare_parameter("k_neigh", 6)
         self.declare_parameter("cutoff_m", 7.0)
+        # rev. 2026-12-21: insieme attivo. "knn" = i k_neigh piu' vicini entro cutoff_m (prima);
+        # "reach" = chi puo' toccare il robot al passo dopo (entro rho_1) + chi ha una regione predetta
+        # raggiungibile entro l'orizzonte, senza tetto (obstacle_builder.select_active)
+        self.declare_parameter("active_mode", "knn")
+        self.declare_parameter("active_v_ped_max", 2.5)   # [m/s] velocita' massima di un pedone in rho_1
+        self.declare_parameter("active_margin", 0.10)     # [m] margine del criterio di pianificazione
         self.declare_parameter("weights", [6.0, 0.15, 0.02, 0.05])
         self.declare_parameter("lambda_soft", 1500.0)
         self.declare_parameter("beta", 1.0)
@@ -111,6 +117,14 @@ class MpcSolverNode(Node):
 
         self.k_neigh = int(self.get_parameter("k_neigh").value)
         self.cutoff_m = float(self.get_parameter("cutoff_m").value)
+        self.active_mode = str(self.get_parameter("active_mode").value)
+        if self.active_mode not in ("knn", "reach"):
+            raise ValueError(f"active_mode sconosciuto: {self.active_mode}")
+        self.active_v_ped_max = float(self.get_parameter("active_v_ped_max").value)
+        self.active_margin = float(self.get_parameter("active_margin").value)
+        self.a_acc = float(self.get_parameter("v2_a_acc").value)
+        self.dt = dt
+        self._n_active = self._n_safe = 0
         self.weights = tuple(self.get_parameter("weights").value)
         self.lambda_soft = float(self.get_parameter("lambda_soft").value)
         self.beta = float(self.get_parameter("beta").value)
@@ -129,7 +143,7 @@ class MpcSolverNode(Node):
             self._log = csv.writer(self._log_f)
             if self._log_f.tell() == 0:
                 self._log.writerow(["stamp", "status", "v", "omega", "min_margin",
-                                    "robot_x", "robot_y", "n_peds", "solve_ms"])
+                                    "robot_x", "robot_y", "n_peds", "solve_ms", "n_active", "n_safe"])
 
         self.create_service(ComputeMpcCommand, "/pacer/compute_mpc_command", self._on_request)
         self.get_logger().info(f"pacer_mpc_solver avviato (dt={dt}s).")
@@ -143,7 +157,7 @@ class MpcSolverNode(Node):
                                 f"{response.v:.4f}", f"{response.omega:.4f}", f"{response.min_margin:.4f}",
                                 f"{request.robot_x:.4f}", f"{request.robot_y:.4f}",
                                 len(request.pedestrians.predictions),
-                                f"{(time.perf_counter() - t0) * 1000:.1f}"])
+                                f"{(time.perf_counter() - t0) * 1000:.1f}", self._n_active, self._n_safe])
             self._log_f.flush()
         return response
 
@@ -179,11 +193,17 @@ class MpcSolverNode(Node):
         q_grp = unpack_q(request.q_tupac.k, request.q_tupac.q, request.q_tupac.n_groups, n_mpc)
         q_by_id = {i: q_for_group(q_grp, g) for i, g in groups.items()}
         q_by_k = q_grp.max(axis=0)       # non usato se q_by_id copre tutti i pedoni
+        chosen, self._n_safe = select_active(
+            preds, positions_now, robot_xy, q_by_k, mode=self.active_mode, k_neigh=self.k_neigh,
+            cutoff_m=self.cutoff_m, n_mpc=n_mpc, clearance_l=self.clearance_l, q_by_id=q_by_id,
+            robot_v=float(request.robot_v), v_max=float(request.v_max), a_acc=self.a_acc, dt=self.dt,
+            v_ped_max=self.active_v_ped_max, margin=self.active_margin)
+        self._n_active = len(chosen)
 
         if request.controller_mode == "hard":
             obstacles = build_obstacles_hard(preds, positions_now, robot_xy, q_by_k,
                                                 self.k_neigh, self.cutoff_m, n_mpc,
-                                                clearance_l=self.clearance_l, q_by_id=q_by_id)
+                                                clearance_l=self.clearance_l, q_by_id=q_by_id, chosen=chosen)
             obstacles += build_unpredicted_hard(unpred, robot_xy, self.cutoff_m, n_mpc,
                                                 clearance_l=self.clearance_l)
             u0, ok, u_full, margin, status = hard_nmpc.solve_step(
@@ -207,7 +227,7 @@ class MpcSolverNode(Node):
                 return response
             obstacles = build_obstacles_hard(preds, positions_now, robot_xy, q_by_k,
                                                 self.k_neigh, self.cutoff_m, n_mpc,
-                                                clearance_l=self.clearance_l, q_by_id=q_by_id)
+                                                clearance_l=self.clearance_l, q_by_id=q_by_id, chosen=chosen)
             obstacles += build_unpredicted_hard(unpred, robot_xy, self.cutoff_m, n_mpc,
                                                 clearance_l=self.clearance_l, current=unpred_now)
             statics = [(o["xy"][0], o["xy"][1], o["d_safe"]) for o in static_obstacles]
@@ -224,7 +244,8 @@ class MpcSolverNode(Node):
         elif request.controller_mode == "soft":
             obstacles = build_obstacles_soft(preds, positions_now, robot_xy, q_by_k,
                                                 self.beta, self.gamma_exp, self.a_gauss,
-                                                self.k_neigh, self.cutoff_m, n_mpc, q_by_id=q_by_id)
+                                                self.k_neigh, self.cutoff_m, n_mpc, q_by_id=q_by_id,
+                                                chosen=chosen)
             static_obstacles = static_obstacles + unpredicted_as_static(
                 unpred, robot_xy, self.cutoff_m, clearance_l=self.clearance_l)
             u0, u_full, cost_ped, status = soft_nmpc.solve_step_soft(
