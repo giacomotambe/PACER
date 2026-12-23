@@ -26,6 +26,16 @@ DCAL = os.path.join(RESULTS, f"dcal_pools_{DCAL_TAG}.npz" if DCAL_TAG else "dcal
 N_MPC = int(os.environ.get("PACER_N_MPC", "6"))   # orizzonte MPC = offset calibrati (alpha e delta divisi per N_MPC)
 K_NEIGH = 6                # pedoni attivi massimi (J_bar del Teorema 3)
 CUTOFF_M = 7.0             # raggio di interazione [m]
+# Insieme attivo (rev. 2026-12-21). "knn" = i K_NEIGH piu' vicini entro CUTOFF_M (configurazione
+# congelata dei run finali). "reach" = chi puo' intralciare il robot, senza tetto:
+#   (a) garanzia: tutti entro rho_1 = L + R_robot(1) + V_PED_CAP*dt, cioe' chi puo' toccare il robot
+#       al passo successivo comunque si muova (Assunzione ass:active);
+#   (b) pianificazione: chi ha una regione predetta (raggio c_k = q_k + L/sqrt(lambda_min), estensione
+#       c_k*sqrt(lambda_max)) raggiungibile dal robot entro l'orizzonte, stesso criterio di _prune.
+ACTIVE_MODE = os.environ.get("PACER_ACTIVE", "knn")
+if ACTIVE_MODE not in ("knn", "reach"):
+    raise ValueError(f"PACER_ACTIVE sconosciuto: {ACTIVE_MODE}")
+ACTIVE_MARGIN = 0.10       # [m] margine del criterio (b), come PRUNE_MARGIN
 V_MAX, OMEGA_MAX = 1.6, 2.0
 # Scena (rev. 2026-11-13, demo Mondrian §3o): "open" = open field con obiettivi casuali
 # (benchmark v1-v13); "sidewalk" = marciapiede largo 6 m (y in [6, 12]) con persone nei due

@@ -28,6 +28,7 @@ NORM = {"nstatic": "static", "nbet": "bet", "nfbet": "fbet", "nmstatic": "mstati
         "nmfbet": "mfbet", "nmrbet": "mrbet"}
 METHODS = METHODS + list(NORM)
 SEED0 = 1_000_000
+PERR_BIN, PERR_NB = 0.05, 121   # istogramma dell'errore del predittore: 0.05 m, ultimo bin = oltre 6 m
 _G = {}
 
 
@@ -234,6 +235,8 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
     last_estop, last_k1_prev = False, {}
     estop_run = 0          # cicli consecutivi di stop (ESTOP_AWAY, rev. 2026-11-22)
     k1_hist = defaultdict(list)   # vid -> score k=1 maturati (rev. 2026-11-20, score normalizzato §3s)
+    perr = {tag: dict(n=[0] * C.N_MPC, sum=[0.0] * C.N_MPC, sq=[0.0] * C.N_MPC,
+                      hist=[[0] * PERR_NB for _ in range(C.N_MPC)]) for tag in ("all", "act")}
 
     for t in range(-obs_len, C.MAX_STEPS * C.LAPS + 1):
         # 1) maturazione: score dei pedoni previsti k passi fa, raggruppati per issue time
@@ -246,6 +249,14 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
                 continue
             r = mahalanobis_score(live.pos[j], mu, S)
             batches[(k, t_iss, g)].append(r / s_i)
+            # errore euclideo del predittore (rev. 2026-12-22): per passo k, tutti i pedoni previsti e solo
+            # gli attivi; somma, somma dei quadrati e istogramma a passi di PERR_BIN m (ultimo bin = oltre)
+            e_k = float(np.linalg.norm(live.pos[j] - mu))
+            b_k = min(int(e_k / PERR_BIN), PERR_NB - 1)
+            for tag in (("all", "act") if active else ("all",)):
+                pe = perr[tag]
+                pe["n"][k - 1] += 1; pe["sum"][k - 1] += e_k; pe["sq"][k - 1] += e_k * e_k
+                pe["hist"][k - 1][b_k] += 1
             if score_log is not None:
                 # [k, t_iss, score, q usato, attivo, feature al tempo di emissione]
                 score_log.append([k, t_iss, round(float(r), 4), round(float(q_used), 4) if math.isfinite(q_used) else -1.0,
@@ -379,8 +390,39 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
             s_of = {i: 1.0 for i in preds}
         qp = {i: [q * s_of[i] for q in q_grp[grp[i]]] for i in preds}   # quantili del gruppo (x scala)
         dist = {i: float(np.linalg.norm(live.pos[i] - x[:2])) for i in preds}
-        active = [i for i in sorted(preds, key=dist.get) if dist[i] <= C.CUTOFF_M][:C.K_NEIGH]
+        # insieme della garanzia: chi puo' toccare il robot al passo successivo (rev. 2026-12-21)
+        dt_o = sfm_cfg["dt_out"]
+        rho1 = C.CLEARANCE_L + min(C.V_MAX, max(last_u[0], 0.0) + C.A_ACC * dt_o) * dt_o + C.V_PED_CAP * dt_o
+        safe = {i for i in preds if dist[i] <= rho1}
+        if C.ACTIVE_MODE == "reach":
+            R_rob = nmpc2._reach(last_u[0], C.V_MAX, C.N_MPC)      # distanza percorribile entro t+k
+            plan = set()
+            for i in preds:
+                if i in safe:
+                    continue
+                mu_abs, Sig = preds[i]
+                qv = np.array([q if math.isfinite(q) else 1e3 for q in qp[i]])
+                lam = np.linalg.eigvalsh(Sig[:C.N_MPC] + 1e-6 * np.eye(2)[None])
+                ext = (qv + C.CLEARANCE_L / np.sqrt(lam[:, 0])) * np.sqrt(lam[:, 1])
+                prev = live.pos[i]
+                for k in range(C.N_MPC):
+                    if nmpc2._seg_dist(x[:2], prev, mu_abs[k]) - R_rob[k + 1] <= ext[k] + C.ACTIVE_MARGIN:
+                        plan.add(i)
+                        break
+                    prev = mu_abs[k]
+            active = sorted(safe | plan, key=dist.get)
+        else:
+            active = [i for i in sorted(preds, key=dist.get) if dist[i] <= C.CUTOFF_M][:C.K_NEIGH]
         aset = set(active)
+        if t >= 0:                  # dimensione dell'insieme attivo, senza il riscaldamento
+            st["act_cycles"] = st.get("act_cycles", 0) + 1
+            st["act_n_sum"] = st.get("act_n_sum", 0) + len(active)
+            st["act_n_max"] = max(st.get("act_n_max", 0), len(active))
+            st["act_safe_sum"] = st.get("act_safe_sum", 0) + len(safe)
+            st["act_safe_max"] = max(st.get("act_safe_max", 0), len(safe))
+            st["act_safe_over_cap"] = st.get("act_safe_over_cap", 0) + int(len(safe) > C.K_NEIGH)   # |A1| > J_bar
+            st["act_safe_missed"] = st.get("act_safe_missed", 0) + len(safe - aset)    # entro rho_1 ma esclusi
+            st["act_safe_missed_cyc"] = st.get("act_safe_missed_cyc", 0) + int(bool(safe - aset))
         last_k1_prev = last_k1     # regioni k=1 emesse al ciclo precedente (causa dello stop)
         last_k1 = {live.virtual_id[i]: (preds[i][0][0], preds[i][1][0], qp[i][0], i in aset) for i in preds}
         for i, (mu_abs, Sig) in preds.items():
@@ -687,6 +729,8 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
         robot_ref["xy"] = x[:2].copy()
         live.step()
 
+    st["pred_err"] = perr     # errore del predittore [m] per k = 1..N: n, sum, sq, hist (bin PERR_BIN m)
+    st["pred_err_bin"] = PERR_BIN
     st["alpha_tot"] = C.ALPHA_TOT
     st["erratic"] = C.ERRATIC
     if os.environ.get("PACER_COLL_LOG") == "1":
@@ -702,6 +746,7 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
     st["group_feat"] = C.GROUP_FEAT
     st["robot_ab"] = [C.ROBOT_A_MULT, C.ROBOT_B_MULT]
     st["scene"] = C.SCENE
+    st["active_mode"] = C.ACTIVE_MODE
     enc = st.pop("_enc", {})
     st["soc_encounters"] = len(enc)
     st["soc_left_pass"] = int(sum(1 for d, c in enc.values() if c > 0))
