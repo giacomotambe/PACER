@@ -52,11 +52,19 @@ class SafetyFilterNode(Node):
         dp("away_only", False)        # rev. 2026-11-22: stop solo se il moto avvicina la persona; rotazione a robot fermo
         dp("extrapolate_tracks", True)  # rev. 2026-11-25: posizioni portate all'istante del controllo
         dp("max_track_age_s", 1.0)      # eta' massima usata nell'estrapolazione [s]
+        # rev. 2026-11-30 (benchmark v62/v63): limite di velocita' mirato. Con una persona entro v_near_r
+        # davanti al robot (o che si avvicina), v <= v_near = a_dec * t_cmd: il robot si ferma in un ciclo,
+        # anche se la persona cambia direzione all'improvviso (evento che la previsione puo' mancare).
+        # Il limite scende di al piu' a_dec*dt per comando. 0 = spento.
+        dp("v_near", 0.0)             # [m/s]
+        dp("v_near_r", 1.5)           # [m]
+        dp("v_near_mode", "front")    # "front": solo davanti o in avvicinamento; "all": tutte
         dp("log_csv", "")             # un record per comando (anche quelli lasciati passare)
         g = lambda n: self.get_parameter(n).value
         self.p = {n: g(n) for n in ("dt_tracks", "t_cmd", "a_dec", "a_ped", "clearance_l", "margin",
                                     "tracks_timeout_s", "global_frame", "base_frame", "enabled", "away_only",
-                                    "extrapolate_tracks", "max_track_age_s")}
+                                    "extrapolate_tracks", "max_track_age_s", "v_near", "v_near_r",
+                                    "v_near_mode")}
 
         from tf2_ros import Buffer, TransformListener
         self.tf_buffer = Buffer()
@@ -140,6 +148,14 @@ class SafetyFilterNode(Node):
             if idx:
                 action, reason = "brake", "unsafe"
                 ids = [self.ped_ids[i] for i in idx]
+            elif float(self.p["v_near"]) > 0 and len(ped_pos):
+                near = near_people(x, ped_pos, self.ped_vel, float(self.p["v_near_r"]), str(self.p["v_near_mode"]))
+                if near:
+                    cap = max(float(self.p["v_near"]), self.v_last - float(self.p["a_dec"]) * dt_since)
+                    if v_out > cap:
+                        v_out = cap
+                        action, reason = "limit", "v_near"
+                        ids = [self.ped_ids[i] for i in near]
         if action == "brake":
             v_out, w_out = brake_command(self.v_last, dt_since, float(self.p["a_dec"]), w_in,
                                          rotate_when_stopped=bool(self.p["away_only"]) and reason == "unsafe")
@@ -159,6 +175,20 @@ class SafetyFilterNode(Node):
                                 f"{xs[0]:.4f}", f"{xs[1]:.4f}", f"{xs[2]:.4f}", len(self.ped_ids),
                                 ";".join(ids), f"{age:.3f}"])
             self._log_f.flush()
+
+
+def near_people(x, ped_pos, ped_vel, r_near, mode="front"):
+    """Indici delle persone entro r_near dal robot; con mode "front" solo quelle davanti (proiezione
+    sulla direzione del robot > -0.3 m) o che si avvicinano (velocita' verso il robot > 0.1 m/s)."""
+    rel = np.asarray(ped_pos, float) - np.asarray(x[:2], float)[None]
+    dist = np.linalg.norm(rel, axis=1)
+    near = dist < r_near
+    if mode == "front":
+        hd = np.array([math.cos(x[2]), math.sin(x[2])])
+        ahead = rel @ hd > -0.3
+        closing = -np.sum(np.asarray(ped_vel, float) * rel, axis=1) / (dist + 1e-9) > 0.1
+        near = near & (ahead | closing)
+    return [int(i) for i in np.flatnonzero(near)]
 
 
 def main(args=None):
