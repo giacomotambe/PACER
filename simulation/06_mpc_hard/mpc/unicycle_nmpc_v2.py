@@ -131,6 +131,36 @@ W_AHEAD = float(os.environ.get("PACER_W_AHEAD", "0.0"))
 AHEAD_LEN = float(os.environ.get("PACER_AHEAD_LEN", "2.5"))   # [m] quanto avanti conta la corsia
 OCC_MS = float(os.environ.get("PACER_OCC_MS", "0.5"))       # costo di occupazione oltre cui provare tutti gli avvii
 
+# Pianificatore MPPI di alto livello (rev. 2026-12-22, mppi_planner.py). PACER_PLANNER=mppi lo attiva;
+# PACER_MPPI_MODE: "warm" = il piano MPPI e' la prima soluzione iniziale del multi-start; "track" = anche
+# termine W_TRACK * sum_k |p_k - ref_k|^2 nel costo. Vincoli, ripieghi e garanzie dell'MPC non cambiano.
+PLANNER = os.environ.get("PACER_PLANNER", "")
+MPPI_MODE = os.environ.get("PACER_MPPI_MODE", "warm")
+W_TRACK = float(os.environ.get("PACER_W_TRACK", "0.5")) if (PLANNER == "mppi" and MPPI_MODE == "track") else 0.0
+# PACER_MPPI_ONLY=1: solo due avvii (con MPPI: piano MPPI e piano precedente; senza MPPI, controllo: piano
+# precedente e rettilineo verso il goal); senza l'opzione: tutti
+MPPI_ONLY = os.environ.get("PACER_MPPI_ONLY", "0") == "1"
+# NMPC leggero (rev. 2026-12-22, prova "lite"): con MPPI l'NMPC fa solo da guardiano e inseguitore. Il costo
+# resta: inseguimento del piano MPPI (W_TRACK), |u|^2, |du|^2, ostacoli statici e, se PACER_LITE_GOAL > 0,
+# i termini verso il goal (stesso rapporto 6 : 0.15 di WEIGHTS). Tolti: orientamento, occupazione,
+# "davanti", costo sociale. Vincoli, ripieghi e garanzie invariati. Ha senso solo con W_TRACK > 0.
+LITE = os.environ.get("PACER_NMPC_LITE", "0") == "1"
+LITE_GOAL = float(os.environ.get("PACER_LITE_GOAL", "0.0"))
+if LITE:
+    W_HEAD = W_OCC = W_AHEAD = 0.0
+    WEIGHTS = (LITE_GOAL, LITE_GOAL * 0.025, WEIGHTS[2], WEIGHTS[3])
+# Vincoli convessificati (rev. 2026-12-22, prova "convex"): ogni regione calibrata (ellisse r'Sr >= q2) e'
+# sostituita dal semipiano tangente nel punto dell'ellisse in direzione del piano MPPI: c'r >= q2 con
+# c = S r_b, r_b'S r_b = q2. Il semipiano esclude tutta l'ellisse (convessita'), quindi un piano che lo
+# rispetta rispetta la regione; il lato di passaggio lo sceglie MPPI. Il piano si accetta comunque solo
+# dopo il controllo sui vincoli veri (ellissi, con il rilascio da fermo). Il piano MPPI, se rispetta le
+# ellissi, rispetta anche i semipiani (e' un punto di partenza ammissibile).
+# PACER_NMPC_CONVEX: 0 = no; 1 = prima il problema convessificato (avvio MPPI), se non va gli avvii di
+# sempre sul problema originale; 2 = solo il problema convessificato, poi il ripiego.
+CONVEX = int(os.environ.get("PACER_NMPC_CONVEX", "0"))
+CONVEX_SOLVER = os.environ.get("PACER_CONVEX_SOLVER", "ipopt")   # ipopt | sqp (qpOASES)
+_CVX_LOG = os.environ.get("PACER_CVX_LOG")   # file jsonl di diagnostica dei tentativi convessificati
+
 _CACHE = {}
 _DUMP = os.environ.get("PACER_DUMP")   # file pickle dei problemi (profilazione offline)
 
@@ -154,11 +184,13 @@ def configure(**kw):
     _CACHE.clear()
 
 
-def _build(N, J, social, Hn=H_MAX, Sn=S_MAX):
+def _build(N, J, social, Hn=H_MAX, Sn=S_MAX, convex=False):
     """Solutore IPOPT per N passi e J ostacoli (taglia fissa, slot vuoti con q2 = 0)."""
     U = ca.SX.sym("U", 2 * N)
     kidx = []                        # intervallo di ogni vincolo dopo quelli di accelerazione
-    npar = 3 + 2 + 2 + 4 + J * (2 + N * 2 + N * 4 + N) + 3 * Hn + 3 * Sn + (1 if social else 0) + J
+    n_ref = 2 * N if W_TRACK > 0 else 0       # riferimento MPPI, in coda ai parametri
+    nlin = 6 * N if convex else 0              # normali dei semipiani c (3 punti x 2) per intervallo
+    npar = 3 + 2 + 2 + 4 + J * (2 + N * 2 + N * 4 + N + nlin) + 3 * Hn + 3 * Sn + (1 if social else 0) + J + n_ref
     P = ca.SX.sym("P", npar)
     x0, um, goal = P[0:3], P[3:5], P[5:7]
     path_dir, path_org = P[7:9], P[9:11]   # retta del percorso globale (costo sociale, punto 5)
@@ -202,21 +234,28 @@ def _build(N, J, social, Hn=H_MAX, Sn=S_MAX):
     # 2) vincoli sui segmenti, uno per ostacolo e intervallo
     soc_obs = []
     occ_terms = []
-    occ_on = P[npar - J:npar] if J else None          # 1 = la persona conta per il costo di occupazione
+    occ_on = P[npar - n_ref - J:npar - n_ref] if J else None          # 1 = la persona conta per il costo di occupazione
     for j in range(J):
         mu0 = P[off:off + 2]; off += 2
         mu = ca.reshape(P[off:off + 2 * N], 2, N); off += 2 * N
         Si = P[off:off + 4 * N]; off += 4 * N
         q2 = P[off:off + N]; off += N
+        Cl = P[off:off + nlin]; off += nlin
         prev_mu = mu0
         for k in range(N):
             S = ca.reshape(Si[4 * k:4 * k + 4], 2, 2)
             a = pos[k] - prev_mu
             b = (pos[k + 1] - mu[:, k]) - a
             moving = 1 - ca.fmax(0, 1 - U[2 * k] / EPS_V)     # 0 da fermo, 1 sopra EPS_V
-            for sf in SUBS:
+            for i_s, sf in enumerate(SUBS):
                 r = a + sf * b
-                g.append(ca.mtimes([r.T, S, r]) - q2[k] * moving)
+                if convex:
+                    c = Cl[6 * k + 2 * i_s:6 * k + 2 * i_s + 2]
+                    # sqrt(moving): per Cauchy-Schwarz (norma S) c'r >= q2 sqrt(m) implica r'Sr >= q2 m anche
+                    # nella fascia di rilascio 0 < v < EPS_V (con q2 m darebbe solo r'Sr >= q2 m^2)
+                    g.append(c[0] * r[0] + c[1] * r[1] - q2[k] * ca.fmin(1, ca.sqrt(moving + 1e-8)))
+                else:
+                    g.append(ca.mtimes([r.T, S, r]) - q2[k] * moving)
                 lbg.append(0.0); ubg.append(ca.inf); kidx.append(k)
             prev_mu = mu[:, k]
             if W_OCC > 0 and (OCC_KMAX <= 0 or k < OCC_KMAX):
@@ -253,6 +292,10 @@ def _build(N, J, social, Hn=H_MAX, Sn=S_MAX):
         J_cost += max(W_OCC, 1e-9) * ca.sum1(ca.vertcat(*occ_terms))
     if social:
         J_cost += social_terms(pos, U, soc_obs, path_dir, path_org, P[off], N)
+    if n_ref:
+        ref = P[npar - n_ref:npar]
+        for k in range(N):
+            J_cost += W_TRACK * ca.sumsqr(pos[k + 1] - ref[2 * k:2 * k + 2])
     if SOFT:
         Sl = ca.SX.sym("S", N)
         g_nlp = g[:n_rate] + [gi + Sl[k] for gi, k in zip(g[n_rate:], kidx)]
@@ -263,10 +306,16 @@ def _build(N, J, social, Hn=H_MAX, Sn=S_MAX):
             "ipopt.acceptable_tol": 1e-3, "ipopt.acceptable_iter": 5, "ipopt.sb": "yes",
             "error_on_fail": False}
     opts.update({"ipopt." + k: v for k, v in IPOPT_EXTRA.items()})
-    solver = ca.nlpsol("mpc", "ipopt", nlp, opts)
+    if convex and CONVEX_SOLVER == "sqp":
+        solver = ca.nlpsol("mpc_cvx", "sqpmethod", nlp, {
+            "qpsol": "qpoases", "qpsol_options": {"printLevel": "none", "error_on_fail": False},
+            "convexify_strategy": "regularize", "max_iter": SQP_MAX_ITER, "print_header": False,
+            "print_iteration": False, "print_status": False, "print_time": False, "error_on_fail": False})
+    else:
+        solver = ca.nlpsol("mpc", "ipopt", nlp, opts)
     if JIT:
         solver = _jit(solver, opts) or solver
-    if HYBRID:
+    if HYBRID and not convex:
         _SQP[id(solver)] = ca.nlpsol("mpc_sqp", "sqpmethod", nlp, {
             "qpsol": "qpoases", "qpsol_options": {"printLevel": "none", "error_on_fail": False},
             "convexify_strategy": "regularize", "max_iter": SQP_MAX_ITER, "print_header": False,
@@ -318,7 +367,7 @@ def social_terms(pos, U, obs, path_dir, path_org, on, N):
     return on * c
 
 
-SOCIAL = os.environ.get("PACER_SOCIAL", "0") == "1"
+SOCIAL = os.environ.get("PACER_SOCIAL", "0") == "1" and not LITE
 
 
 def _jit(solver, opts):
@@ -383,13 +432,13 @@ def _bucket(n, buckets):
     return next((b for b in buckets if b >= n), n)
 
 
-def _get(N, J, H=H_MAX, S=S_MAX):
+def _get(N, J, H=H_MAX, S=S_MAX, convex=False):
     Jb, Hb, Sb = _bucket(J, BUCKETS), _bucket(min(H, H_MAX), H_BUCKETS), _bucket(min(S, S_MAX), S_BUCKETS)
     if JIT:          # meno librerie da compilare: semipiani e statici sempre alla taglia massima
         Hb, Sb = H_MAX, S_MAX
-    key = (N, Jb, Hb, Sb, SOCIAL, DT, JIT, HYBRID, SOFT, W_SLACK, W_HEAD, W_OCC, OCC_INFL, OCC_V, OCC_KMAX, W_AHEAD, AHEAD_LEN, tuple(sorted(IPOPT_EXTRA.items())))
+    key = (N, Jb, Hb, Sb, SOCIAL, DT, JIT, HYBRID, SOFT, W_SLACK, W_HEAD, W_OCC, OCC_INFL, OCC_V, OCC_KMAX, W_AHEAD, AHEAD_LEN, W_TRACK, tuple(sorted(IPOPT_EXTRA.items())), convex, CONVEX_SOLVER if convex else "")
     if key not in _CACHE:
-        _CACHE[key] = _build(N, Jb, SOCIAL, Hb, Sb)
+        _CACHE[key] = _build(N, Jb, SOCIAL, Hb, Sb, convex)
     return _CACHE[key], Jb, Hb, Sb
 
 
@@ -438,17 +487,22 @@ def _prune(x0, v_mis, v_max, obstacles, N):
 
 
 def _params(x0, um, goal, obstacles, N, Jb, path_dir, path_org, halfplanes=(), statics=(), Hb=H_MAX,
-            Sb=S_MAX):
+            Sb=S_MAX, ref=None, lin=None):
+    """lin: normali dei semipiani (len(obstacles), N, 3, 2) per il problema convessificato, None = no."""
     parts = [np.asarray(x0, float), np.asarray(um, float), np.asarray(goal, float),
              np.asarray(path_dir, float), np.asarray(path_org, float)]
-    for o in obstacles:
+    for j_o, o in enumerate(obstacles):
         # mu (N,2) riga per riga = colonne della reshape column-major di CasADi
         parts += [np.asarray(o["mu0"], float), np.asarray(o["mu"][:N], float).ravel(),
                   np.asarray(o["Sigma_inv"][:N], float).transpose(0, 2, 1).reshape(-1),
                   np.asarray(o["q2"][:N], float)]
+        if lin is not None:
+            parts.append(np.asarray(lin[j_o], float).ravel())
     far = np.array([1e4, 1e4])
     for _ in range(Jb - len(obstacles)):
         parts += [far, np.tile(far, N), np.tile(np.eye(2).ravel(), N), np.zeros(N)]
+        if lin is not None:
+            parts.append(np.zeros(6 * N))
     hp = list(halfplanes)[:Hb]
     for nx, ny, d in hp:
         parts.append(np.array([nx, ny, d], float))
@@ -465,7 +519,38 @@ def _params(x0, um, goal, obstacles, N, Jb, path_dir, path_org, halfplanes=(), s
     if SOCIAL:
         parts.append(np.array([1.0]))
     parts.append(np.array([float(o.get("occ_on", 1.0)) for o in obstacles] + [0.0] * (Jb - len(obstacles))))
+    if W_TRACK > 0:      # riferimento MPPI (N, 2); senza riferimento: la posizione attuale (costo irrilevante)
+        parts.append(np.asarray(ref, float).ravel() if ref is not None else np.tile(np.asarray(x0[:2], float), N))
     return np.concatenate(parts)
+
+
+def _lin_normals(x0, u_ref, obstacles, N):
+    """Normali dei semipiani del problema convessificato (len(obstacles), N, 3, 2): c = S r_b con r_b il
+    punto dell'ellisse {r'Sr = q2} nella direzione della posizione relativa r_ref lungo il piano u_ref
+    (stessi punti di controllo dei vincoli). Vincoli spenti (q2 = 0) o non finiti: c = 0."""
+    pr = np.vstack([np.asarray(x0[:2], float)[None], rollout(x0, u_ref)])      # (N+1, 2)
+    sf = np.asarray(SUBS)[None, :, None]
+    p_s = pr[:N, None] + sf * (pr[1:N + 1, None] - pr[:N, None])               # (N, 3, 2)
+    out = np.zeros((len(obstacles), N, len(SUBS), 2))
+    for j, o in enumerate(obstacles):
+        mu = np.asarray(o["mu"][:N], float)
+        prev = np.vstack([np.asarray(o["mu0"], float)[None], mu[:-1]])
+        Si = np.asarray(o["Sigma_inv"][:N], float)
+        S = 0.5 * (Si + Si.transpose(0, 2, 1))
+        q2 = np.asarray(o["q2"][:N], float)
+        m_s = prev[:, None] + sf * (mu[:, None] - prev[:, None])                # (N, 3, 2)
+        r = p_s - m_s
+        r0 = pr[0][None, None] - m_s                    # piano sul centro della regione: direzione dal robot
+        bad = np.einsum("ksi,ksi->ks", r, r) < 1e-6
+        r = np.where(bad[..., None], r0, r)
+        bad = np.einsum("ksi,ksi->ks", r, r) < 1e-6
+        r = np.where(bad[..., None], np.array([1.0, 0.0]), r)
+        Sr = np.einsum("kij,ksj->ksi", S, r)
+        m = np.einsum("ksi,ksi->ks", r, Sr)
+        on = (q2 > 0) & np.isfinite(q2)
+        sc = np.where(on[:, None], np.sqrt(np.where(on, q2, 0.0)[:, None] / np.maximum(m, 1e-12)), 0.0)
+        out[j] = Sr * sc[..., None]
+    return out
 
 
 def rollout(x0, u):
@@ -935,9 +1020,11 @@ def _lane_anchor(x0, goal):
 
 
 def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=None,
-               feas_tol=1e-4, path_dir=None, path_org=None, halfplanes=(), statics=()):
+               feas_tol=1e-4, path_dir=None, path_org=None, halfplanes=(), statics=(), plan_obstacles=None):
     """statics: lista di (x, y, d_safe) per il costo soft degli ostacoli statici.
-    path_org/path_dir: retta del percorso globale (default: dal robot verso il goal)."""
+    path_org/path_dir: retta del percorso globale (default: dal robot verso il goal).
+    plan_obstacles: ostacoli per il pianificatore MPPI (default: obstacles); possono includere persone
+    fuori dall'insieme attivo, perche' l'orizzonte del pianificatore e' piu' lungo."""
     if _DUMP:
         import pickle
         with open(_DUMP, "ab") as fh:
@@ -965,6 +1052,16 @@ def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=No
                                                        list(halfplanes)[:H_MAX])
         if u_strat is not None and (choice != prev_c or u_warm is None):
             u_warm = u_strat     # cambio di strategia: si parte dal suo piano
+    ref, u_mppi = None, None
+    solve_step.last_plan = None
+    if PLANNER == "mppi":
+        import mppi_planner as mp
+        r_p = mp.plan(x0, v_mis, w_mis, goal, plan_obstacles if plan_obstacles is not None else obstacles, N, DT,
+                      v_max, omega_max, A_ACC, A_DEC, ALPHA, list(halfplanes)[:H_MAX])
+        u_mppi = mp.warm_start(r_p["u"], v_mis, w_mis, v_max, omega_max, A_ACC, A_DEC, ALPHA, DT, TERMINAL_STOP)
+        ref = r_p["ref"] if W_TRACK > 0 else None
+        solve_step.last_plan = r_p
+        solve_step.mppi_time = time.perf_counter() - t0
     if W_OCC > 0 and (OCC_APPROACH or OCC_GOAL_R > 0):
         obstacles = _mark_approaching(x0, obstacles) if OCC_APPROACH else [dict(o) for o in obstacles]
         if OCC_GOAL_R > 0:
@@ -976,18 +1073,38 @@ def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=No
         obstacles = _prune(x0, v_mis, v_max, obstacles, N)
     halfplanes, statics = list(halfplanes)[:H_MAX], list(statics)
     (solver, gfun, lbg, ubg, n_rate), Jb, Hb, Sb = _get(N, len(obstacles), len(halfplanes), len(statics))
-    P = _params(x0, (v_mis, w_mis), goal, obstacles, N, Jb, path_dir, path_org, halfplanes, statics, Hb, Sb)
+    P = _params(x0, (v_mis, w_mis), goal, obstacles, N, Jb, path_dir, path_org, halfplanes, statics, Hb, Sb, ref)
+    cvx = None
+    if CONVEX and u_mppi is not None:
+        (slv_c, gfun_c, _, _, _), Jc, _, _ = _get(N, len(obstacles), len(halfplanes), len(statics), convex=True)
+        P_c = _params(x0, (v_mis, w_mis), goal, obstacles, N, Jc, path_dir, path_org, halfplanes, statics, Hb, Sb,
+                      ref, _lin_normals(x0, u_mppi, obstacles, N))
+        cvx = (slv_c, P_c, gfun_c)
     lbx = np.tile([0.0, -omega_max], N).astype(float)
     ubx = np.tile([v_max, omega_max], N).astype(float)
     if TERMINAL_STOP:
         ubx[2 * (N - 1)] = 0.0
+    if u_mppi is not None and MPPI_MODE == "filter":
+        r = _mppi_filter(x0, v_mis, w_mis, u_mppi, N, v_max, omega_max, P, gfun, lbg, ubg, lbx, ubx, feas_tol)
+        solve_step.last_time = time.perf_counter() - t0
+        if r is not None:
+            return r
+        solve_step.last_filter = "fallback"
+        return _fallback(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, P, gfun, n_rate, feas_tol, Hb)
     best = None
     inits = _inits(x0, (v_mis, w_mis), goal, N, v_max, omega_max, u_warm)
-    attempts = [(i, u, solver) for i, u in enumerate(inits)]
+    if u_mppi is not None:
+        inits = [u_mppi] + inits         # il piano MPPI per primo; gli altri avvii come prima
+    if MPPI_ONLY:      # due avvii: con MPPI (piano MPPI, piano precedente), senza (piano precedente, rettilineo)
+        inits = inits[:2]
+    attempts = [(i, u, solver, P, gfun) for i, u in enumerate(inits)]
     if HYBRID and id(solver) in _SQP:
-        attempts = [(0, inits[0], _SQP[id(solver)])] + attempts
+        attempts = [(0, inits[0], _SQP[id(solver)], P, gfun)] + attempts
+    if cvx is not None:      # problema convessificato, dal piano MPPI; con CONVEX = 2 solo quello
+        attempts = [(0, u_mppi, cvx[0], cvx[1], cvx[2])] + (attempts if CONVEX == 1 else [])
     solve_step.last_solver = None
-    for i_init, u_init, slv in attempts:
+    solve_step.iters = 0
+    for i_init, u_init, slv, P_s, gfun_s in attempts:
         if MULTISTART in ("lazy", "one", "0") and best is not None:
             # liberare la strada: se il piano trovato resta nelle regioni predette, si provano anche
             # le curve a sinistra e a destra (rompe la simmetria del frontale)
@@ -999,7 +1116,7 @@ def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=No
         lbx_s, ubx_s = lbx, ubx
         if SOFT:     # scarti iniziali: quanto serve perche' il punto di partenza sia ammissibile
             kidx = _KIDX[id(solver)]
-            gv0 = np.array(gfun(x_init, P)).ravel()[n_rate:]
+            gv0 = np.array(gfun_s(x_init, P_s)).ravel()[n_rate:]
             s0 = np.zeros(N)
             if len(kidx):
                 np.maximum.at(s0, kidx, -gv0)
@@ -1007,18 +1124,34 @@ def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=No
             lbx_s = np.concatenate([lbx, np.zeros(N)])
             ubx_s = np.concatenate([ubx, np.full(N, np.inf)])
         try:
-            sol = slv(x0=x_init, p=P, lbx=lbx_s, ubx=ubx_s, lbg=lbg, ubg=ubg)
+            sol = slv(x0=x_init, p=P_s, lbx=lbx_s, ubx=ubx_s, lbg=lbg, ubg=ubg)
         except RuntimeError:
             continue
+        solve_step.iters += int(slv.stats().get("iter_count", 0))
         u = np.array(sol["x"]).ravel()[:2 * N]
         gv = np.array(gfun(u, P)).ravel()
         viol = max(float(np.max(lbg - gv)), float(np.max(np.where(np.isfinite(ubg), gv - ubg, -np.inf))),
                    float(np.max(np.maximum(lbx - u, u - ubx))))
+        if _CVX_LOG and cvx is not None and slv is cvx[0]:     # diagnostica del convessificato
+            import json
+            gl = np.array(gfun_s(u, P_s)).ravel()
+            gm = np.array(gfun(u_mppi.ravel(), P)).ravel()
+            with open(_CVX_LOG, "a") as fh:
+                fh.write(json.dumps(dict(
+                    ok=bool(slv.stats().get("success", False)),
+                    slack=float(np.max(np.array(sol["x"]).ravel()[2 * N:])) if SOFT else 0.0,
+                    viol_true=viol, viol_lin=float(np.max(lbg - gl)),
+                    viol_mppi=float(np.max(lbg[n_rate:] - gm[n_rate:])) if len(gm) > n_rate else 0.0,
+                    v_mis=float(v_mis), v_min=float(np.min(u.reshape(N, 2)[:, 0])), n_obs=len(obstacles),
+                    iters=int(slv.stats().get("iter_count", 0)))) + "\n")
         if viol <= feas_tol:
             f = float(sol["f"])
             if best is None or f < best[0]:
                 best = (f, u, float(np.min(gv[n_rate:])) if len(gv) > n_rate else np.inf)
-                solve_step.last_solver = "ipopt" if slv is solver else "sqp"
+                solve_step.last_solver = ("convex" if cvx is not None and slv is cvx[0]
+                                          else "ipopt" if slv is solver else "sqp")
+        elif cvx is not None and slv is cvx[0] and CONVEX == 1:
+            continue         # il convessificato e' piu' stretto: il problema vero puo' avere soluzione
         elif (SOFT and SOFT_EARLY and slv.stats().get("success", False)
               and float(np.max(np.array(sol["x"]).ravel()[2 * N:])) > SOFT_INFEAS):
             # convergenza con scarto netto: il problema vero e' irrisolvibile (localmente); niente
@@ -1033,6 +1166,57 @@ def solve_step(x0, v_mis, w_mis, goal, obstacles, N, v_max, omega_max, u_warm=No
 
 
 solve_step.last_time = 0.0
+solve_step.last_filter = None
+
+# --- filtro di sicurezza a un passo sul piano MPPI (rev. 2026-12-22, PACER_MPPI_MODE=filter) ---------------
+# Al posto dell'NMPC: (1) il piano MPPI (N passi, gia' con limiti di accelerazione e arresto terminale) se
+# rispetta tutti i vincoli del problema (persone su ogni intervallo con rilascio da fermo, bordi, limiti);
+# (2) altrimenti, fra i primi comandi ammissibili (griglia nei limiti di accelerazione) seguiti da frenata
+# massima, quello piu' vicino al primo comando MPPI il cui piano intero rispetta i vincoli (passive safety:
+# la frenata di riserva e' verificata su tutto l'orizzonte); (3) altrimenti il ripiego di sempre.
+FILT_NV = int(os.environ.get("PACER_FILT_NV", "9"))
+FILT_NW = int(os.environ.get("PACER_FILT_NW", "13"))
+FILT_SV, FILT_SW = 0.3, 0.8        # scale della distanza dal comando MPPI [m/s], [rad/s]
+
+
+def _plan_viol(U, P, gfun, lbg, ubg, lbx, ubx):
+    """Violazione massima di C piani U (C, N, 2): vettorizzata con gfun.map."""
+    C = len(U)
+    X = U.reshape(C, -1).T                                   # (2N, C)
+    G = np.array(gfun.map(C)(X, np.repeat(P[:, None], C, 1)))  # (ng, C)
+    v = np.maximum((lbg[:, None] - G).max(0), np.where(np.isfinite(ubg)[:, None], G - ubg[:, None], -np.inf).max(0))
+    return np.maximum(v, np.maximum(lbx[:, None] - X, X - ubx[:, None]).max(0))
+
+
+def _filt_brake(v1, w1, N):
+    """Primo comando (v1, w1), poi frenata massima con omega riportata a 0 nei limiti di ALPHA."""
+    u = np.zeros((N, 2)); v, w = v1, w1
+    u[0] = (v1, w1)
+    for k in range(1, N):
+        v = max(0.0, v - A_DEC * DT)
+        w = float(np.clip(0.0, w - ALPHA * DT, w + ALPHA * DT))
+        u[k] = (v, w)
+    return u
+
+
+def _mppi_filter(x0, v_mis, w_mis, u_mppi, N, v_max, omega_max, P, gfun, lbg, ubg, lbx, ubx, tol):
+    u_mppi = np.asarray(u_mppi, float)
+    if _plan_viol(u_mppi[None], P, gfun, lbg, ubg, lbx, ubx)[0] <= tol:
+        solve_step.last_filter = "direct"
+        return u_mppi[0].copy(), True, u_mppi, 0.0, "optimal"
+    v_lo, v_hi = max(0.0, v_mis - A_DEC * DT), min(v_max, v_mis + A_ACC * DT)
+    w_lo, w_hi = max(-omega_max, w_mis - ALPHA * DT), min(omega_max, w_mis + ALPHA * DT)
+    vs = np.unique(np.r_[np.linspace(v_lo, v_hi, FILT_NV), np.clip(u_mppi[0, 0], v_lo, v_hi)])
+    ws = np.unique(np.r_[np.linspace(w_lo, w_hi, FILT_NW), np.clip(u_mppi[0, 1], w_lo, w_hi)])
+    cand = np.array([_filt_brake(v, w, N) for v in vs for w in ws])
+    viol = _plan_viol(cand, P, gfun, lbg, ubg, lbx, ubx)
+    ok = viol <= tol
+    if not ok.any():
+        return None
+    d = ((cand[:, 0, 0] - u_mppi[0, 0]) / FILT_SV) ** 2 + ((cand[:, 0, 1] - u_mppi[0, 1]) / FILT_SW) ** 2
+    i = int(np.argmin(np.where(ok, d, np.inf)))
+    solve_step.last_filter = "grid"
+    return cand[i][0].copy(), True, cand[i], 0.0, "optimal"
 
 
 def _brake_plan(v1, w1, N):

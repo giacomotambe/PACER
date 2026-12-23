@@ -522,6 +522,21 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
         st["n_active_g1"] = st.get("n_active_g1", 0) + sum(grp[i] for i in active)
         st["n_active"] = st.get("n_active", 0) + len(active)
 
+        plan_obs = None
+        if C.MPC_VER == "v2" and nmpc2.PLANNER == "mppi":
+            # pianificatore MPPI (rev. 2026-12-22): orizzonte piu' lungo dell'MPC, quindi vede anche le
+            # persone fuori dall'insieme attivo entro MPPI_R metri (stesse regioni calibrate)
+            plan_obs = list(obstacles)
+            for i in preds:
+                if i in aset or dist[i] > float(os.environ.get("PACER_MPPI_R", "8.0")):
+                    continue
+                mu_abs, Sig = preds[i]
+                qv = np.array([q if math.isfinite(q) else 1e3 for q in qp[i]])
+                Sk = Sig[:C.N_MPC] + 1e-6 * np.eye(2)[None]
+                c = qv + C.CLEARANCE_L / np.sqrt(np.linalg.eigvalsh(Sk)[:, 0])
+                plan_obs.append({"mu": mu_abs[:C.N_MPC], "Sigma_inv": np.linalg.inv(Sk), "q2": c ** 2,
+                                 "mu0": live.pos[i].copy()})
+
         halfplanes = []
         if C.SCENE == "sidewalk" and C.MPC_VER == "v2":
             # v2: bordi come semipiani (robot di raggio ROBOT_BODY_R dentro il marciapiede)
@@ -586,7 +601,7 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
                                                          max(v_max_now, 1e-3), C.OMEGA_MAX, u_warm=u_warm,
                                                          halfplanes=halfplanes,
                                                          path_dir=(B - A) / np.linalg.norm(B - A),
-                                                         path_org=A)
+                                                         path_org=A, plan_obstacles=plan_obs)
         else:
             u0, ok, u_full, _, status = nmpc.solve_step(x, B, obstacles, C.N_MPC, max(v_max_now, 1e-3), C.OMEGA_MAX,
                                                         u_warm=u_warm, evasive=evasive)
@@ -597,6 +612,26 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
             st.setdefault("strat_log", []).append([int(t), float(ch[0]), int(ch[1]),
                                                    int(sl.get("n_peds", -1)), round(float(last_u[0]), 2),
                                                    round(float(np.linalg.norm(B - x[:2])), 2)])
+        if plan_obs is not None and nmpc2.solve_step.last_plan is not None:
+            lp = nmpc2.solve_step.last_plan
+            if os.environ.get("PACER_TRACE") == "1" and st.get("trace"):     # video MPPI (rev. 2026-12-22)
+                import mppi_planner as _mp
+                st["trace"][-1].update(mppi_traj=np.asarray(lp["traj"]).tolist(), mppi_best_used=bool(lp["best_used"]),
+                                       mppi_samples=_mp.plan.samples, v_max_now=float(v_max_now))
+            st["mppi_s"] = st.get("mppi_s", 0.0) + nmpc2.solve_step.mppi_time
+            st["mppi_max_s"] = max(st.get("mppi_max_s", 0.0), nmpc2.solve_step.mppi_time)
+            st["mppi_best_used"] = st.get("mppi_best_used", 0) + int(lp["best_used"])
+            st["mppi_hard"] = st.get("mppi_hard", 0) + int(lp["n_hard"] > 0)
+            st["mppi_stop"] = st.get("mppi_stop", 0) + int(lp.get("stop", False))      # rev. 2026-12-22
+            st["mppi_cycles"] = st.get("mppi_cycles", 0) + 1
+            k_s = "nmpc_" + str(getattr(nmpc2.solve_step, "last_solver", None))     # rev. 2026-12-22 (lite/convex)
+            st[k_s] = st.get(k_s, 0) + 1
+            st["nmpc_iter"] = st.get("nmpc_iter", 0) + int(getattr(nmpc2.solve_step, "iters", 0))
+            nmpc2.solve_step.last_plan = None
+            if nmpc2.solve_step.last_filter:      # filtro a un passo: piano MPPI diretto / griglia / ripiego
+                k_f = "filt_" + nmpc2.solve_step.last_filter
+                st[k_f] = st.get(k_f, 0) + 1
+                nmpc2.solve_step.last_filter = None
         st["solve_s"] += dt_solve
         st["solve_max_s"] = max(st.get("solve_max_s", 0.0), dt_solve)
         st["n_cycles"] += 1
@@ -718,7 +753,7 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
             st["trace"][-1].update(plan=np.asarray(u_full).tolist() if u_full is not None else None,
                                    u_mpc=list(_tr_mpc), u_cmd=[float(v), float(om)],
                                    estop=bool(last_estop) if C.ESTOP else False, status=raw_status,
-                                   solve_ms=1e3 * dt_solve)
+                                   solve_ms=1e3 * dt_solve, v_max_now=float(v_max_now))
         last_u = (float(v), float(om))
         st["n_stopped"] += int(v < 0.05)
         nx = np.array([x[0] + v * math.cos(x[2]) * nmpc.DT, x[1] + v * math.sin(x[2]) * nmpc.DT,
@@ -747,6 +782,8 @@ def run_episode(method, n_peds, seed, evasive=False, reactive=False):
     st["robot_ab"] = [C.ROBOT_A_MULT, C.ROBOT_B_MULT]
     st["scene"] = C.SCENE
     st["active_mode"] = C.ACTIVE_MODE
+    st["planner"] = (os.environ.get("PACER_PLANNER", "") + ":" + os.environ.get("PACER_MPPI_MODE", "warm")
+                     if os.environ.get("PACER_PLANNER") else "")
     enc = st.pop("_enc", {})
     st["soc_encounters"] = len(enc)
     st["soc_left_pass"] = int(sum(1 for d, c in enc.values() if c > 0))
